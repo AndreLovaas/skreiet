@@ -53,13 +53,13 @@ button:focus-visible{outline:3px solid var(--frost);outline-offset:2px}
 .inv .il{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;max-width:100%}
 .peekb{position:sticky;top:-14px;z-index:3;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:23px;border:1px solid #1d2a52;background:#1d2a52;color:#fff;font:500 15px Inter;cursor:pointer;box-shadow:0 6px 12px -8px #0008}.peekb svg{width:20px;height:20px}
 .pk1{display:none}#game.peek .pk0{display:none}#game.peek .pk1{display:inline}
-.mpeek{display:none;position:fixed;left:8px;right:8px;top:250px;z-index:50;flex-direction:column;align-items:center;pointer-events:none}
+.mpeek{display:none;position:sticky;top:36px;z-index:3;margin-top:6px}
 #game.peek .mpeek{display:flex}
-.mcard{background:#fff8ea9e;border:1px solid #c9bb9f;border-radius:14px;padding:8px;width:100%;max-width:400px;box-shadow:0 8px 20px #0003}
-.mcg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.mcg>*{display:flex;align-items:center;gap:6px;padding:0 6px;border-radius:6px;background:transparent;border:1px solid #c9bb9f66;height:30px}
-.mpx{pointer-events:auto;margin-top:6px;height:38px;padding:0 16px;border-radius:19px;border:1px solid #1d2a52;background:#1d2a52e6;color:#fff;font:500 14px Inter;cursor:pointer}
-.mcg b{font:600 17px Oswald;color:#2a2219;width:14px}.mcg span{font:700 15px 'Courier New',monospace;color:#1d2a52;white-space:nowrap;letter-spacing:.02em}
+.mcard{background:#fff8ea;border:1px solid #c9bb9f;border-radius:12px;padding:6px;box-shadow:0 8px 14px -8px #0007}
+.mcg{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.mcg>*{display:flex;align-items:center;gap:4px;padding:0 4px;border-radius:6px;background:#f3ecdc;height:27px;min-width:0;overflow:hidden}
+
+.mcg b{font:600 14px Oswald;color:#2a2219;flex:none}.mcg span{font:700 12px 'Courier New',monospace;color:#1d2a52;white-space:nowrap;letter-spacing:-.03em}
 .mxd{font:700 19px/2.1 'Courier New',monospace;color:#1d2a52;word-break:break-word}
 .mxw{white-space:normal}.mxw>*{margin-right:.75em}.mxsep{margin:0 .75em 0 .1em;color:#8a7a60}
 .mxr{display:inline-block}
@@ -70,6 +70,8 @@ button:focus-visible{outline:3px solid var(--frost);outline-offset:2px}
 .mkey{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}.mkey button{height:44px;border-radius:10px;border:1px solid #c9bb9f;background:#fffaf0;font:500 13px Inter;color:#2a2219;cursor:pointer;white-space:nowrap;padding:0 2px}.mkey button:nth-child(-n+2){grid-column:span 3;font:700 28px Inter;height:50px}.mkey button:nth-child(n+3){grid-column:span 2}
 .wrb{width:100%;margin-top:8px;height:40px;border-radius:20px;border:1px solid #c9bb9f;background:transparent;font:500 14px Inter;color:#2a2219;cursor:pointer}.wrb.on{background:#1d2a52;color:#fff;border-color:#1d2a52}
 .wrinfo{font:14px Inter;color:#5a4c38;margin:6px 0}.mxi[readonly]{background:#f3ecdc;color:#5a4c38}
+.spd{display:flex;align-items:center;gap:6px;margin-top:10px}.spd span{font:600 14px Oswald;margin-right:4px}
+.mok{margin:0 0 6px;font:600 14px Inter;color:#2f7a45}
 .mxi{width:100%;margin-top:6px;height:44px;border-radius:10px;border:1px solid #c9bb9f;background:#fffaf0;padding:0 12px;font:600 18px Oswald;letter-spacing:.12em;color:#2a2219}
 .ask{position:absolute;inset:0;z-index:60;background:#050914cc;display:grid;place-items:center;padding:24px}.ask>div{background:#f3ecdc;color:#2a2219;border-radius:16px;padding:18px 18px 12px;max-width:340px;width:100%}.ask h2{margin:0 0 6px;font:600 21px Oswald,sans-serif}.ask p{margin:0 0 12px;font:15px/1.45 Inter}.ask .go{margin-bottom:8px}.ask .go.alt2{color:#2a2219;border-color:#c9bb9f;background:transparent}
 .inv button{position:relative}.vds{position:absolute;top:3px;right:3px;display:flex;gap:2px;font-style:normal}
@@ -268,12 +270,14 @@ const RADIO6=['SNU TIL HENNINGSVÆR LM7X','PEIL LANDEGODE TENNHOLMEN LM7K'];
 /* morse: hold the button to see the card; letters typed below replace the morse signs one by one */
 const MORDER=Object.entries(MORSE).filter(([k])=>!/\d/.test(k)).concat(Object.entries(MORSE).filter(([k])=>/\d/.test(k)));
 const miniCard=()=>`<div class="mcard"><div class="mcg">${MORDER.map(([k,v])=>`<div><b>${k}</b><span>${v}</span></div>`).join('')}</div></div>`;
-const peekHtml=()=>`<button class="peekb" data-peek type="button">${ico.doc}<span class="pk0">Vis morsekortet</span><span class="pk1">Skjul morsekortet</span></button><div class="mpeek">${miniCard()}<button class="mpx" data-peek type="button">Lukk morsekortet</button></div>`;
+const peekHtml=()=>`<button class="peekb" data-peek type="button">${ico.doc}<span class="pk0">Vis morsekortet</span><span class="pk1">Skjul morsekortet</span></button><div class="mpeek">${miniCard()}</div>`;
 const mxClean=v=>String(v||'').toUpperCase().split('').filter(c=>MORSE[c]).join('').slice(0,60);
 /* radio in part 6: each phone plays the morse on its own; one player at a time writes (anyone when alone) */
 const realGroups=mi=>RADIO6[mi].split(' ').map(w=>[...w].map(c=>MORSE[c]));
 const heardGroups=mi=>String((S.mr||{})[mi]||'').split('/').map(w=>w.trim().split(/ +/).filter(Boolean)).filter(w=>w.length);
 const srcGroups=mi=>S.mw?realGroups(mi):heardGroups(mi);
+const realMorse=mi=>realGroups(mi).map(w=>w.join(' ')).join(' / ');
+const mrOk=mi=>S.mw||String((S.mr||{})[mi]||'').replace(/ +/g,' ').trim()===realMorse(mi);
 const onCount=()=>S.players.filter(p=>p.on).length;
 const canWrite=(i,mi)=>onCount()<=1||(S.wr||{})[mi]===i;
 function mxHtml(mi,typed){const t=mxClean(typed),G=srcGroups(mi);if(!G.length)return `<span class="sub" style="font:13px Inter">Ingenting tastet inn ennå.</span>`;let g=0;return G.map(w=>`<span class="mxw">${w.map(code=>{const k=g++;return k<t.length?`<span class="mxs"><b>${t[k]}</b><i>${code}</i></span>`:`<span class="mxr">${code}</span>`}).join('')}</span>`).join('<span class="mxsep">/</span>')}
@@ -281,23 +285,25 @@ function fillMx(){document.querySelectorAll('.mxd').forEach(d=>{const mi=+d.data
 let mxT={};document.addEventListener('input',e=>{const t=e.target;if(!t.classList||!t.classList.contains('mxi'))return;const mi=+t.dataset.mi,v=mxClean(t.value);if(t.value!==v)t.value=v;fillMx();clearTimeout(mxT[mi]);mxT[mi]=setTimeout(()=>dispatch({t:'mx',k:mi,v}),350)});
 /* local morse playback */
 const MP={mi:null,state:'stop',off:0,t0:0,nodes:[],dur:0,timer:0};
-function morseEvents(mi,slow){const u=slow?.13:.085,lg=slow?u*7:u*3,wg=slow?u*15:u*7;let t=.6;const ev=[];RADIO6[mi].split(' ').forEach((w,wi)=>{if(wi)t+=wg-lg;[...w].forEach((c,ci)=>{if(ci)t+=lg-u;[...MORSE[c]].forEach((x,xi)=>{if(xi)t+=u;const d=x==='·'?u:u*3;ev.push([t,d]);t+=d})})});return {ev,dur:t+.6}}
+const SPD=[['Sakte',.14,7,15],['Middels',.1,5,11],['Rask',.07,3,7]];
+function morseEvents(mi){const[,u,lf,wf]=SPD[L.mspd==null?0:L.mspd],lg=u*lf,wg=u*wf;let t=.6;const ev=[],wv=[];RADIO6[mi].split(' ').forEach((w,wi)=>{if(wi){wv.push(t+(wg-u*2)/2);t+=wg-lg}[...w].forEach((c,ci)=>{if(ci)t+=lg-u;[...MORSE[c]].forEach((x,xi)=>{if(xi)t+=u;const d=x==='·'?u:u*3;ev.push([t,d]);t+=d})})});return {ev,wv,dur:t+.6}}
 function mpStopNodes(){MP.nodes.forEach(n=>{try{n.stop()}catch(e){}});MP.nodes=[];clearInterval(MP.timer)}
-function mpPlay(mi){const a=audio();if(!a)return;const c=a.ctx;if(MP.mi!==mi){mpStopNodes();MP.off=0}MP.mi=mi;const {ev,dur}=morseEvents(mi,L.mslow!==false);MP.dur=dur;mpStopNodes();
+function mpPlay(mi){const a=audio();if(!a)return;const c=a.ctx;if(MP.mi!==mi){mpStopNodes();MP.off=0}MP.mi=mi;const {ev,wv,dur}=morseEvents(mi);MP.dur=dur;mpStopNodes();
  const t0=c.currentTime+.05-MP.off;MP.t0=t0;const out=c.createGain();out.gain.value=.5;out.connect(c.destination);
  const o=c.createOscillator();o.frequency.value=640;const g=c.createGain();g.gain.value=0;o.connect(g).connect(out);
  ev.forEach(([t,d])=>{const st=t0+t;if(st+d<c.currentTime)return;const s0=Math.max(st,c.currentTime);g.gain.setValueAtTime(0,s0);g.gain.linearRampToValueAtTime(.6,s0+.006);g.gain.setValueAtTime(.6,st+d-.006);g.gain.linearRampToValueAtTime(0,st+d)});
  const nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),nd=nb.getChannelData(0);for(let k=0;k<nd.length;k++)nd[k]=(Math.random()*2-1)*.5;const ns=c.createBufferSource();ns.buffer=nb;ns.loop=true;const nf=c.createBiquadFilter();nf.type='bandpass';nf.frequency.value=1400;nf.Q.value=.7;const ng=c.createGain();ng.gain.value=.05;ns.connect(nf).connect(ng).connect(out);
- const end=t0+dur;o.start();ns.start();o.stop(end);ns.stop(end);MP.nodes=[o,ns];MP.state='play';
+ const o2=c.createOscillator();o2.type='triangle';o2.frequency.value=196;const g2=c.createGain();g2.gain.value=0;o2.connect(g2).connect(out);wv.forEach(t=>{const st=t0+t;if(st<c.currentTime)return;g2.gain.setValueAtTime(0,st);g2.gain.linearRampToValueAtTime(.45,st+.01);g2.gain.exponentialRampToValueAtTime(.001,st+.16);g2.gain.setValueAtTime(0,st+.17)});
+ const end=t0+dur;o.start();ns.start();o2.start();o.stop(end);ns.stop(end);o2.stop(end);MP.nodes=[o,ns,o2];MP.state='play';
  MP.timer=setInterval(()=>{const pos=c.currentTime-MP.t0;const bar=document.querySelector(`.mpb[data-mi="${mi}"] i`);if(bar)bar.style.width=Math.min(100,pos/MP.dur*100)+'%';if(pos>=MP.dur){mpStopNodes();MP.state='stop';MP.off=0;render()}},120)}
 function mpPause(){if(MP.state!=='play')return;MP.off=A.ctx.currentTime-MP.t0;mpStopNodes();MP.state='pause'}
 function mpStop(){mpStopNodes();MP.state='stop';MP.off=0;const bar=document.querySelector(`.mpb[data-mi="${MP.mi}"] i`);if(bar)bar.style.width='0%'}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-peek]'))game.classList.toggle('peek')});
-const radioView=()=>{const me=L.me,wr=S.wr||{},alone=onCount()<=1;return `${peekHtml()}<p class="sub" style="margin-top:10px">To meldinger i morse kommer inn gjennom støyen. Hver melding slutter med avsenderens kallesignal. Alle kan spille av på sin egen telefon. Skru på lyden.</p>${RADIO6.map((m,mi)=>{const cw=canWrite(me,mi),pl=MP.mi===mi?MP.state:'stop',w=wr[mi];const pos=MP.mi===mi&&MP.dur?Math.min(100,(MP.state==='play'&&A?A.ctx.currentTime-MP.t0:MP.off)/MP.dur*100):0;
+const radioView=()=>{const me=L.me,wr=S.wr||{},alone=onCount()<=1;return `${peekHtml()}<p class="sub" style="margin-top:10px">To meldinger i morse kommer inn gjennom støyen. Hver melding slutter med avsenderens kallesignal. Alle kan spille av på sin egen telefon. Skru på lyden. Et dypt dunk betyr nytt ord.</p>${RADIO6.every((m,mi)=>mrOk(mi))?'':`<div class="chips spd"><span>Fart</span>${SPD.map((x,k)=>`<button data-a="spd" data-v="${k}" aria-pressed="${(L.mspd||0)===k}">${x[0]}</button>`).join('')}</div>`}${RADIO6.map((m,mi)=>{const cw=canWrite(me,mi),pl=MP.mi===mi?MP.state:'stop',w=wr[mi];const pos=MP.mi===mi&&MP.dur?Math.min(100,(MP.state==='play'&&A?A.ctx.currentTime-MP.t0:MP.off)/MP.dur*100):0;
  return `<div class="rmsg"><p style="font:600 15px Oswald;margin:0 0 6px">Melding ${mi+1}</p>
- <div class="mpl"><button data-a="mp" data-mi="${mi}" data-v="${pl==='play'?'pause':'play'}" class="mpp">${pl==='play'?'❚❚ Pause':pl==='pause'?'▶ Fortsett':'▶ Spill av'}</button><button data-a="mp" data-mi="${mi}" data-v="stop" ${pl==='stop'?'disabled':''}>■ Stopp</button><span class="mpb" data-mi="${mi}"><i style="width:${pos}%"></i></span></div>
+ ${mrOk(mi)?`<p class="mok">✓ Morsen er riktig${S.mw?' (skrevet ut)':''}.</p>`:`<div class="mpl"><button data-a="mp" data-mi="${mi}" data-v="${pl==='play'?'pause':'play'}" class="mpp">${pl==='play'?'❚❚ Pause':pl==='pause'?'▶ Fortsett':'▶ Spill av'}</button><button data-a="mp" data-mi="${mi}" data-v="stop" ${pl==='stop'?'disabled':''}>■ Stopp</button><span class="mpb" data-mi="${mi}"><i style="width:${pos}%"></i></span></div>`}
  <div class="mxd" data-mi="${mi}"></div>
- ${cw?`${S.mw?'':`<div class="mkey"><button data-a="mk" data-mi="${mi}" data-v="·" aria-label="Prikk">·</button><button data-a="mk" data-mi="${mi}" data-v="–" aria-label="Strek">–</button><button data-a="mk" data-mi="${mi}" data-v=" ">Ny bokstav</button><button data-a="mk" data-mi="${mi}" data-v="/">Nytt ord</button><button data-a="mk" data-mi="${mi}" data-v="bs">⌫</button></div>`}<input class="mxi" id="mxi${mi}" data-mi="${mi}" placeholder="Skriv bokstavene her" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Bokstaver for melding ${mi+1}">${alone?'':`<button class="wrb" data-a="wr" data-mi="${mi}" data-v="0">Ferdig å skrive</button>`}`
+ ${cw?`${mrOk(mi)?'':`<div class="mkey"><button data-a="mk" data-mi="${mi}" data-v="·" aria-label="Prikk">·</button><button data-a="mk" data-mi="${mi}" data-v="–" aria-label="Strek">–</button><button data-a="mk" data-mi="${mi}" data-v=" ">Ny bokstav</button><button data-a="mk" data-mi="${mi}" data-v="/">Nytt ord</button><button data-a="mk" data-mi="${mi}" data-v="bs">⌫</button></div>`}<input class="mxi" id="mxi${mi}" data-mi="${mi}" placeholder="Skriv bokstavene her" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Bokstaver for melding ${mi+1}">${alone?'':`<button class="wrb" data-a="wr" data-mi="${mi}" data-v="0">Ferdig å skrive</button>`}`
  :`<div class="wrinfo">${w!=null&&S.players[w]&&S.players[w].on?`<span class="dot" style="background:${PC[w]}"></span> ${esc(nm(w))} skriver denne meldingen.`:'Ingen skriver denne meldingen nå.'}</div><input class="mxi" id="mxi${mi}" data-mi="${mi}" readonly tabindex="-1" aria-label="Bokstaver for melding ${mi+1}"><button class="wrb on" data-a="wr" data-mi="${mi}" data-v="1">${w!=null&&S.players[w]&&S.players[w].on?'Ta over skrivingen':'Skriv denne meldingen'}</button>`}</div>`}).join('')}
  ${S.mw?'<p class="sub" style="margin-top:10px">Meldingene er skrevet ut.</p>':`<button class="go alt" data-a="mwr" style="margin-top:14px">Vis morsen skrevet ut (+2 min)</button>`}`};
 const MO_ANS='··· ––– ·–·· ·–';
@@ -818,7 +824,7 @@ function renderInner(){
  const net=L.role==='client'?`<span class="net ${L.status?'bad':''}" title="${L.status?'Frakoblet':'Tilkoblet'}"></span>`:'';
  $('ui').innerHTML=`<div class="hud"><span class="tm${l<600?' low':''}">${mmss(l)}</span><div class="pt"><b>${done?'Ferdig':'Del '+(S.part+1)+' · '+PARTS[S.part]}</b>${net}<span class="dot" style="background:${PC[i]}"></span> ${esc(nm(i))}${L.code?' · rom '+esc(L.code):''}</div><button class="ib" data-a="askleave" aria-label="Tilbake til start" style="margin-right:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></button><button class="ib" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button></div>${m.html}${done?`<div class="story" style="background:linear-gradient(#05091400 0,#050914dd 45%,#050914f7 70%)"><span class="k">Brukt tid ${mmss(budget()-l)}</span><h1>Saken er løst</h1><p>Hint brukt: ${S.hints.reduce((a,b)=>a+b,0)}. Feil forsøk: ${S.wrong}.</p><p>På forsiden kan dere velge hvilken del dere starter fra.</p><button class="go" data-a="again">Spill igjen</button><button class="go alt2" data-a="leave">Til forsiden</button></div>`:`<div class="inv">${inv}</div>`}${L.status&&!done?`<div class="toast" role="status">${esc(L.status)}</div>`:''}${keepSheet?'<div id="shph"></div>':sheet}${toast}${story}`;
  afterMount(m);
- fillMx();if(!game.querySelector('.mpeek'))game.classList.remove('peek');
+ fillMx();if(MP.state!=='stop'&&MP.mi!=null&&mrOk(MP.mi)){mpStop();render();return}if(!game.querySelector('.mpeek'))game.classList.remove('peek');
  if(L.ask==='leave'){const others=S.players.filter(p=>p.on&&p.pid!==L.pid);const d=document.createElement('div');d.className='ask';d.innerHTML=`<div role="dialog" aria-label="Tilbake til start"><h2>Tilbake til start?</h2><p>${L.role==='solo'?'Spillet avsluttes.':L.role==='host'&&others.length?`Du er vert. ${esc(others[0].name)} tar over som vert, og resten av laget spiller videre.`:L.role==='host'?'Rommet stenges.':'Du forlater laget. De andre spiller videre.'}</p><button class="go" data-a="leave">Ja, gå til start</button><button class="go alt2" data-a="noleave">Bli i spillet</button></div>`;$('ui').appendChild(d)}
  if(L.role&&L.role!=='solo'&&S.phase==='play'){const lk=L.intro<S.part?null:(L.sheet||null);if(L.sentLook!==lk){L.sentLook=lk;setTimeout(()=>dispatch({t:'look',id:lk}),0)}}
  if(keepSheet){const sc=keepSheet.querySelector('.sb'),y=sc?sc.scrollTop:0;$('shph').replaceWith(keepSheet);if(sc)sc.scrollTop=y}else{const ns=game.querySelector('.sheet');if(ns)ns._html=sheet}
@@ -870,6 +876,7 @@ game.addEventListener('click',e=>{
  if(a==='lock'){L.sheet='@lock';render();return}
  if(a==='pad'){L.sheet='@pad';render();return}
  if(a==='hints'){L.sheet='@hint';render();return}
+ if(a==='spd'){const k=+b.dataset.v;if(MP.state==='play'&&A){const f=(A.ctx.currentTime-MP.t0)/MP.dur;L.mspd=k;MP.off=f*morseEvents(MP.mi).dur;mpPlay(MP.mi)}else{if(MP.state==='pause'){MP.off=MP.off/MP.dur*morseEvents(MP.mi).dur}L.mspd=k}render();return}
  if(a==='mp'){const mi=+b.dataset.mi,v=b.dataset.v;if(v==='play')mpPlay(mi);else if(v==='pause')mpPause();else mpStop();render();return}
  if(a==='mk'){dispatch({t:'mk',k:+b.dataset.mi,v:b.dataset.v});return}
  if(a==='wr'){dispatch({t:'wr',k:+b.dataset.mi,on:b.dataset.v==='1'});return}
