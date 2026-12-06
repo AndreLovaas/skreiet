@@ -51,6 +51,7 @@ button:focus-visible{outline:3px solid var(--frost);outline-offset:2px}
 .sheet{position:absolute;left:0;right:0;bottom:0;top:64px;z-index:5;background:var(--paper);color:#2a2219;border-radius:22px 22px 0 0;display:flex;flex-direction:column;box-shadow:0 -20px 40px #0008;animation:rise .25s ease-out}
 @keyframes rise{from{transform:translateY(40px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.sheet,.toast{animation:none}}
+.sheet.still,.toast.still{animation:none}
 .sh{display:flex;align-items:center;gap:10px;padding:14px 16px 8px;border-bottom:1px solid #d8ccb4}
 .sh h2{flex:1;margin:0;font:600 20px Oswald,sans-serif;letter-spacing:.01em}
 .sh button{width:42px;height:42px;border-radius:50%;border:1px solid #c9bb9f;background:#fff8ea;cursor:pointer;font-size:20px;color:#2a2219}
@@ -596,7 +597,7 @@ function mountScene(key,part,dark,hs){
  return {keepNode,html:keepNode?'<div id="scph"></div>':sceneHtml(key,part,dark),hs}}
 function afterMount(m){
  let el;if(m.keepNode){const ph=$('scph');ph.replaceWith(m.keepNode);el=m.keepNode}else{el=game.querySelector('.scene');if(el)startFx(el)}
- const g=el&&el.querySelector('#hsl');if(g)g.innerHTML=m.hs||''}
+ const g=el&&el.querySelector('#hsl');if(g&&g._hs!==(m.hs||'')){g.innerHTML=m.hs||'';g._hs=m.hs||''}}
 const GRAIN=(()=>{try{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),d=x.createImageData(128,128);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);return c.toDataURL()}catch(e){return ''}})();
 document.documentElement.style.setProperty('--grain',`url(${GRAIN})`);
 
@@ -637,16 +638,18 @@ function renderInner(){
  const hs=done?'':ITEMS[S.part].map((it,k)=>{const o=owner(S.part,k),m=o===i;return `<g class="hs ${m?'mine':''}" data-a="${m?'open':'theirs'}" data-id="${it.id}" data-o="${o}" transform="translate(${it.x} ${it.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/>${m?`<circle class="ring" r="17"/><circle r="3" fill="#ffd27a"/>`:`<circle r="9" fill="${PC[o]}" stroke="#0b1124" stroke-width="2"/><text y="3.5" text-anchor="middle" font-size="10" font-weight="700" font-family="Inter" fill="#0b1124">${o+1}</text>`}</g>`}).join('')+(()=>{const Lk=LOCKS[S.part];return `<g class="hs" data-a="lock" transform="translate(${Lk.x} ${Lk.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/><circle r="15" fill="#0b1124cc" stroke="#8fe3ef" stroke-width="2"/><path d="M0 -7 a3.5 3.5 0 1 1 0 7 l3 6 h-6 l3 -6" fill="#8fe3ef"/></g>`})();
  const m=mountScene(done?'end':'p'+S.part,done?0:S.part,done,hs);
  const inv=done?'':`<button class="lk" data-a="lock">${ico.lock}Låsen</button>${myItems(i).map(it=>`<button data-a="open" data-id="${it.id}">${ico[it.i]}${it.t}</button>`).join('')}<button data-a="pad">${ico.doc}Notatblokk</button><button data-a="hints">${ico.hint}Hint</button>`;
- let sheet='';const sh=L.sheet;
+ let sheet='';const sh=L.sheet;const prevSheet=!!game.querySelector('.sheet');const prevToast=(game.querySelector('.toast')||{}).textContent||'';
  if(sh&&!done){const it=ITEMS[S.part].find(x=>x.id===sh);if(!it&&sh[0]!=='@')L.sheet=null;else{const t=sh==='@lock'?LOCKS[S.part].t:sh==='@hint'?'Hint · '+PARTS[S.part]:sh==='@pad'?'Notatblokk':it.t;
  const tabs=[{id:'@lock',t:'Låsen'},...myItems(i).map(x=>({id:x.id,t:x.t})),{id:'@pad',t:'Notatblokk'},{id:'@hint',t:'Hint'}];
- sheet=`<div class="sheet" role="dialog" aria-label="${t}"><div class="sh"><h2>${t}</h2><button data-a="close" aria-label="Lukk">×</button></div><nav class="tt">${tabs.map(x=>`<button data-a="tab" data-id="${x.id}" aria-current="${x.id===sh}">${x.t}</button>`).join('')}</nav><div class="sb">${sh==='@lock'?lockView():sh==='@hint'?hintView():sh==='@pad'?padView():view(sh)}</div></div>`}}
+ sheet=`<div class="sheet${prevSheet?' still':''}" role="dialog" aria-label="${t}"><div class="sh"><h2>${t}</h2><button data-a="close" aria-label="Lukk">×</button></div><nav class="tt">${tabs.map(x=>`<button data-a="tab" data-id="${x.id}" aria-current="${x.id===sh}">${x.t}</button>`).join('')}</nav><div class="sb">${sh==='@lock'?lockView():sh==='@hint'?hintView():sh==='@pad'?padView():view(sh)}</div></div>`}}
  let story='';
  if(done&&L.intro<PARTS.length)story=storyHtml(PARTS.length);else if(!done&&L.intro<S.part)story=storyHtml(S.part);
- let toast='';const f=local||S.feed.slice(L.seen).filter(e=>e.by!==i).pop();if(f&&!story)toast=`<div class="toast" role="status"><span class="dot" style="background:${PC[f.by]||'#8fe3ef'}"></span> ${esc(f.t)}</div>`;
+ const oldSheet=game.querySelector('.sheet'),keepSheet=sheet&&oldSheet&&oldSheet._html===sheet?oldSheet:null;
+ let toast='';const f=local||S.feed.slice(L.seen).filter(e=>e.by!==i).pop();if(f&&!story)toast=`<div class="toast${prevToast.trim()===String(f.t).trim()?' still':''}" role="status"><span class="dot" style="background:${PC[f.by]||'#8fe3ef'}"></span> ${esc(f.t)}</div>`;
  const net=L.role==='client'?`<span class="net ${L.status?'bad':''}" title="${L.status?'Frakoblet':'Tilkoblet'}"></span>`:'';
- game.innerHTML=`<div class="hud"><span class="tm${l<600?' low':''}">${mmss(l)}</span><div class="pt"><b>${done?'Ferdig':'Del '+(S.part+1)+' · '+PARTS[S.part]}</b>${net}<span class="dot" style="background:${PC[i]}"></span> ${esc(nm(i))}${L.code?' · rom '+esc(L.code):''}</div><button class="ib" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button></div>${m.html}${done?`<div class="story" style="background:linear-gradient(#05091400 0,#050914dd 45%,#050914f7 70%)"><span class="k">Brukt tid ${mmss(budget()-l)}</span><h1>Lyra venter</h1><p>Hint brukt: ${S.hints.reduce((a,b)=>a+b,0)}. Feil forsøk: ${S.wrong}.</p><p>Del 5, Ut av havna, kommer snart. På forsiden kan dere velge hvilken del dere starter fra.</p><button class="go" data-a="again">Spill igjen</button><button class="go alt2" data-a="leave">Til forsiden</button></div>`:`<div class="inv">${inv}</div>`}${L.status&&!done?`<div class="toast" role="status">${esc(L.status)}</div>`:''}${sheet}${toast}${story}`;
+ game.innerHTML=`<div class="hud"><span class="tm${l<600?' low':''}">${mmss(l)}</span><div class="pt"><b>${done?'Ferdig':'Del '+(S.part+1)+' · '+PARTS[S.part]}</b>${net}<span class="dot" style="background:${PC[i]}"></span> ${esc(nm(i))}${L.code?' · rom '+esc(L.code):''}</div><button class="ib" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button></div>${m.html}${done?`<div class="story" style="background:linear-gradient(#05091400 0,#050914dd 45%,#050914f7 70%)"><span class="k">Brukt tid ${mmss(budget()-l)}</span><h1>Lyra venter</h1><p>Hint brukt: ${S.hints.reduce((a,b)=>a+b,0)}. Feil forsøk: ${S.wrong}.</p><p>Del 5, Ut av havna, kommer snart. På forsiden kan dere velge hvilken del dere starter fra.</p><button class="go" data-a="again">Spill igjen</button><button class="go alt2" data-a="leave">Til forsiden</button></div>`:`<div class="inv">${inv}</div>`}${L.status&&!done?`<div class="toast" role="status">${esc(L.status)}</div>`:''}${keepSheet?'<div id="shph"></div>':sheet}${toast}${story}`;
  afterMount(m);
+ if(keepSheet){const sc=keepSheet.querySelector('.sb'),y=sc?sc.scrollTop:0;$('shph').replaceWith(keepSheet);if(sc)sc.scrollTop=y}else{const ns=game.querySelector('.sheet');if(ns)ns._html=sheet}
  if(toast&&!local)setTimeout(()=>{if(L.seen!==S.feed.length){L.seen=S.feed.length;render()}},3000);
  bindDrag();
 }
