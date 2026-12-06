@@ -51,13 +51,14 @@ button:focus-visible{outline:3px solid var(--frost);outline-offset:2px}
 .inv .lk{border-color:var(--frost);color:var(--frost)}
 .inv .old{opacity:.6}
 .inv .il{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;max-width:100%}
-.peekb{position:sticky;top:-14px;z-index:3;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:23px;border:1px solid #1d2a52;background:#1d2a52;color:#fff;font:500 15px Inter;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;box-shadow:0 6px 12px -8px #0008}.peekb svg{width:20px;height:20px}
-.mpeek{display:none;position:fixed;inset:0;z-index:50;background:#050914b3;align-items:center;justify-content:center;flex-direction:column;padding:16px;pointer-events:none}
-.mpeek p{color:#fff;font:500 13px Inter;margin:10px 0 0;opacity:.8}
-#game.peek .mpeek{display:flex}#game.peek .peekb{background:#33447a}
-.mcard{background:#fff8ea;border-radius:14px;padding:10px;width:100%;max-width:380px;box-shadow:0 10px 30px #000a}
+.peekb{position:sticky;top:-14px;z-index:3;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:23px;border:1px solid #1d2a52;background:#1d2a52;color:#fff;font:500 15px Inter;cursor:pointer;box-shadow:0 6px 12px -8px #0008}.peekb svg{width:20px;height:20px}
+.pk1{display:none}#game.peek .pk0{display:none}#game.peek .pk1{display:inline}
+.mpeek{display:none;position:fixed;left:8px;right:8px;top:250px;z-index:50;flex-direction:column;align-items:center;pointer-events:none}
+#game.peek .mpeek{display:flex}
+.mcard{background:#fff8ea9e;border:1px solid #c9bb9f;border-radius:14px;padding:8px;width:100%;max-width:400px;box-shadow:0 8px 20px #0003}
 .mcg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.mcg>*{display:flex;align-items:center;gap:6px;padding:0 6px;border-radius:6px;background:#f3ecdc;height:34px}
+.mcg>*{display:flex;align-items:center;gap:6px;padding:0 6px;border-radius:6px;background:transparent;border:1px solid #c9bb9f66;height:30px}
+.mpx{pointer-events:auto;margin-top:6px;height:38px;padding:0 16px;border-radius:19px;border:1px solid #1d2a52;background:#1d2a52e6;color:#fff;font:500 14px Inter;cursor:pointer}
 .mcg b{font:600 17px Oswald;color:#2a2219;width:14px}.mcg span{font:700 15px 'Courier New',monospace;color:#1d2a52;white-space:nowrap;letter-spacing:.02em}
 .mxd{font:700 19px/2.1 'Courier New',monospace;color:#1d2a52;word-break:break-word}
 .mxw{white-space:normal}.mxw>*{margin-right:.75em}.mxsep{margin:0 .75em 0 .1em;color:#8a7a60}
@@ -261,14 +262,12 @@ const RADIO6=['LYRA SNU TIL HENNINGSVÆR LM7X','LYRA PEIL LANDEGODE OG TENNHOLME
 /* morse: hold the button to see the card; letters typed below replace the morse signs one by one */
 const MORDER=Object.entries(MORSE).filter(([k])=>!/\d/.test(k)).concat(Object.entries(MORSE).filter(([k])=>/\d/.test(k)));
 const miniCard=()=>`<div class="mcard"><div class="mcg">${MORDER.map(([k,v])=>`<div><b>${k}</b><span>${v}</span></div>`).join('')}</div></div>`;
-const peekHtml=()=>`<button class="peekb" data-peek type="button">${ico.doc}<span>Hold inne for morsekortet</span></button><div class="mpeek" aria-hidden="true">${miniCard()}<p>Slipp for å lukke</p></div>`;
+const peekHtml=()=>`<button class="peekb" data-peek type="button">${ico.doc}<span class="pk0">Vis morsekortet</span><span class="pk1">Skjul morsekortet</span></button><div class="mpeek">${miniCard()}<button class="mpx" data-peek type="button">Lukk morsekortet</button></div>`;
 const mxClean=v=>String(v||'').toUpperCase().split('').filter(c=>MORSE[c]).join('').slice(0,60);
 function mxHtml(mi,typed){const t=mxClean(typed);let g=0;return RADIO6[mi].split(' ').map(w=>`<span class="mxw">${[...w].map(c=>{const code=MORSE[c],k=g++;return k<t.length?`<span class="mxs"><b>${t[k]}</b><i>${code}</i></span>`:`<span class="mxr">${code}</span>`}).join('')}</span>`).join('<span class="mxsep">/</span>')}
 function fillMx(){document.querySelectorAll('.mxd').forEach(d=>{const mi=+d.dataset.mi,inp=$('mxi'+mi),foc=document.activeElement===inp;const v=foc?inp.value:((S.mx||{})[mi]||'');if(inp&&!foc&&inp.value!==v)inp.value=v;const h=mxHtml(mi,v);if(d._h!==h){d.innerHTML=h;d._h=h}})}
 let mxT={};document.addEventListener('input',e=>{const t=e.target;if(!t.classList||!t.classList.contains('mxi'))return;const mi=+t.dataset.mi,v=mxClean(t.value);if(t.value!==v)t.value=v;fillMx();clearTimeout(mxT[mi]);mxT[mi]=setTimeout(()=>dispatch({t:'mx',k:mi,v}),350)});
-document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('[data-peek]')){e.preventDefault();game.classList.add('peek')}});
-['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>game.classList.remove('peek')));
-document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('[data-peek]'))e.preventDefault()});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-peek]'))game.classList.toggle('peek')});
 const radioView=()=>`${peekHtml()}<p class="sub" style="margin-top:10px">To meldinger i morse kommer inn gjennom støyen, rett etter hverandre. Hver melding slutter med avsenderens kallesignal. Skriv bokstavene i feltet under meldingen. Hele laget ser det dere skriver.</p>${RADIO6.map((m,mi)=>`<p style="font:600 14px Oswald;margin:14px 0 4px">Melding ${mi+1}</p><div class="mxd" data-mi="${mi}"></div><input class="mxi" id="mxi${mi}" data-mi="${mi}" placeholder="Skriv bokstavene her" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Bokstaver for melding ${mi+1}">`).join('')}`;
 const MO_ANS='··· ––– ·–·· ·–';
 const BK0=[[2,4,2,1],[2,1,2,0],[4,5,2,0],[2,2,2,0],[0,3,3,0],[3,4,2,1],[4,2,2,1],[1,4,2,1]],ROCKS=[[1,1],[5,2]],EXITS=[[0,'Vestløpet','#f4f1e0'],[2,'Mololøpet','#e0322a'],[5,'Østløpet','#2fbf6a']];
@@ -785,7 +784,7 @@ function renderInner(){
  const net=L.role==='client'?`<span class="net ${L.status?'bad':''}" title="${L.status?'Frakoblet':'Tilkoblet'}"></span>`:'';
  $('ui').innerHTML=`<div class="hud"><span class="tm${l<600?' low':''}">${mmss(l)}</span><div class="pt"><b>${done?'Ferdig':'Del '+(S.part+1)+' · '+PARTS[S.part]}</b>${net}<span class="dot" style="background:${PC[i]}"></span> ${esc(nm(i))}${L.code?' · rom '+esc(L.code):''}</div><button class="ib" data-a="askleave" aria-label="Tilbake til start" style="margin-right:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></button><button class="ib" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button></div>${m.html}${done?`<div class="story" style="background:linear-gradient(#05091400 0,#050914dd 45%,#050914f7 70%)"><span class="k">Brukt tid ${mmss(budget()-l)}</span><h1>Saken er løst</h1><p>Hint brukt: ${S.hints.reduce((a,b)=>a+b,0)}. Feil forsøk: ${S.wrong}.</p><p>På forsiden kan dere velge hvilken del dere starter fra.</p><button class="go" data-a="again">Spill igjen</button><button class="go alt2" data-a="leave">Til forsiden</button></div>`:`<div class="inv">${inv}</div>`}${L.status&&!done?`<div class="toast" role="status">${esc(L.status)}</div>`:''}${keepSheet?'<div id="shph"></div>':sheet}${toast}${story}`;
  afterMount(m);
- fillMx();
+ fillMx();if(!game.querySelector('.mpeek'))game.classList.remove('peek');
  if(L.ask==='leave'){const others=S.players.filter(p=>p.on&&p.pid!==L.pid);const d=document.createElement('div');d.className='ask';d.innerHTML=`<div role="dialog" aria-label="Tilbake til start"><h2>Tilbake til start?</h2><p>${L.role==='solo'?'Spillet avsluttes.':L.role==='host'&&others.length?`Du er vert. ${esc(others[0].name)} tar over som vert, og resten av laget spiller videre.`:L.role==='host'?'Rommet stenges.':'Du forlater laget. De andre spiller videre.'}</p><button class="go" data-a="leave">Ja, gå til start</button><button class="go alt2" data-a="noleave">Bli i spillet</button></div>`;$('ui').appendChild(d)}
  if(L.role&&L.role!=='solo'&&S.phase==='play'){const lk=L.intro<S.part?null:(L.sheet||null);if(L.sentLook!==lk){L.sentLook=lk;setTimeout(()=>dispatch({t:'look',id:lk}),0)}}
  if(keepSheet){const sc=keepSheet.querySelector('.sb'),y=sc?sc.scrollTop:0;$('shph').replaceWith(keepSheet);if(sc)sc.scrollTop=y}else{const ns=game.querySelector('.sheet');if(ns)ns._html=sheet}
