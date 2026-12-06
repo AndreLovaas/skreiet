@@ -50,6 +50,11 @@ button:focus-visible{outline:3px solid var(--frost);outline-offset:2px}
 .inv button svg{width:34px;height:34px}
 .inv .lk{border-color:var(--frost);color:var(--frost)}
 .inv .old{opacity:.6}
+.ask{position:absolute;inset:0;z-index:60;background:#050914cc;display:grid;place-items:center;padding:24px}.ask>div{background:#f3ecdc;color:#2a2219;border-radius:16px;padding:18px 18px 12px;max-width:340px;width:100%}.ask h2{margin:0 0 6px;font:600 21px Oswald,sans-serif}.ask p{margin:0 0 12px;font:15px/1.45 Inter}.ask .go{margin-bottom:8px}.ask .go.alt2{color:#2a2219;border-color:#c9bb9f;background:transparent}
+.inv button{position:relative}.vds{position:absolute;top:3px;right:3px;display:flex;gap:2px;font-style:normal}
+.vd{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;font:700 10px Inter;color:#0b1124;border:1.5px solid #0b1124;margin-left:3px;vertical-align:middle}
+.vds .vd{margin:0;width:14px;height:14px;font-size:9px}
+.vwho{font:500 12px Inter;color:#5a4c38;white-space:nowrap}
 .sheet{position:absolute;left:0;right:0;bottom:0;top:64px;z-index:5;background:var(--paper);color:#2a2219;border-radius:22px 22px 0 0;display:flex;flex-direction:column;box-shadow:0 -20px 40px #0008;animation:rise .25s ease-out}
 @keyframes rise{from{transform:translateY(40px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.sheet,.toast{animation:none}}
@@ -558,7 +563,7 @@ function hintView(){const p=S.part,h=S.hints[p];return `<p class="sub">Hint dele
 
 /* ---------- state ---------- */
 const fresh=()=>({players:[],n:1,phase:'lobby',part:0,t0:0,tEnd:0,pen:0,hints:PARTS.map(()=>0),wrong:0,feed:[],l1:[],l2:[],l3:[0,0,0,0],l4:[0,0,0,0],bk:BK0.map(b=>[b[0],b[1]]),bkm:0,ch:null,kurs:null,dist:null,su:Array(36).fill(0),ku:null,kc:'',mo:'',ac:[null,null,null,null],from:0,wheel:0,pad:'',notes:'',hit:null,trial:{Skrei:1,Sei:1,Lange:1,Brosme:1}});
-let S=fresh();
+let S=fresh();window.__t={get S(){return S},get L(){return L},dispatch:a=>dispatch(a),render:()=>render()};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const L={me:0,sheet:null,intro:-1,seen:0,snd:0,scope:{},sound:true,role:null,code:'',status:'',err:'',name:store.get('skreiet-name')||'',pid:store.get('skreiet-pid')||Math.random().toString(36).slice(2,10),skew:0,dragging:false,pending:false};
 store.set('skreiet-pid',L.pid);
@@ -579,6 +584,7 @@ function apply(a,by){
  case 'wl':S.hit=a.x;S.pad=(S.pad||'')+AL[((a.x-S.wheel)%29+29)%29];break;
  case 'pd':S.pad=a.v==='bs'?(S.pad||'').slice(0,-1):a.v==='clr'?'':(S.pad||'')+'·';break;
  case 'notes':S.notes=String(a.v).slice(0,4000);break;
+ case 'look':S.look=S.look||{};S.look[by]=a.id==null?null:String(a.id).slice(0,24);break;
  case 'tr':S.trial[a.f]=Math.max(1,Math.min(9,S.trial[a.f]+a.d));break;
  case 'l1':{const j=[0,1,2,3].find(j=>S.l1[j]==null);if(j!=null)S.l1[j]=a.v;break}
  case 'l2':{const j=[0,1,2,3].find(j=>!S.l2[j]);if(j!=null)S.l2[j]=a.v;break}
@@ -614,13 +620,14 @@ function changed(){
  L.snd=S.feed.length;mood();
  if(L.dragging){L.pending=true;return}render();
 }
-function host(code,resume){
- L.role='host';L.code=code;L.status='Oppretter rommet…';L.err='';
+const hostPid=()=>S.host||(S.players[0]&&S.players[0].pid);
+function host(code,resume,tries){
+ L.role='host';L.code=code;L.status=L.takeover?'Du tar over som vert…':'Oppretter rommet…';L.err='';
  if(!resume){S=fresh();S.players=[{pid:L.pid,name:L.name||'Spiller 1',on:true}]}
- L.me=0;render();
+ S.host=L.pid;L.me=Math.max(0,S.players.findIndex(p=>p.pid===L.pid));render();
  if(peer)try{peer.destroy()}catch(e){}
  peer=new Peer(PREFIX+code.toLowerCase(),PO);
- peer.on('open',()=>{L.status='';broadcast();render()});
+ peer.on('open',()=>{L.status='';if(L.takeover){L.takeover=false;if(S.phase!=='lobby')S.feed.push({by:L.me,t:`${nm(L.me)} har tatt over som vert.`,k:''})}broadcast();changed()});
  peer.on('connection',c=>{
   c.on('data',d=>{
    if(!d||typeof d!=='object')return;
@@ -633,34 +640,42 @@ function host(code,resume){
   });
   c.on('close',()=>{conns.delete(c);const p=S.players.find(p=>p.pid===c.pid);if(p&&![...conns].some(x=>x.pid===c.pid)){p.on=false;changed();broadcast()}});
  });
- peer.on('disconnected',()=>{L.status='Mistet kontakt med tjeneren. Prøver igjen…';render();setTimeout(()=>{try{peer.reconnect()}catch(e){}},1500)});
+ const pk=peer;peer.on('disconnected',()=>{if(pk!==peer||L.role!=='host'||L.takeover||L.status)return;L.status='Mistet kontakt med tjeneren. Prøver igjen…';render();setTimeout(()=>{if(pk===peer)try{peer.reconnect()}catch(e){}},1500)});
  peer.on('error',e=>{
-  if(e.type==='unavailable-id'){if(resume){L.status='Rommet frigjøres. Prøver igjen om litt…';render();setTimeout(()=>host(code,true),4000)}else host(newCode(),false);return}
+  if(e.type==='unavailable-id'){if(resume){if((tries||0)>=2&&(!L.takeover||L.takeRank>0)){L.takeover=false;join(code,true);return}L.status=L.takeover?'Du tar over som vert. Venter på at rommet blir ledig…':'Rommet frigjøres. Prøver igjen om litt…';render();setTimeout(()=>{if(L.role==='host')host(code,true,(tries||0)+1)},3000)}else host(newCode(),false);return}
   if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'){L.status='Får ikke kontakt med nettet. Prøver igjen…';render();setTimeout(()=>{try{peer.reconnect()}catch(x){host(code,true)}},3000);return}
   if(e.type!=='peer-unavailable'){L.err='Feil: '+e.type;render()}
  });
 }
 let retryT=0;
-function join(code){
- L.role='client';L.code=code.toUpperCase();L.status='Kobler til rom '+L.code+'…';L.err='';S=fresh();render();
+/* if the host disappears, the next connected player on the list takes over */
+function lostHost(){
+ if(L.role!=='client'||!S.players.length)return false;
+ if(!L.lostT)L.lostT=Date.now();
+ const hp=hostPid(),cand=S.players.filter(p=>p.pid!==hp&&p.on),rank=cand.findIndex(p=>p.pid===L.pid);
+ if(rank<0)return false;
+ if(Date.now()-L.lostT>=rank*40000){L.lostT=0;const old=S.players.find(p=>p.pid===hp);if(old)old.on=false;S.players.forEach(p=>{if(p.pid!==L.pid)p.on=false});clearTimeout(retryT);const oc=conn;conn=null;if(oc)try{oc.close()}catch(e){}L.takeover=true;L.takeRank=rank;host(L.code,true);return true}
+ L.status=`Verten er borte. ${esc(cand[0].name)} tar over…`;render();return false}
+function join(code,keep){
+ L.role='client';L.code=code.toUpperCase();L.status='Kobler til rom '+L.code+'…';L.err='';L.lostT=0;if(!keep)S=fresh();render();
  history.replaceState(null,'','?rom='+L.code);
  const go=()=>{
   if(conn)try{conn.close()}catch(e){}
   conn=peer.connect(PREFIX+L.code.toLowerCase(),{reliable:true});
-  const to=setTimeout(()=>{if(!conn.open){L.status='';L.err='Fant ikke rommet '+L.code+'. Sjekk koden, og at verten har spillet åpent.';render()}},12000);
-  conn.on('open',()=>{clearTimeout(to);L.status='';L.err='';conn.send({type:'hello',pid:L.pid,name:L.name})});
-  conn.on('data',d=>{if(!d)return;if(d.type==='state'){const first=!S.players.length;S=d.S;L.skew=d.now-Date.now();L.me=Math.max(0,S.players.findIndex(p=>p.pid===L.pid));if(first){L.snd=S.feed.length;L.seen=S.feed.length}changed()}if(d.type==='refuse'){L.err=d.why;L.status='';render()}});
-  conn.on('close',()=>{if(L.role!=='client')return;L.status='Mistet kontakt med verten. Prøver igjen…';render();clearTimeout(retryT);retryT=setTimeout(go,3000)});
+  const c0=conn,to=setTimeout(()=>{if(c0===conn&&!c0.open&&L.role==='client'){if(S.players.length){if(!lostHost()){clearTimeout(retryT);retryT=setTimeout(go,3000)}}else{L.status='';L.err='Fant ikke rommet '+L.code+'. Sjekk koden, og at verten har spillet åpent.';render()}}},8000);
+  conn.on('open',()=>{clearTimeout(to);L.status='';L.err='';L.lostT=0;conn.send({type:'hello',pid:L.pid,name:L.name})});
+  conn.on('data',d=>{if(!d)return;if(d.type==='state'){const first=!S.players.length;S=d.S;L.skew=d.now-Date.now();L.me=Math.max(0,S.players.findIndex(p=>p.pid===L.pid));if(first){L.snd=S.feed.length;L.seen=S.feed.length}changed()}if(d.type==='refuse'){L.err=d.why;L.status='';render()}if(d.type==='bye'){try{conn.close()}catch(e){}}});
+  conn.on('close',()=>{if(L.role!=='client'||c0!==conn)return;if(S.players.length&&lostHost())return;if(!L.lostT)L.status='Mistet kontakt med verten. Prøver igjen…';render();clearTimeout(retryT);retryT=setTimeout(go,S.players.length?1500:3000)});
  };
  if(peer)try{peer.destroy()}catch(e){}
  peer=new Peer(PO);
  peer.on('open',go);
- peer.on('error',e=>{if(e.type==='peer-unavailable'){L.status='';L.err='Fant ikke rommet '+L.code+'. Sjekk koden, og at verten har spillet åpent.';render();clearTimeout(retryT);retryT=setTimeout(go,4000);return}L.status='Nettverksfeil ('+e.type+'). Prøver igjen…';render()});
+ peer.on('error',e=>{if(L.role!=='client')return;if(e.type==='peer-unavailable'){if(S.players.length){if(!lostHost()){clearTimeout(retryT);retryT=setTimeout(go,2000)}return}L.status='';L.err='Fant ikke rommet '+L.code+'. Sjekk koden, og at verten har spillet åpent.';render();clearTimeout(retryT);retryT=setTimeout(go,4000);return}L.status='Nettverksfeil ('+e.type+'). Prøver igjen…';render()});
  peer.on('disconnected',()=>{setTimeout(()=>{try{peer.reconnect()}catch(e){}},1500)});
 }
 const fromSel=()=>{const e=$('from');return e?+e.value:0};
 function solo(){const fr=fromSel();L.role='solo';L.me=0;S=fresh();S.players=[{pid:L.pid,name:L.name||'Deg',on:true}];apply({t:'start',from:fr},0);L.intro=-1;changed()}
-function leave(){if(peer)try{peer.destroy()}catch(e){}peer=null;conn=null;conns.clear();if(L.role==='host')store.del('skreiet-host');L.role=null;L.code='';L.err='';L.status='';S=fresh();L.sheet=null;L.intro=-1;history.replaceState(null,'',location.pathname);render()}
+function leave(){L.sentLook=undefined;L.ask=null;L.takeover=false;clearTimeout(retryT);if(L.role==='host')conns.forEach(c=>{try{c.send({type:'bye'})}catch(e){}});const pr=peer;peer=null;if(pr)setTimeout(()=>{try{pr.destroy()}catch(e){}},300);conn=null;conns.clear();if(L.role==='host')store.del('skreiet-host');L.role=null;L.code='';L.err='';L.status='';S=fresh();L.sheet=null;L.intro=-1;history.replaceState(null,'',location.pathname);render()}
 
 /* ---------- photo scenes + atmosphere ---------- */
 function sceneHtml(key,part,dark){
@@ -687,8 +702,12 @@ document.documentElement.style.setProperty('--grain',`url(${GRAIN})`);
 
 /* ---------- render ---------- */
 const game=$('game');let local=null,lt=0;
-function myItems(i){return ITEMS[S.part].map((it,k)=>({...it,p:S.part,o:owner(S.part,k)})).filter(it=>it.o===i)}
-function padView(){return `<p class="sub">Notatblokka er felles. Alle på laget ser det samme.</p>${S.part===1?`<p style="font:600 15px Oswald;margin:4px 0">Fra kodehjulet</p>${padBox(true)}`:''}<p style="font:600 15px Oswald;margin:14px 0 4px">Notater</p><textarea id="notes" rows="6" placeholder="Skriv det dere finner ut her">${esc(S.notes||'')}</textarea><p style="font:600 15px Oswald;margin:14px 0 4px">Hvem har hva</p>${ITEMS[S.part].map((it,k)=>{const o=owner(S.part,k);return `<div class="chk"><span>${it.t}</span><span><span class="dot" style="background:${PC[o]}"></span> ${esc(nm(o))}</span></div>`}).join('')}`}
+function myItems(i){return ITEMS[S.part].map((it,k)=>({...it,p:S.part}))}
+/* who else is looking at what */
+function viewers(id){const lk=S.look||{};return S.players.map((p,j)=>j).filter(j=>j!==L.me&&S.players[j].on&&lk[j]===id)}
+const vDots=(id,sz)=>viewers(id).map(j=>`<span class="vd" style="background:${PC[j]}" title="${esc(nm(j))} ser på dette">${j+1}</span>`).join('');
+const vSvg=id=>{const v=viewers(id);return v.map((j,q)=>`<g transform="translate(${(q-(v.length-1)/2)*15} -25)"><circle r="7.5" fill="${PC[j]}" stroke="#0b1124" stroke-width="1.6"/><text y="3" text-anchor="middle" font-size="9" font-weight="700" font-family="Inter" fill="#0b1124">${j+1}</text></g>`).join('')};
+function padView(){return `<p class="sub">Notatblokka er felles. Alle på laget ser det samme.</p>${S.part===1?`<p style="font:600 15px Oswald;margin:4px 0">Fra kodehjulet</p>${padBox(true)}`:''}<p style="font:600 15px Oswald;margin:14px 0 4px">Notater</p><textarea id="notes" rows="6" placeholder="Skriv det dere finner ut her">${esc(S.notes||'')}</textarea>${S.players.length>1?`<p style="font:600 15px Oswald;margin:14px 0 4px">Hvem ser på hva</p>${S.players.map((p,j)=>{const id=(S.look||{})[j],it=id&&ITEMS[S.part].find(x=>x.id===id),w=j===L.me?'Notatblokk':!p.on?'borte':id==='@lock'?'Låsen':id==='@pad'?'Notatblokk':id==='@hint'?'Hint':it?it.t:'Scenen';return `<div class="chk"><span><span class="dot" style="background:${PC[j]}"></span> ${esc(nm(j))}${j===L.me?' (deg)':''}</span><span>${w}</span></div>`}).join('')}`:''}`}
 function render(){
  const na=document.activeElement&&document.activeElement.id==='notes'?document.activeElement:null,nv=na?{v:na.value,s:na.selectionStart,e:na.selectionEnd}:null;
  const sb0=game.querySelector('.sb'),keep=sb0?{id:L.sheet,y:sb0.scrollTop}:null,tt0=game.querySelector('.tt'),ttx=tt0?tt0.scrollLeft:0;
@@ -702,7 +721,7 @@ function fromHtml(){const mx=LAST;return `<label for="from">Start fra</label><se
 function lobbyHtml(){
  const bg='';
  const msg=`${L.status?`<p class="stat">${esc(L.status)}</p>`:''}${L.err?`<p class="err">${esc(L.err)}</p>`:''}`;
- const plist=()=>S.players.map((p,i)=>`<div class="pl"><span class="dot" style="background:${PC[i]}"></span>${esc(p.name)}${i===0?' (vert)':''}${p.pid===L.pid?' · deg':''}<span class="on ${p.on?'':'off'}">${p.on?'tilkoblet':'borte'}</span></div>`).join('');
+ const plist=()=>S.players.map((p,i)=>`<div class="pl"><span class="dot" style="background:${PC[i]}"></span>${esc(p.name)}${p.pid===hostPid()?' (vert)':''}${p.pid===L.pid?' · deg':''}<span class="on ${p.on?'':'off'}">${p.on?'tilkoblet':'borte'}</span></div>`).join('');
  if(!L.role){
   const urlCode=(new URLSearchParams(location.search).get('rom')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
   const saved=store.get('skreiet-host');const canResume=saved&&saved.code&&Date.now()-saved.t<6*3600e3;
@@ -719,20 +738,22 @@ function renderInner(){
  if(S.phase==='lobby'||!L.role){mountScene('lobby',0,false,'');$('ui').innerHTML=lobbyHtml();return}
  const i=L.me,l=left(),done=S.phase==='won';
  const K=done||SCN[S.part]?1024/390:1;
- const hs=done?'':ITEMS[S.part].map((it,k)=>{const o=owner(S.part,k),m=o===i;return `<g class="hs ${m?'mine':''}" data-a="${m?'open':'theirs'}" data-id="${it.id}" data-o="${o}" transform="translate(${it.x} ${it.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/>${m?`<circle class="ring" r="17"/><circle r="3" fill="#ffd27a"/>`:`<circle r="9" fill="${PC[o]}" stroke="#0b1124" stroke-width="2"/><text y="3.5" text-anchor="middle" font-size="10" font-weight="700" font-family="Inter" fill="#0b1124">${o+1}</text>`}</g>`}).join('')+(()=>{const Lk=LOCKS[S.part];return `<g class="hs" data-a="lock" transform="translate(${Lk.x} ${Lk.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/><circle r="15" fill="#0b1124cc" stroke="#8fe3ef" stroke-width="2"/><path d="M0 -7 a3.5 3.5 0 1 1 0 7 l3 6 h-6 l3 -6" fill="#8fe3ef"/></g>`})();
+ const hs=done?'':ITEMS[S.part].map(it=>`<g class="hs mine" data-a="open" data-id="${it.id}" transform="translate(${it.x} ${it.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/><circle class="ring" r="17"/><circle r="3" fill="#ffd27a"/>${vSvg(it.id)}</g>`).join('')+(()=>{const Lk=LOCKS[S.part];return `<g class="hs" data-a="lock" transform="translate(${Lk.x} ${Lk.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/><circle r="15" fill="#0b1124cc" stroke="#8fe3ef" stroke-width="2"/><path d="M0 -7 a3.5 3.5 0 1 1 0 7 l3 6 h-6 l3 -6" fill="#8fe3ef"/>${vSvg('@lock')}</g>`})();
  const m=mountScene(done?'end':'p'+S.part,done?0:S.part,done,hs);
- const inv=done?'':`<button class="lk" data-a="lock">${ico.lock}Låsen</button>${myItems(i).map(it=>`<button data-a="open" data-id="${it.id}">${ico[it.i]}${it.t}</button>`).join('')}<button data-a="pad">${ico.doc}Notatblokk</button><button data-a="hints">${ico.hint}Hint</button>`;
+ const inv=done?'':`<button class="lk" data-a="lock">${ico.lock}Låsen<i class="vds">${vDots('@lock')}</i></button>${myItems(i).map(it=>`<button data-a="open" data-id="${it.id}">${ico[it.i]}${it.t}<i class="vds">${vDots(it.id)}</i></button>`).join('')}<button data-a="pad">${ico.doc}Notatblokk<i class="vds">${vDots('@pad')}</i></button><button data-a="hints">${ico.hint}Hint<i class="vds">${vDots('@hint')}</i></button>`;
  let sheet='';const sh=L.sheet;const prevSheet=!!game.querySelector('.sheet');const prevToast=(game.querySelector('.toast')||{}).textContent||'';
  if(sh&&!done){const it=ITEMS[S.part].find(x=>x.id===sh);if(!it&&sh[0]!=='@')L.sheet=null;else{const t=sh==='@lock'?LOCKS[S.part].t:sh==='@hint'?'Hint · '+PARTS[S.part]:sh==='@pad'?'Notatblokk':it.t;
  const tabs=[{id:'@lock',t:'Låsen'},...myItems(i).map(x=>({id:x.id,t:x.t})),{id:'@pad',t:'Notatblokk'},{id:'@hint',t:'Hint'}];
- sheet=`<div class="sheet${prevSheet?' still':''}" role="dialog" aria-label="${t}"><div class="sh"><h2>${t}</h2><button data-a="close" aria-label="Lukk">×</button></div><nav class="tt">${tabs.map(x=>`<button data-a="tab" data-id="${x.id}" aria-current="${x.id===sh}">${x.t}</button>`).join('')}</nav><div class="sb">${sh==='@lock'?lockView():sh==='@hint'?hintView():sh==='@pad'?padView():view(sh)}</div></div>`}}
+ sheet=`<div class="sheet${prevSheet?' still':''}" role="dialog" aria-label="${t}"><div class="sh"><h2>${t}</h2>${viewers(sh).length?`<span class="vwho">${viewers(sh).map(j=>`<span class="vd" style="background:${PC[j]}">${j+1}</span>`).join('')} ser også</span>`:''}<button data-a="close" aria-label="Lukk">×</button></div><nav class="tt">${tabs.map(x=>`<button data-a="tab" data-id="${x.id}" aria-current="${x.id===sh}">${x.t}${vDots(x.id)}</button>`).join('')}</nav><div class="sb">${sh==='@lock'?lockView():sh==='@hint'?hintView():sh==='@pad'?padView():view(sh)}</div></div>`}}
  let story='';
  if(done&&L.intro<PARTS.length)story=storyHtml(PARTS.length);else if(!done&&L.intro<S.part)story=storyHtml(S.part);
  const oldSheet=game.querySelector('.sheet'),keepSheet=sheet&&oldSheet&&oldSheet._html===sheet?oldSheet:null;
  let toast='';const f=local||S.feed.slice(L.seen).filter(e=>e.by!==i).pop();if(f&&!story)toast=`<div class="toast${prevToast.trim()===String(f.t).trim()?' still':''}" role="status"><span class="dot" style="background:${PC[f.by]||'#8fe3ef'}"></span> ${esc(f.t)}</div>`;
  const net=L.role==='client'?`<span class="net ${L.status?'bad':''}" title="${L.status?'Frakoblet':'Tilkoblet'}"></span>`:'';
- $('ui').innerHTML=`<div class="hud"><span class="tm${l<600?' low':''}">${mmss(l)}</span><div class="pt"><b>${done?'Ferdig':'Del '+(S.part+1)+' · '+PARTS[S.part]}</b>${net}<span class="dot" style="background:${PC[i]}"></span> ${esc(nm(i))}${L.code?' · rom '+esc(L.code):''}</div><button class="ib" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button></div>${m.html}${done?`<div class="story" style="background:linear-gradient(#05091400 0,#050914dd 45%,#050914f7 70%)"><span class="k">Brukt tid ${mmss(budget()-l)}</span><h1>Saken er løst</h1><p>Hint brukt: ${S.hints.reduce((a,b)=>a+b,0)}. Feil forsøk: ${S.wrong}.</p><p>På forsiden kan dere velge hvilken del dere starter fra.</p><button class="go" data-a="again">Spill igjen</button><button class="go alt2" data-a="leave">Til forsiden</button></div>`:`<div class="inv">${inv}</div>`}${L.status&&!done?`<div class="toast" role="status">${esc(L.status)}</div>`:''}${keepSheet?'<div id="shph"></div>':sheet}${toast}${story}`;
+ $('ui').innerHTML=`<div class="hud"><span class="tm${l<600?' low':''}">${mmss(l)}</span><div class="pt"><b>${done?'Ferdig':'Del '+(S.part+1)+' · '+PARTS[S.part]}</b>${net}<span class="dot" style="background:${PC[i]}"></span> ${esc(nm(i))}${L.code?' · rom '+esc(L.code):''}</div><button class="ib" data-a="askleave" aria-label="Tilbake til start" style="margin-right:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></button><button class="ib" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button></div>${m.html}${done?`<div class="story" style="background:linear-gradient(#05091400 0,#050914dd 45%,#050914f7 70%)"><span class="k">Brukt tid ${mmss(budget()-l)}</span><h1>Saken er løst</h1><p>Hint brukt: ${S.hints.reduce((a,b)=>a+b,0)}. Feil forsøk: ${S.wrong}.</p><p>På forsiden kan dere velge hvilken del dere starter fra.</p><button class="go" data-a="again">Spill igjen</button><button class="go alt2" data-a="leave">Til forsiden</button></div>`:`<div class="inv">${inv}</div>`}${L.status&&!done?`<div class="toast" role="status">${esc(L.status)}</div>`:''}${keepSheet?'<div id="shph"></div>':sheet}${toast}${story}`;
  afterMount(m);
+ if(L.ask==='leave'){const others=S.players.filter(p=>p.on&&p.pid!==L.pid);const d=document.createElement('div');d.className='ask';d.innerHTML=`<div role="dialog" aria-label="Tilbake til start"><h2>Tilbake til start?</h2><p>${L.role==='solo'?'Spillet avsluttes.':L.role==='host'&&others.length?`Du er vert. ${esc(others[0].name)} tar over som vert, og resten av laget spiller videre.`:L.role==='host'?'Rommet stenges.':'Du forlater laget. De andre spiller videre.'}</p><button class="go" data-a="leave">Ja, gå til start</button><button class="go alt2" data-a="noleave">Bli i spillet</button></div>`;$('ui').appendChild(d)}
+ if(L.role&&L.role!=='solo'&&S.phase==='play'){const lk=L.intro<S.part?null:(L.sheet||null);if(L.sentLook!==lk){L.sentLook=lk;setTimeout(()=>dispatch({t:'look',id:lk}),0)}}
  if(keepSheet){const sc=keepSheet.querySelector('.sb'),y=sc?sc.scrollTop:0;$('shph').replaceWith(keepSheet);if(sc)sc.scrollTop=y}else{const ns=game.querySelector('.sheet');if(ns)ns._html=sheet}
  if(toast&&!local)setTimeout(()=>{if(L.seen!==S.feed.length){L.seen=S.feed.length;render()}},3000);
  bindDrag();
@@ -774,6 +795,8 @@ game.addEventListener('click',e=>{
  if(a==='start'){dispatch({t:'start',from:fromSel()});return}
  if(a==='intro'){L.intro=S.phase==='won'?PARTS.length:S.part;render();return}
  if(a==='flukt'){L.fl=1;render();return}
+ if(a==='askleave'){L.ask='leave';render();return}
+ if(a==='noleave'){L.ask=null;render();return}
  if(a==='snd'){L.sound=!L.sound;audio();mood();render();return}
  if(a==='open'||a==='tab'){L.sheet=b.dataset.id;render();return}
  if(a==='theirs'){local={by:+b.dataset.o,t:`Det ligger noe her, men ${nm(+b.dataset.o)} har det. Spør hva de ser.`};render();clearTimeout(lt);lt=setTimeout(()=>{local=null;render()},3000);return}
