@@ -591,7 +591,6 @@ game.addEventListener('click',e=>{
 });
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&A&&A.ctx.state==='suspended')A.ctx.resume()});
 {const c=(new URLSearchParams(location.search).get('rom')||'').toUpperCase().replace(/[^A-Z]/g,'');if(c.length===4&&L.name&&sessionStorage.getItem('skreiet-joined')===c)join(c);}
-window.__t={get S(){return S},L,dispatch};
 window.addEventListener('beforeunload',()=>{if(L.role==='client')try{sessionStorage.setItem('skreiet-joined',L.code)}catch(e){}});
 render();
 
