@@ -139,6 +139,21 @@ textarea{width:100%;font:16px/1.4 Inter;border:1px solid #c9bb9f;border-radius:1
 .qrw{align-items:flex-start;margin:6px 0 10px}
 .net{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7fe0a0;margin-right:6px}.net.bad{background:#ff7a66}
 .pt .dot{width:8px;height:8px;vertical-align:0}
+.scene{overflow:hidden;background:#05070d}
+.bgimg{filter:brightness(.82) contrast(1.08) saturate(.8)}
+.bgimg.dark{filter:brightness(.5) contrast(1.1) saturate(.6)}
+svg.drawn{filter:brightness(.62) saturate(.65) contrast(1.05)}
+.flk{mix-blend-mode:screen;animation:flk 5.3s infinite steps(1)}
+.flk.f1{animation-duration:7.1s;animation-delay:-2s}
+@keyframes flk{0%{opacity:.9}7%{opacity:.6}8%{opacity:.95}31%{opacity:.85}33%{opacity:.5}34%{opacity:.9}62%{opacity:1}64%{opacity:.7}65%{opacity:.92}100%{opacity:.88}}
+.scene canvas.fx,.scene .fog,.scene .vig,.scene .grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scene .fog{background:radial-gradient(ellipse 60% 22% at 30% 62%,#a9b8d633,transparent 70%),radial-gradient(ellipse 55% 18% at 75% 70%,#a9b8d626,transparent 70%);animation:fog 38s ease-in-out infinite alternate}
+@keyframes fog{to{transform:translateX(-14%)}}
+.scene .vig{background:radial-gradient(ellipse 75% 65% at 50% 48%,transparent 45%,#000a 100%)}
+.scene .grain{background-image:var(--grain);opacity:.09;mix-blend-mode:overlay;animation:grain 1s steps(4) infinite}
+@keyframes grain{25%{background-position:37px 61px}50%{background-position:-53px 23px}75%{background-position:19px -41px}}
+@media(prefers-reduced-motion:reduce){.flk,.scene .fog,.scene .grain{animation:none}}
+.hs{cursor:pointer}
 </style>
 </head>
 <body>
@@ -182,18 +197,19 @@ const BAL=[[['Skrei','Skrei','1'],['Sei'],0],[['Lange','Skrei'],['Brosme'],0],[[
 const QR=(()=>{let s=1962,m='';const on=(x,y)=>{for(const[a,b]of[[0,0],[18,0],[0,18]])if(x>=a&&x<a+7&&y>=b&&y<b+7){const dx=x-a,dy=y-b;return dx==0||dy==0||dx==6||dy==6||(dx>1&&dx<5&&dy>1&&dy<5)}s=s*16807%2147483647;return s%2==0};for(let y=0;y<25;y++)for(let x=0;x<25;x++)if(on(x,y))m+=`M${x} ${y}h1v1h-1z`;return `<svg viewBox="0 0 25 25" aria-label="QR-kode (illustrasjon)"><path d="${m}" fill="#0b1124"/></svg>`})();
 
 /* ---------- data ---------- */
-const HAV='N-15-V';
-const LOG=[['06.50','N-51-V',null,'Inn med 4 200 kg. Lossing Vik Fiskebruk.'],['07.30',HAV,null,'«Havørn» inn. Ingen fangst innmeldt.'],['09.40',HAV,6,''],['10.10','N-51-V',7,'Ut igjen til feltet.'],['11.15',HAV,'K','Ba om los? Avslått.'],['12.05',HAV,2,''],['12.50','N-150-V',2,'Proviant til «Nordstjerna».'],['15.20',HAV,1,'Sett folk gå i land med en kasse.'],['16.05','N-51-V',9,''],['16.40','N-150-V','N','Ingen skade.'],['13.30',HAV,5,'Glemt å føre. Rettet kl. 17. – H.J.']];
-const REG=[['Havørn',HAV,'Johan Kvalvik','Tromsø','Snurper/tråler, 98 fot'],['Nordstjerna','N-150-V','Ole Hansen','Henningsvær','Line, 52 fot'],['Måsøy','N-51-V','Peder Karlsen','Henningsvær','Garn, 46 fot'],['Skarvøy','N-115-V','Einar Moe','Kabelvåg','Juksa, 34 fot'],['Ellinor','N-5-V','Arne Jakobsen','Svolvær','Line, 41 fot']];
+const HAV='N-27-B';
+const LOG=[['06.50','N-72-B',null,'Inn med 4 200 kg. Lossing Vik Fiskebruk.'],['07.30',HAV,null,'«Havørn» inn. Ingen fangst innmeldt.'],['09.40',HAV,6,''],['10.10','N-72-B',7,'Ut igjen til feltet.'],['11.15',HAV,'K','Ba om los? Avslått.'],['12.05',HAV,2,''],['12.50','N-27-V',2,'Proviant til «Nordstjerna».'],['15.20',HAV,1,'Sett folk gå i land med en kasse.'],['16.05','N-72-B',9,''],['16.40','N-27-V','N','Ingen skade.'],['13.30',HAV,5,'Glemt å føre. Rettet kl. 17. – H.J.']];
+const REG=[['Havørn',HAV,'Johan Kvalvik','Tromsø','Snurper/tråler, 98 fot'],['Nordstjerna','N-27-V','Ole Hansen','Henningsvær','Line, 52 fot'],['Måsøy','N-72-B','Peder Karlsen','Henningsvær','Garn, 46 fot'],['Skarvøy','N-115-V','Einar Moe','Kabelvåg','Juksa, 34 fot'],['Ellinor','N-7-B','Arne Jakobsen','Svolvær','Line, 41 fot']];
 const BLD=[['square','Salteriet',20,40,52,30],['circle','Tranbrenneriet',90,30,40,26],['para_r','Naustet',140,70,28,34],['para_l','Ishuset',30,100,46,30],['tri_e','Bryggekontoret',88,90,44,22],['tri_f','Rorbua',138,30,26,24]];
 const USE=[['Bryggekontoret','Kontor, vekt og telefon'],['Ishuset','Is fra Vågsvatnet, fersk fisk'],['Naustet','Båter og bruk, garnloft'],['Rorbua','Losji for fremmede fiskere'],['Salteriet','Salting av klippfisk, saltlager'],['Tranbrenneriet','Damping av lever, tranfat']];
 const ico={doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg>',book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>',flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 21V3M5 4l14 4-14 5"/></svg>',eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="14" r="4"/><circle cx="17" cy="14" r="4"/><path d="M12 14h1M5 10l2-5h3M19 10l-2-5h-3"/></svg>',wheel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 3v2M21 12h-2M12 21v-2M3 12h2"/></svg>',map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/></svg>',sign:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M9 10l3 4 3-4"/></svg>',scale:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6zM8 21h8"/></svg>',lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',hint:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',on:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>',off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'};
 
 const ITEMS=[
- [{id:'brev',t:'Brev fra Ingrid',i:'doc',x:72,y:466},{id:'dagbok',t:'Havnefogdens dagbok',i:'book',x:297,y:390},{id:'register',t:'Fartøyregister',i:'book',x:350,y:410},{id:'signal',t:'Signalbok',i:'flag',x:214,y:494},{id:'kikkert',t:'Kikkert',i:'eye',x:134,y:438}],
+ [{id:'brev',t:'Brev fra Ingrid',i:'doc',x:340,y:1185},{id:'dagbok',t:'Havnefogdens dagbok',i:'book',x:815,y:690},{id:'register',t:'Fartøyregister',i:'book',x:945,y:730},{id:'signal',t:'Signalbok',i:'flag',x:515,y:1060},{id:'kikkert',t:'Kikkert',i:'eye',x:720,y:880}],
  [{id:'kunder',t:'Viks kundebok',i:'book',x:62,y:447},{id:'kodebrev',t:'Kodebrevet',i:'doc',x:140,y:412},{id:'hjul',t:'Kodehjulet',i:'wheel',x:232,y:414},{id:'plan',t:'Bruksplan',i:'map',x:76,y:206},{id:'bruk',t:'Husliste',i:'book',x:240,y:236}],
- [{id:'lapp',t:'Vekterens lapp',i:'doc',x:332,y:178},{id:'vektA',t:'Vektboka, s. 1',i:'book',x:76,y:232},{id:'vektB',t:'Vektboka, s. 2',i:'book',x:119,y:503},{id:'prove',t:'Prøvevekta',i:'scale',x:236,y:168},{id:'frakt',t:'Fraktbrev',i:'doc',x:207,y:405}]];
-const LOCKS=[{t:'Kodelåsen på kontoret',x:61,y:418},{t:'Døra inn til bruket',x:319,y:396},{t:'Lasteluka',x:338,y:434}];
+ [{id:'lapp',t:'Vekterens lapp',i:'doc',x:898,y:615},{id:'vektA',t:'Vektboka, s. 1',i:'book',x:690,y:610},{id:'vektB',t:'Vektboka, s. 2',i:'book',x:510,y:1360},{id:'prove',t:'Prøvevekta',i:'scale',x:290,y:470},{id:'frakt',t:'Fraktbrev',i:'doc',x:440,y:832}]];
+const LOCKS=[{t:'Kodelåsen på Viks kontor',x:640,y:625},{t:'Døra inn til bruket',x:319,y:396},{t:'Lasteluka',x:775,y:1110}];
+const SCN=[{img:'img/havna.jpg',al:'xMaxYMid',snow:1,lamps:[[895,290,190],[815,700,120]]},null,{img:'img/ishuset.jpg',al:'xMaxYMid',snow:0,dust:1,lamps:[[455,185,230]]}];
 const STORY=[
  ['Del 1','Havna',['Henningsvær, mars 1962. Skreisesongen, og havna er full av båter.','Tråleren «Havørn», som lå i Kvitskarvfjorden hver natt i fjor, ligger nå her. Den fisker ikke. Den venter.','Ingrid Moe tror det den fant på fjordbunnen skal sørover med Hurtigruten i morgen. Kontoret til fiskekjøper Konrad Vik er låst. «Havørn» snakker med noen på land, og den gjør det med flagg.']],
  ['Del 2','Kontoret',['Låsen klikker, og døra til Konrad Viks kontor glir opp. Det lukter tran og sigarer.','På pulten ligger et brev skrevet i bokstavgrupper på fem, og en papirskive med to ringer av bokstaver.','Gjennom vinduet ser dere to menn bære en lang trekasse mellom husene på bruket. Den skal flyttes i natt, men hvor?']],
@@ -293,7 +309,7 @@ function harbour(){
  ${waves}
  ${fishrack(300,258,70)}
  ${rorbu(6,262,40,30,'#9e2f26',1,1)}${rorbu(52,270,34,26,'#a83a2c',1,2)}${rorbu(92,272,30,24,'#c9b48a',0,3)}${rorbu(128,276,26,20,'#8c2a22',1,4)}
- ${boat(214,350,1.15,{hull:'#1d2433',name:'HAVØRN',reg:'N-15-V',lit:1,flagK:1})}${boat(96,330,.62,{hull:'#3b4a3a',name:'MÅSØY',reg:'N-51-V',lit:0})}${boat(336,334,.7,{hull:'#5a2f2a',name:'NORDSTJ.',reg:'N-150-V',lit:1})}
+ ${boat(214,350,1.15,{hull:'#1d2433',name:'HAVØRN',reg:'N-27-B',lit:1,flagK:1})}${boat(96,330,.62,{hull:'#3b4a3a',name:'MÅSØY',reg:'N-72-B',lit:0})}${boat(336,334,.7,{hull:'#5a2f2a',name:'NORDSTJ.',reg:'N-27-V',lit:1})}
  <g>${planks(0,330,114,120,'#8c3a26',5)}<path d="M-8 332 L57 296 L122 332Z" fill="#251820"/><path d="M-4 330 L57 299 L118 330 L110 327 L57 304 L4 327Z" fill="#e9eef6" opacity=".9"/><rect x="0" y="330" width="114" height="3" fill="#efe8da"/>
  <rect x="10" y="338" width="94" height="14" fill="#1c1410"/><text x="57" y="348.5" font-family="Oswald" font-size="9" fill="#f2ead9" text-anchor="middle" letter-spacing="1">VIK FISKEBRUK A/S</text>
  ${win(14,364,20,18,1)}${win(84,364,20,18,0)}<rect x="46" y="384" width="30" height="64" fill="#3a1d14"/><rect x="49" y="388" width="24" height="26" fill="none" stroke="#24120c" stroke-width="2"/><rect x="49" y="418" width="24" height="26" fill="none" stroke="#24120c" stroke-width="2"/><circle cx="70" cy="416" r="1.8" fill="#d8b25a"/>
@@ -386,7 +402,7 @@ function view(id){
  case 'frakt':return `<p class="sub">Det Bergenske Dampskibsselskab · Hurtigruten · nr. 1962-0731 · Henningsvær → Bergen</p><table class="log"><thead><tr><th>Kasse</th><th>Innhold</th><th>Mottaker</th></tr></thead><tbody>${FISH.map((f,i)=>`<tr><td class="c">${i+1}</td><td>${f}, ferskfisk på is</td><td>Frk. A. Dahl, Bryggen, Bergen</td></tr>`).join('')}</tbody></table><p class="hw" style="margin-top:14px">Videre med nattoget fra Bergen. – K.</p>`;
  }}
 const legend=()=>`<div style="display:flex;flex-wrap:wrap;gap:10px;font-size:13px">${FISH.map(f=>`<span style="display:flex;align-items:center;gap:4px"><svg viewBox="0 0 22 9" width="36" height="15">${fish(f,0,.5)}</svg>${f}</span>`).join('')}<span style="display:flex;align-items:center;gap:4px"><svg viewBox="0 0 12 9" width="20" height="15">${lodd(0,.5)}</svg>lodd, 1 våg</span></div>`;
-function scopePano(){const b=(x,name,reg,col)=>`<g transform="translate(${x},0)"><rect x="-6" y="150" width="200" height="150" fill="#1b3550"/><path d="M0 170 L180 170 L160 230 L20 230Z" fill="${col}"/><text x="40" y="200" font-family="Oswald" font-size="20" fill="#f2ead9">${name}</text><text x="40" y="222" font-family="Oswald" font-size="15" fill="#f2ead9" letter-spacing="2">${reg}</text><rect x="70" y="120" width="60" height="50" fill="#e7e2d6"/><rect x="80" y="132" width="16" height="14" fill="#ffd27a"/><line x1="100" y1="120" x2="100" y2="20" stroke="#111" stroke-width="4"/></g>`;return `<rect x="-400" y="0" width="1400" height="160" fill="#2c3d78"/><path d="M-400 140 L-200 60 L0 120 L200 40 L420 110 L600 70 L900 130 L1000 160 L-400 160Z" fill="#26315c"/><rect x="-400" y="160" width="1400" height="140" fill="#1b3550"/>${b(-180,'MÅSØY','N-51-V','#3b4a3a')}${b(140,'HAVØRN','N-15-V','#1d2433')}${b(460,'NORDSTJERNA','N-150-V','#5a2f2a')}`}
+function scopePano(){const b=(x,name,reg,col)=>`<g transform="translate(${x},0)"><rect x="-6" y="150" width="200" height="150" fill="#1b3550"/><path d="M0 170 L180 170 L160 230 L20 230Z" fill="${col}"/><text x="40" y="200" font-family="Oswald" font-size="20" fill="#f2ead9">${name}</text><text x="40" y="222" font-family="Oswald" font-size="15" fill="#f2ead9" letter-spacing="2">${reg}</text><rect x="70" y="120" width="60" height="50" fill="#e7e2d6"/><rect x="80" y="132" width="16" height="14" fill="#ffd27a"/><line x1="100" y1="120" x2="100" y2="20" stroke="#111" stroke-width="4"/></g>`;return `<rect x="-400" y="0" width="1400" height="160" fill="#2c3d78"/><path d="M-400 140 L-200 60 L0 120 L200 40 L420 110 L600 70 L900 130 L1000 160 L-400 160Z" fill="#26315c"/><rect x="-400" y="160" width="1400" height="140" fill="#1b3550"/>${b(-180,'MÅSØY','N-72-B','#3b4a3a')}${b(140,'HAVØRN','N-27-B','#1d2433')}${b(460,'NORDSTJERNA','N-27-V','#5a2f2a')}`}
 function owns(id){const k=ITEMS[S.part].findIndex(x=>x.id===id);return k>=0&&owner(S.part,k)===L.me}
 function padBox(ctl){const t=S.pad||'';return `<div class="pad"><div class="pt2">${t?(t.includes('·')?t:t.replace(/(.{5})/g,'$1 ').trim()):'<span class="sub">Tom. Bokstaver du trykker på hjulet havner her, hos alle.</span>'}</div>${ctl?`<div class="wb"><button data-a="pd" data-v=" ">Mellomrom</button><button data-a="pd" data-v="bs" aria-label="Slett siste">⌫</button><button data-a="pd" data-v="clr">Tøm</button></div>`:''}</div>`}
 function wheelSvg(){const cx=150,cy=150;let s=`<circle cx="${cx}" cy="${cy}" r="146" fill="#f6efe0" stroke="#5a4a32" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="112" fill="none" stroke="#7a6a50"/>`;
@@ -496,6 +512,31 @@ function join(code){
 function solo(){L.role='solo';L.me=0;S=fresh();S.players=[{pid:L.pid,name:L.name||'Deg',on:true}];apply({t:'start'},0);L.intro=-1;changed()}
 function leave(){if(peer)try{peer.destroy()}catch(e){}peer=null;conn=null;conns.clear();if(L.role==='host')store.del('skreiet-host');L.role=null;L.code='';L.err='';L.status='';S=fresh();L.sheet=null;L.intro=-1;history.replaceState(null,'',location.pathname);render()}
 
+/* ---------- photo scenes + atmosphere ---------- */
+function sceneHtml(key,part,dark){
+ const sc=part==null?null:SCN[part];
+ if(!sc)return `<div class="scene" data-key="${key}"><svg viewBox="0 -140 390 700" preserveAspectRatio="xMidYMax slice" class="drawn">${part===1?office():harbour()}<g id="hsl"></g></svg><div class="fog"></div><div class="vig"></div><div class="grain"></div></div>`;
+ return `<div class="scene" data-key="${key}"><svg viewBox="0 0 1024 1536" preserveAspectRatio="${sc.al} slice"><defs><radialGradient id="lampg"><stop offset="0" stop-color="#ffd890" stop-opacity=".55"/><stop offset=".4" stop-color="#ffb860" stop-opacity=".18"/><stop offset="1" stop-color="#ffb860" stop-opacity="0"/></radialGradient></defs><image href="${sc.img}" width="1024" height="1536" class="bgimg${dark?' dark':''}"/>${sc.lamps.map(([x,y,r],j)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#lampg)" class="flk f${j%2}"/>`).join('')}<g id="hsl"></g></svg><canvas class="fx" data-snow="${sc.snow||0}" data-dust="${sc.dust||0}"></canvas><div class="fog"></div><div class="vig"></div><div class="grain"></div></div>`}
+function startFx(root){
+ const cv=root.querySelector('canvas.fx');if(!cv)return;const ctx=cv.getContext('2d');const snow=cv.dataset.snow==='1',dust=cv.dataset.dust==='1';if(!snow&&!dust)return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let W=0,H=0;const dpr=Math.min(2,window.devicePixelRatio||1);const fit=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};fit();new ResizeObserver(fit).observe(cv);
+ const P=Array.from({length:snow?140:60},()=>({x:Math.random(),y:Math.random(),z:.3+Math.random()*.7,p:Math.random()*6}));
+ let t0=performance.now();
+ const step=t=>{if(!cv.isConnected)return;const dt=Math.min(50,t-t0)/1000;t0=t;ctx.clearRect(0,0,W,H);
+  for(const q of P){if(snow){q.y+=dt*(.03+.05*q.z);q.x+=dt*(.012*Math.sin(t/1500+q.p)-.006)}else{q.y+=dt*.004*Math.sin(t/3000+q.p);q.x+=dt*.006*Math.cos(t/4000+q.p)}
+   if(q.y>1.02){q.y=-.02;q.x=Math.random()}if(q.x<-.02)q.x=1.02;if(q.x>1.02)q.x=-.02;
+   ctx.globalAlpha=snow?.35+.5*q.z:.12+.2*q.z;ctx.fillStyle=snow?'#eef3ff':'#dfe9ff';ctx.beginPath();ctx.arc(q.x*W,q.y*H,snow?.6+1.8*q.z:.5+q.z,0,7);ctx.fill()}
+  requestAnimationFrame(step)};requestAnimationFrame(step)}
+function mountScene(key,part,dark,hs){
+ const old=game.querySelector('.scene');const keepNode=old&&old.dataset.key===key?old:null;
+ return {keepNode,html:keepNode?'<div id="scph"></div>':sceneHtml(key,part,dark),hs}}
+function afterMount(m){
+ let el;if(m.keepNode){const ph=$('scph');ph.replaceWith(m.keepNode);el=m.keepNode}else{el=game.querySelector('.scene');if(el)startFx(el)}
+ const g=el&&el.querySelector('#hsl');if(g)g.innerHTML=m.hs||''}
+const GRAIN=(()=>{try{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),d=x.createImageData(128,128);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);return c.toDataURL()}catch(e){return ''}})();
+document.documentElement.style.setProperty('--grain',`url(${GRAIN})`);
+
 /* ---------- render ---------- */
 const game=$('game');let local=null,lt=0;
 function myItems(i){return ITEMS[S.part].map((it,k)=>({...it,p:S.part,o:owner(S.part,k)})).filter(it=>it.o===i)}
@@ -510,7 +551,7 @@ function render(){
 }
 const joinUrl=()=>location.origin+location.pathname+'?rom='+L.code;
 function lobbyHtml(){
- const bg=`<div class="scene"><svg viewBox="0 -140 390 700" preserveAspectRatio="xMidYMax slice">${harbour()}</svg></div>`;
+ const bg='<div id="scph"></div>';
  const msg=`${L.status?`<p class="stat">${esc(L.status)}</p>`:''}${L.err?`<p class="err">${esc(L.err)}</p>`:''}`;
  const plist=()=>S.players.map((p,i)=>`<div class="pl"><span class="dot" style="background:${PC[i]}"></span>${esc(p.name)}${i===0?' (vert)':''}${p.pid===L.pid?' · deg':''}<span class="on ${p.on?'':'off'}">${p.on?'tilkoblet':'borte'}</span></div>`).join('');
  if(!L.role){
@@ -526,10 +567,11 @@ function lobbyHtml(){
  return bg+`<div class="story lob"><span class="k">Rom ${esc(L.code)}</span><h1>Du er med</h1>${S.players.length?plist():''}${msg}<p class="note">Venter på at verten starter spillet. Hold skjermen på.</p><button class="go alt2" data-a="leave">Gå ut</button></div>`;
 }
 function renderInner(){
- if(S.phase==='lobby'||!L.role){game.innerHTML=lobbyHtml();return}
+ if(S.phase==='lobby'||!L.role){const m=mountScene('lobby',0,false,'');const old=game.querySelector('.scene');game.innerHTML=lobbyHtml();if(m.keepNode)$('scph').replaceWith(m.keepNode);else{$('scph').outerHTML=sceneHtml('lobby',0,false);startFx(game.querySelector('.scene'))}return}
  const i=L.me,l=left(),done=S.phase==='won';
- const sc=done?epilogue():[harbour,office,icehouse][S.part]();
- const hs=done?'':ITEMS[S.part].map((it,k)=>{const o=owner(S.part,k),m=o===i;return `<g class="hs ${m?'mine':''}" data-a="${m?'open':'theirs'}" data-id="${it.id}" data-o="${o}"><circle cx="${it.x}" cy="${it.y}" r="26" fill="#000" opacity="0"/>${m?`<circle class="ring" cx="${it.x}" cy="${it.y}" r="17"/>`:`<circle cx="${it.x}" cy="${it.y}" r="9" fill="${PC[o]}" stroke="#0b1124" stroke-width="2"/><text x="${it.x}" y="${it.y+3.5}" text-anchor="middle" font-size="10" font-weight="700" font-family="Inter" fill="#0b1124">${o+1}</text>`}</g>`}).join('')+(()=>{const Lk=LOCKS[S.part];return `<g class="hs" data-a="lock"><circle cx="${Lk.x}" cy="${Lk.y}" r="26" fill="#000" opacity="0"/><circle cx="${Lk.x}" cy="${Lk.y}" r="15" fill="#0b1124cc" stroke="#8fe3ef" stroke-width="2"/><path d="M${Lk.x} ${Lk.y-6} a3.5 3.5 0 1 1 0 7 l3 6 h-6 l3 -6" fill="#8fe3ef" transform="translate(0 -1)"/></g>`})();
+ const K=done||SCN[S.part]?1024/390:1;
+ const hs=done?'':ITEMS[S.part].map((it,k)=>{const o=owner(S.part,k),m=o===i;return `<g class="hs ${m?'mine':''}" data-a="${m?'open':'theirs'}" data-id="${it.id}" data-o="${o}" transform="translate(${it.x} ${it.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/>${m?`<circle class="ring" r="17"/><circle r="3" fill="#ffd27a"/>`:`<circle r="9" fill="${PC[o]}" stroke="#0b1124" stroke-width="2"/><text y="3.5" text-anchor="middle" font-size="10" font-weight="700" font-family="Inter" fill="#0b1124">${o+1}</text>`}</g>`}).join('')+(()=>{const Lk=LOCKS[S.part];return `<g class="hs" data-a="lock" transform="translate(${Lk.x} ${Lk.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/><circle r="15" fill="#0b1124cc" stroke="#8fe3ef" stroke-width="2"/><path d="M0 -7 a3.5 3.5 0 1 1 0 7 l3 6 h-6 l3 -6" fill="#8fe3ef"/></g>`})();
+ const m=mountScene(done?'end':'p'+S.part,done?0:S.part,done,hs);
  const inv=done?'':`<button class="lk" data-a="lock">${ico.lock}Låsen</button>${myItems(i).map(it=>`<button data-a="open" data-id="${it.id}">${ico[it.i]}${it.t}</button>`).join('')}<button data-a="pad">${ico.doc}Notatblokk</button><button data-a="hints">${ico.hint}Hint</button>`;
  let sheet='';const sh=L.sheet;
  if(sh&&!done){const it=ITEMS[S.part].find(x=>x.id===sh);if(!it&&sh[0]!=='@')L.sheet=null;else{const t=sh==='@lock'?LOCKS[S.part].t:sh==='@hint'?'Hint · '+PARTS[S.part]:sh==='@pad'?'Notatblokk':it.t;
@@ -539,7 +581,8 @@ function renderInner(){
  if(done&&L.intro<3)story=storyHtml(3);else if(!done&&L.intro<S.part)story=storyHtml(S.part);
  let toast='';const f=local||S.feed.slice(L.seen).filter(e=>e.by!==i).pop();if(f&&!story)toast=`<div class="toast" role="status"><span class="dot" style="background:${PC[f.by]||'#8fe3ef'}"></span> ${esc(f.t)}</div>`;
  const net=L.role==='client'?`<span class="net ${L.status?'bad':''}" title="${L.status?'Frakoblet':'Tilkoblet'}"></span>`:'';
- game.innerHTML=`<div class="hud"><span class="tm${l<600?' low':''}">${mmss(l)}</span><div class="pt"><b>${done?'Ferdig':'Del '+(S.part+1)+' · '+PARTS[S.part]}</b>${net}<span class="dot" style="background:${PC[i]}"></span> ${esc(nm(i))}${L.code?' · rom '+esc(L.code):''}</div><button class="ib" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button></div><div class="scene"><svg viewBox="0 -140 390 700" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${done?'Havna':PARTS[S.part]}">${sc}${hs}</svg></div>${done?`<div class="story" style="background:linear-gradient(#05091400 0,#050914dd 45%,#050914f7 70%)"><span class="k">Ferdig på ${mmss(3600-l)}</span><h1>Sylinderen</h1><p>Hint brukt: ${S.hints.reduce((a,b)=>a+b,0)}. Feil forsøk: ${S.wrong}.</p><p>Neste episode: Nattoget (ikke laget ennå).</p><button class="go" data-a="again">Spill igjen</button><button class="go alt2" data-a="leave">Til forsiden</button></div>`:`<div class="inv">${inv}</div>`}${L.status&&!done?`<div class="toast" role="status">${esc(L.status)}</div>`:''}${sheet}${toast}${story}`;
+ game.innerHTML=`<div class="hud"><span class="tm${l<600?' low':''}">${mmss(l)}</span><div class="pt"><b>${done?'Ferdig':'Del '+(S.part+1)+' · '+PARTS[S.part]}</b>${net}<span class="dot" style="background:${PC[i]}"></span> ${esc(nm(i))}${L.code?' · rom '+esc(L.code):''}</div><button class="ib" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button></div>${m.html}${done?`<div class="story" style="background:linear-gradient(#05091400 0,#050914dd 45%,#050914f7 70%)"><span class="k">Ferdig på ${mmss(3600-l)}</span><h1>Sylinderen</h1><p>Hint brukt: ${S.hints.reduce((a,b)=>a+b,0)}. Feil forsøk: ${S.wrong}.</p><p>Neste episode: Nattoget (ikke laget ennå).</p><button class="go" data-a="again">Spill igjen</button><button class="go alt2" data-a="leave">Til forsiden</button></div>`:`<div class="inv">${inv}</div>`}${L.status&&!done?`<div class="toast" role="status">${esc(L.status)}</div>`:''}${sheet}${toast}${story}`;
+ afterMount(m);
  if(toast&&!local)setTimeout(()=>{if(L.seen!==S.feed.length){L.seen=S.feed.length;render()}},3000);
  bindDrag();
 }
