@@ -608,7 +608,7 @@ function render(){
  const q=$('qr');if(q&&window.QRCode){q.innerHTML='';try{new QRCode(q,{text:joinUrl(),width:148,height:148,colorDark:'#0b1124',colorLight:'#ffffff'})}catch(e){}}
 }
 const joinUrl=()=>location.origin+location.pathname+'?rom='+L.code;
-function fromHtml(){const mx=Math.min(LAST,store.get('skreiet-max')||0);if(!mx)return '';return `<label for="from">Start fra</label><select id="from">${PARTS.slice(0,mx+1).map((t,i)=>`<option value="${i}">Del ${i+1} · ${t}</option>`).join('')}</select>`}
+function fromHtml(){const mx=LAST;return `<label for="from">Start fra</label><select id="from">${PARTS.slice(0,mx+1).map((t,i)=>`<option value="${i}">Del ${i+1} · ${t}</option>`).join('')}</select>`}
 function lobbyHtml(){
  const bg='<div id="scph"></div>';
  const msg=`${L.status?`<p class="stat">${esc(L.status)}</p>`:''}${L.err?`<p class="err">${esc(L.err)}</p>`:''}`;
@@ -640,7 +640,7 @@ function renderInner(){
  if(done&&L.intro<PARTS.length)story=storyHtml(PARTS.length);else if(!done&&L.intro<S.part)story=storyHtml(S.part);
  let toast='';const f=local||S.feed.slice(L.seen).filter(e=>e.by!==i).pop();if(f&&!story)toast=`<div class="toast" role="status"><span class="dot" style="background:${PC[f.by]||'#8fe3ef'}"></span> ${esc(f.t)}</div>`;
  const net=L.role==='client'?`<span class="net ${L.status?'bad':''}" title="${L.status?'Frakoblet':'Tilkoblet'}"></span>`:'';
- game.innerHTML=`<div class="hud"><span class="tm${l<600?' low':''}">${mmss(l)}</span><div class="pt"><b>${done?'Ferdig':'Del '+(S.part+1)+' · '+PARTS[S.part]}</b>${net}<span class="dot" style="background:${PC[i]}"></span> ${esc(nm(i))}${L.code?' · rom '+esc(L.code):''}</div><button class="ib" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button></div>${m.html}${done?`<div class="story" style="background:linear-gradient(#05091400 0,#050914dd 45%,#050914f7 70%)"><span class="k">Brukt tid ${mmss(budget()-l)}</span><h1>Lyra venter</h1><p>Hint brukt: ${S.hints.reduce((a,b)=>a+b,0)}. Feil forsøk: ${S.wrong}.</p><p>Del 5, Ut av havna, kommer snart. Fremgangen er lagret på denne telefonen, så neste gang kan dere starte fra del 4.</p><button class="go" data-a="again">Spill igjen</button><button class="go alt2" data-a="leave">Til forsiden</button></div>`:`<div class="inv">${inv}</div>`}${L.status&&!done?`<div class="toast" role="status">${esc(L.status)}</div>`:''}${sheet}${toast}${story}`;
+ game.innerHTML=`<div class="hud"><span class="tm${l<600?' low':''}">${mmss(l)}</span><div class="pt"><b>${done?'Ferdig':'Del '+(S.part+1)+' · '+PARTS[S.part]}</b>${net}<span class="dot" style="background:${PC[i]}"></span> ${esc(nm(i))}${L.code?' · rom '+esc(L.code):''}</div><button class="ib" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button></div>${m.html}${done?`<div class="story" style="background:linear-gradient(#05091400 0,#050914dd 45%,#050914f7 70%)"><span class="k">Brukt tid ${mmss(budget()-l)}</span><h1>Lyra venter</h1><p>Hint brukt: ${S.hints.reduce((a,b)=>a+b,0)}. Feil forsøk: ${S.wrong}.</p><p>Del 5, Ut av havna, kommer snart. På forsiden kan dere velge hvilken del dere starter fra.</p><button class="go" data-a="again">Spill igjen</button><button class="go alt2" data-a="leave">Til forsiden</button></div>`:`<div class="inv">${inv}</div>`}${L.status&&!done?`<div class="toast" role="status">${esc(L.status)}</div>`:''}${sheet}${toast}${story}`;
  afterMount(m);
  if(toast&&!local)setTimeout(()=>{if(L.seen!==S.feed.length){L.seen=S.feed.length;render()}},3000);
  bindDrag();
