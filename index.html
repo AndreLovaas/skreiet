@@ -64,6 +64,12 @@ button:focus-visible{outline:3px solid var(--frost);outline-offset:2px}
 .mxw{white-space:normal}.mxw>*{margin-right:.75em}.mxsep{margin:0 .75em 0 .1em;color:#8a7a60}
 .mxr{display:inline-block}
 .mxs{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin-bottom:4px}.mxs b{font:600 22px Oswald;color:#b0412e}.mxs i{font:700 14px 'Courier New',monospace;font-style:normal;color:#1d2a52;letter-spacing:.02em}
+.rmsg{margin-top:14px;padding:12px;border:1px solid #d8ccb4;border-radius:14px;background:#fbf5e8}
+.mpl{display:flex;align-items:center;gap:8px;margin-bottom:8px}.mpl button{height:40px;padding:0 14px;border-radius:20px;border:1px solid #1d2a52;background:#fff8ea;color:#1d2a52;font:600 14px Inter;cursor:pointer;white-space:nowrap}.mpl .mpp{background:#1d2a52;color:#fff}.mpl button:disabled{opacity:.4}
+.mpb{flex:1;height:6px;border-radius:3px;background:#d8ccb4;overflow:hidden}.mpb i{display:block;height:100%;background:#1d2a52;width:0}
+.mkey{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}.mkey button{height:44px;border-radius:10px;border:1px solid #c9bb9f;background:#fffaf0;font:500 13px Inter;color:#2a2219;cursor:pointer;white-space:nowrap;padding:0 2px}.mkey button:nth-child(-n+2){grid-column:span 3;font:700 28px Inter;height:50px}.mkey button:nth-child(n+3){grid-column:span 2}
+.wrb{width:100%;margin-top:8px;height:40px;border-radius:20px;border:1px solid #c9bb9f;background:transparent;font:500 14px Inter;color:#2a2219;cursor:pointer}.wrb.on{background:#1d2a52;color:#fff;border-color:#1d2a52}
+.wrinfo{font:14px Inter;color:#5a4c38;margin:6px 0}.mxi[readonly]{background:#f3ecdc;color:#5a4c38}
 .mxi{width:100%;margin-top:6px;height:44px;border-radius:10px;border:1px solid #c9bb9f;background:#fffaf0;padding:0 12px;font:600 18px Oswald;letter-spacing:.12em;color:#2a2219}
 .ask{position:absolute;inset:0;z-index:60;background:#050914cc;display:grid;place-items:center;padding:24px}.ask>div{background:#f3ecdc;color:#2a2219;border-radius:16px;padding:18px 18px 12px;max-width:340px;width:100%}.ask h2{margin:0 0 6px;font:600 21px Oswald,sans-serif}.ask p{margin:0 0 12px;font:15px/1.45 Inter}.ask .go{margin-bottom:8px}.ask .go.alt2{color:#2a2219;border-color:#c9bb9f;background:transparent}
 .inv button{position:relative}.vds{position:absolute;top:3px;right:3px;display:flex;gap:2px;font-style:normal}
@@ -258,17 +264,42 @@ function sudokuSvg(){const G=50,O=6;let s=`<svg viewBox="0 0 312 312" style="wid
 function trainSvg(){let s=`<svg viewBox="0 0 320 150" style="width:100%;display:block;background:#1b2a22;border-radius:10px"><rect x="6" y="20" width="308" height="110" rx="10" fill="#3d5a44" stroke="#111"/><rect x="12" y="98" width="296" height="24" fill="#2c3f31"/><text x="160" y="114" text-anchor="middle" font-size="9" fill="#cfd8cc" font-family="Inter">Korridor</text>`;
  for(let k=0;k<10;k++){const n=k+1,x=12+k*29.6,sel=S.ku===n;s+=`<g data-a="ku" data-v="${n}" style="cursor:pointer"><rect x="${x+1}" y="28" width="27.6" height="66" fill="${sel?'#e8c46a':'#5a7a62'}" stroke="#1b2a22"/><rect x="${x+5}" y="34" width="19" height="12" fill="#9fb8a5" opacity=".5"/><text x="${x+14.8}" y="80" text-anchor="middle" font-size="13" font-family="Oswald" fill="${sel?'#1b2a22':'#f1ead8'}">${n}</text></g>`}
  return s+`<text x="160" y="14" text-anchor="middle" font-size="9" fill="#cfd8cc" font-family="Inter">Sovevogn B · NSB</text></svg>`}
-const RADIO6=['LYRA SNU TIL HENNINGSVÆR LM7X','LYRA PEIL LANDEGODE OG TENNHOLMEN LM7K'];
+const RADIO6=['SNU TIL HENNINGSVÆR LM7X','PEIL LANDEGODE TENNHOLMEN LM7K'];
 /* morse: hold the button to see the card; letters typed below replace the morse signs one by one */
 const MORDER=Object.entries(MORSE).filter(([k])=>!/\d/.test(k)).concat(Object.entries(MORSE).filter(([k])=>/\d/.test(k)));
 const miniCard=()=>`<div class="mcard"><div class="mcg">${MORDER.map(([k,v])=>`<div><b>${k}</b><span>${v}</span></div>`).join('')}</div></div>`;
 const peekHtml=()=>`<button class="peekb" data-peek type="button">${ico.doc}<span class="pk0">Vis morsekortet</span><span class="pk1">Skjul morsekortet</span></button><div class="mpeek">${miniCard()}<button class="mpx" data-peek type="button">Lukk morsekortet</button></div>`;
 const mxClean=v=>String(v||'').toUpperCase().split('').filter(c=>MORSE[c]).join('').slice(0,60);
-function mxHtml(mi,typed){const t=mxClean(typed);let g=0;return RADIO6[mi].split(' ').map(w=>`<span class="mxw">${[...w].map(c=>{const code=MORSE[c],k=g++;return k<t.length?`<span class="mxs"><b>${t[k]}</b><i>${code}</i></span>`:`<span class="mxr">${code}</span>`}).join('')}</span>`).join('<span class="mxsep">/</span>')}
+/* radio in part 6: each phone plays the morse on its own; one player at a time writes (anyone when alone) */
+const realGroups=mi=>RADIO6[mi].split(' ').map(w=>[...w].map(c=>MORSE[c]));
+const heardGroups=mi=>String((S.mr||{})[mi]||'').split('/').map(w=>w.trim().split(/ +/).filter(Boolean)).filter(w=>w.length);
+const srcGroups=mi=>S.mw?realGroups(mi):heardGroups(mi);
+const onCount=()=>S.players.filter(p=>p.on).length;
+const canWrite=(i,mi)=>onCount()<=1||(S.wr||{})[mi]===i;
+function mxHtml(mi,typed){const t=mxClean(typed),G=srcGroups(mi);if(!G.length)return `<span class="sub" style="font:13px Inter">Ingenting tastet inn ennå.</span>`;let g=0;return G.map(w=>`<span class="mxw">${w.map(code=>{const k=g++;return k<t.length?`<span class="mxs"><b>${t[k]}</b><i>${code}</i></span>`:`<span class="mxr">${code}</span>`}).join('')}</span>`).join('<span class="mxsep">/</span>')}
 function fillMx(){document.querySelectorAll('.mxd').forEach(d=>{const mi=+d.dataset.mi,inp=$('mxi'+mi),foc=document.activeElement===inp;const v=foc?inp.value:((S.mx||{})[mi]||'');if(inp&&!foc&&inp.value!==v)inp.value=v;const h=mxHtml(mi,v);if(d._h!==h){d.innerHTML=h;d._h=h}})}
 let mxT={};document.addEventListener('input',e=>{const t=e.target;if(!t.classList||!t.classList.contains('mxi'))return;const mi=+t.dataset.mi,v=mxClean(t.value);if(t.value!==v)t.value=v;fillMx();clearTimeout(mxT[mi]);mxT[mi]=setTimeout(()=>dispatch({t:'mx',k:mi,v}),350)});
+/* local morse playback */
+const MP={mi:null,state:'stop',off:0,t0:0,nodes:[],dur:0,timer:0};
+function morseEvents(mi,slow){const u=slow?.13:.085,lg=slow?u*7:u*3,wg=slow?u*15:u*7;let t=.6;const ev=[];RADIO6[mi].split(' ').forEach((w,wi)=>{if(wi)t+=wg-lg;[...w].forEach((c,ci)=>{if(ci)t+=lg-u;[...MORSE[c]].forEach((x,xi)=>{if(xi)t+=u;const d=x==='·'?u:u*3;ev.push([t,d]);t+=d})})});return {ev,dur:t+.6}}
+function mpStopNodes(){MP.nodes.forEach(n=>{try{n.stop()}catch(e){}});MP.nodes=[];clearInterval(MP.timer)}
+function mpPlay(mi){const a=audio();if(!a)return;const c=a.ctx;if(MP.mi!==mi){mpStopNodes();MP.off=0}MP.mi=mi;const {ev,dur}=morseEvents(mi,L.mslow!==false);MP.dur=dur;mpStopNodes();
+ const t0=c.currentTime+.05-MP.off;MP.t0=t0;const out=c.createGain();out.gain.value=.5;out.connect(c.destination);
+ const o=c.createOscillator();o.frequency.value=640;const g=c.createGain();g.gain.value=0;o.connect(g).connect(out);
+ ev.forEach(([t,d])=>{const st=t0+t;if(st+d<c.currentTime)return;const s0=Math.max(st,c.currentTime);g.gain.setValueAtTime(0,s0);g.gain.linearRampToValueAtTime(.6,s0+.006);g.gain.setValueAtTime(.6,st+d-.006);g.gain.linearRampToValueAtTime(0,st+d)});
+ const nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),nd=nb.getChannelData(0);for(let k=0;k<nd.length;k++)nd[k]=(Math.random()*2-1)*.5;const ns=c.createBufferSource();ns.buffer=nb;ns.loop=true;const nf=c.createBiquadFilter();nf.type='bandpass';nf.frequency.value=1400;nf.Q.value=.7;const ng=c.createGain();ng.gain.value=.05;ns.connect(nf).connect(ng).connect(out);
+ const end=t0+dur;o.start();ns.start();o.stop(end);ns.stop(end);MP.nodes=[o,ns];MP.state='play';
+ MP.timer=setInterval(()=>{const pos=c.currentTime-MP.t0;const bar=document.querySelector(`.mpb[data-mi="${mi}"] i`);if(bar)bar.style.width=Math.min(100,pos/MP.dur*100)+'%';if(pos>=MP.dur){mpStopNodes();MP.state='stop';MP.off=0;render()}},120)}
+function mpPause(){if(MP.state!=='play')return;MP.off=A.ctx.currentTime-MP.t0;mpStopNodes();MP.state='pause'}
+function mpStop(){mpStopNodes();MP.state='stop';MP.off=0;const bar=document.querySelector(`.mpb[data-mi="${MP.mi}"] i`);if(bar)bar.style.width='0%'}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-peek]'))game.classList.toggle('peek')});
-const radioView=()=>`${peekHtml()}<p class="sub" style="margin-top:10px">To meldinger i morse kommer inn gjennom støyen, rett etter hverandre. Hver melding slutter med avsenderens kallesignal. Skriv bokstavene i feltet under meldingen. Hele laget ser det dere skriver.</p>${RADIO6.map((m,mi)=>`<p style="font:600 14px Oswald;margin:14px 0 4px">Melding ${mi+1}</p><div class="mxd" data-mi="${mi}"></div><input class="mxi" id="mxi${mi}" data-mi="${mi}" placeholder="Skriv bokstavene her" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Bokstaver for melding ${mi+1}">`).join('')}`;
+const radioView=()=>{const me=L.me,wr=S.wr||{},alone=onCount()<=1;return `${peekHtml()}<p class="sub" style="margin-top:10px">To meldinger i morse kommer inn gjennom støyen. Hver melding slutter med avsenderens kallesignal. Alle kan spille av på sin egen telefon. Skru på lyden.</p>${RADIO6.map((m,mi)=>{const cw=canWrite(me,mi),pl=MP.mi===mi?MP.state:'stop',w=wr[mi];const pos=MP.mi===mi&&MP.dur?Math.min(100,(MP.state==='play'&&A?A.ctx.currentTime-MP.t0:MP.off)/MP.dur*100):0;
+ return `<div class="rmsg"><p style="font:600 15px Oswald;margin:0 0 6px">Melding ${mi+1}</p>
+ <div class="mpl"><button data-a="mp" data-mi="${mi}" data-v="${pl==='play'?'pause':'play'}" class="mpp">${pl==='play'?'❚❚ Pause':pl==='pause'?'▶ Fortsett':'▶ Spill av'}</button><button data-a="mp" data-mi="${mi}" data-v="stop" ${pl==='stop'?'disabled':''}>■ Stopp</button><span class="mpb" data-mi="${mi}"><i style="width:${pos}%"></i></span></div>
+ <div class="mxd" data-mi="${mi}"></div>
+ ${cw?`${S.mw?'':`<div class="mkey"><button data-a="mk" data-mi="${mi}" data-v="·" aria-label="Prikk">·</button><button data-a="mk" data-mi="${mi}" data-v="–" aria-label="Strek">–</button><button data-a="mk" data-mi="${mi}" data-v=" ">Ny bokstav</button><button data-a="mk" data-mi="${mi}" data-v="/">Nytt ord</button><button data-a="mk" data-mi="${mi}" data-v="bs">⌫</button></div>`}<input class="mxi" id="mxi${mi}" data-mi="${mi}" placeholder="Skriv bokstavene her" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Bokstaver for melding ${mi+1}">${alone?'':`<button class="wrb" data-a="wr" data-mi="${mi}" data-v="0">Ferdig å skrive</button>`}`
+ :`<div class="wrinfo">${w!=null&&S.players[w]&&S.players[w].on?`<span class="dot" style="background:${PC[w]}"></span> ${esc(nm(w))} skriver denne meldingen.`:'Ingen skriver denne meldingen nå.'}</div><input class="mxi" id="mxi${mi}" data-mi="${mi}" readonly tabindex="-1" aria-label="Bokstaver for melding ${mi+1}"><button class="wrb on" data-a="wr" data-mi="${mi}" data-v="1">${w!=null&&S.players[w]&&S.players[w].on?'Ta over skrivingen':'Skriv denne meldingen'}</button>`}</div>`}).join('')}
+ ${S.mw?'<p class="sub" style="margin-top:10px">Meldingene er skrevet ut.</p>':`<button class="go alt" data-a="mwr" style="margin-top:14px">Vis morsen skrevet ut (+2 min)</button>`}`};
 const MO_ANS='··· ––– ·–·· ·–';
 const BK0=[[2,4,2,1],[2,1,2,0],[4,5,2,0],[2,2,2,0],[0,3,3,0],[3,4,2,1],[4,2,2,1],[1,4,2,1]],ROCKS=[[1,1],[5,2]],EXITS=[[0,'Vestløpet','#f4f1e0'],[2,'Mololøpet','#e0322a'],[5,'Østløpet','#2fbf6a']];
 const BKC=['#e8e4d8','#5a3a26','#3b4a3a','#6b2f2a','#2f3d52','#4a3a2a','#5a5048','#3a3226'];
@@ -335,7 +366,7 @@ const HINTS=[
  ['Hver skål i balanse betyr at begge sider veier like mye. Loddet veier 1 våg.','Skål 1 sier at sei = 2 skrei + 1. Prøv skrei = 1, 2, 3 og se hva resten da må være.','Skrei 2, sei 5, lange 4, brosme 6. Fraktbrevet: skrei, sei, lange, brosme. Sett vektskivene på 2, 5, 4, 6.'],
  ['To ur viser to forskjellige tider. Et ur som har ligget i sjøen, er vått innvendig. Hvilket av dem har vært i vannet?','Vannet står bare inne på naustgolvet når det er over 2,6 meter. Frakken hans er våt og full av tang, så han lå i vannet. Klokka 21.40 var det nesten fjære. Notatboka viser at det skjedde om ettermiddagen.','Armbåndsuret stoppet da sjøvannet kom inn: 16.52. Still 1-6-5-2.'],
  ['Det er tre løp ut av havna, ett for hvert lys. Lykte-signalene sier hvilket løp hvert lys hører til. Hvilke av dem kan Lyra bruke i kveld?','Kalle sier at Lyra stikker 1,6 meter, og at det snart er fjære. Da er vestløpet for grunt. Radioen sier at «Havørn» ligger i mololøpet, men se selv i kikkerten. Den ligger under det grønne lyset.','Ta det røde lyset, mololøpet. Skyv båtene unna til Lyra kommer helt opp i åpningen under det røde lyset, og trykk Kjør ut.'],
- ['To meldinger kommer på radioen, med hvert sitt kallesignal. Kalles lapp sier hvilket kallesignal Ingrid bruker. Oversett meldingene med morsekortet.','Den ekte meldingen ber dere peile Landegode og Tennholmen. Fyrlista sier hvilken farge hvert fyr har, og peilingene sier i hvilken retning dere ser hver farge. Fyret ligger i den retningen fra dere, så dere ligger i motsatt retning fra fyret: legg til 180 grader.','Landegode 040° gir strålen 220° fra Landegode. Tennholmen 110° gir strålen 290° fra Tennholmen. De krysser i rute H8. Seilingsboka sier kurs 050° og 18 nautiske mil.'],
+ ['To meldinger kommer på radioen, med hvert sitt kallesignal. Spill dem av, gjerne flere ganger, og tast inn prikker og streker. Står dere fast, kan dere få morsen skrevet ut. Kalles lapp sier hvilket kallesignal Ingrid bruker.','Den ekte meldingen ber dere peile Landegode og Tennholmen. Fyrlista sier hvilken farge hvert fyr har, og peilingene sier i hvilken retning dere ser hver farge. Fyret ligger i den retningen fra dere, så dere ligger i motsatt retning fra fyret: legg til 180 grader.','Landegode 040° gir strålen 220° fra Landegode. Tennholmen 110° gir strålen 290° fra Tennholmen. De krysser i rute H8. Seilingsboka sier kurs 050° og 18 nautiske mil.'],
  ['Hver rad, hver kolonne og hver av de seks boksene på 2 x 3 ruter skal ha tallene 1 til 6. Tallene i et bur skal ha summen som står i notatboka, og ingen tall gjentas i et bur.','Start med de små burene. Et bur med to ruter og sum 4 kan bare være 1 og 3. Et bur med sum 10 kan bare være 4 og 6.','Øverste rad er 4 5 2 1 6 3, og nederste rad er 3 6 1 5 4 2. Resten følger av reglene.'],
  ['Kapselen er 70 cm lang. Bagasjelappene sier hvor store vesker hver passasjer har med i kupeen.','Den som gikk av i Grong, hadde bare en liten håndveske. Konduktøren spilte kort med Mr. Hale i røykesalongen hele tida tyveriet skjedde.','Bare skipskofferten til Lindqvist er stor nok. Han har kupé 7, og billetten hans slutter på 3958.'],
  ['Bit 1 sier hvilken farge hver linje har. Bit 2 sier hvilken klemme hver farge går til. Bit 3 viser reserveledningene, som ikke er i bruk.','Linje 1 er rød, linje 2 er grønn, linje 3 er hvit og linje 4 er blå. Klemmene for de fargene er S, O, L og A.','Send SOLA: ···  –––  ·–··  ·–'],
@@ -611,7 +642,10 @@ function apply(a,by){
  case 'wl':S.hit=a.x;S.pad=(S.pad||'')+AL[((a.x-S.wheel)%29+29)%29];break;
  case 'pd':S.pad=a.v==='bs'?(S.pad||'').slice(0,-1):a.v==='clr'?'':(S.pad||'')+'·';break;
  case 'notes':S.notes=String(a.v).slice(0,4000);break;
- case 'mx':if(a.k===0||a.k===1){S.mx=S.mx||{};S.mx[a.k]=mxClean(a.v)}break;
+ case 'mx':if((a.k===0||a.k===1)&&canWrite(by,a.k)){S.mx=S.mx||{};S.mx[a.k]=mxClean(a.v)}break;
+ case 'mk':if((a.k===0||a.k===1)&&canWrite(by,a.k)){S.mr=S.mr||{};let v=S.mr[a.k]||'';if(a.v==='bs')v=v.replace(/ \/ $|.$/,'');else if(a.v==='/')v=v.replace(/ +$/,'')+(v.trim()?' / ':'');else if(a.v===' ')v=v&&!/ $/.test(v)?v+' ':v;else if(a.v==='·'||a.v==='–')v+=a.v;S.mr[a.k]=v.slice(0,400)}break;
+ case 'wr':if(a.k===0||a.k===1){S.wr=S.wr||{};if(a.on)S.wr[a.k]=by;else if(S.wr[a.k]===by)S.wr[a.k]=null}break;
+ case 'mw':if(!S.mw){S.mw=true;S.pen+=120;say(`${nm(by)} fikk morsen skrevet ut. Pluss 2 minutter.`)}break;
  case 'look':S.look=S.look||{};S.look[by]=a.id==null?null:String(a.id).slice(0,24);break;
  case 'tr':S.trial[a.f]=Math.max(1,Math.min(9,S.trial[a.f]+a.d));break;
  case 'l1':{const j=[0,1,2,3].find(j=>S.l1[j]==null);if(j!=null)S.l1[j]=a.v;break}
@@ -836,6 +870,10 @@ game.addEventListener('click',e=>{
  if(a==='lock'){L.sheet='@lock';render();return}
  if(a==='pad'){L.sheet='@pad';render();return}
  if(a==='hints'){L.sheet='@hint';render();return}
+ if(a==='mp'){const mi=+b.dataset.mi,v=b.dataset.v;if(v==='play')mpPlay(mi);else if(v==='pause')mpPause();else mpStop();render();return}
+ if(a==='mk'){dispatch({t:'mk',k:+b.dataset.mi,v:b.dataset.v});return}
+ if(a==='wr'){dispatch({t:'wr',k:+b.dataset.mi,on:b.dataset.v==='1'});return}
+ if(a==='mwr'){dispatch({t:'mw'});return}
  if(a==='close'){L.sheet=null;render();return}
  if(a==='hint'){dispatch({t:'hint'});return}
  if(a==='wh'){dispatch({t:'wh',v:S.wheel+ +b.dataset.d});return}
