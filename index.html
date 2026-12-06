@@ -800,6 +800,7 @@ function lobbyHtml(){
 function renderInner(){
  if(S.phase==='lobby'||!L.role){mountScene('lobby',0,false,'');$('ui').innerHTML=lobbyHtml();return}
  const i=L.me,l=left(),done=S.phase==='won';
+ if(L.lastPart!==S.part){L.lastPart=S.part;L.sheet=null;game.classList.remove('peek')}
  const K=done||SCN[S.part]?1024/390:1;
  const hs=done?'':ITEMS[S.part].map(it=>`<g class="hs mine" data-a="open" data-id="${it.id}" transform="translate(${it.x} ${it.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/><circle class="ring" r="17"/><circle r="3" fill="#ffd27a"/>${vSvg(it.id)}</g>`).join('')+(()=>{const Lk=LOCKS[S.part];return `<g class="hs" data-a="lock" transform="translate(${Lk.x} ${Lk.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/><circle r="15" fill="#0b1124cc" stroke="#8fe3ef" stroke-width="2"/><path d="M0 -7 a3.5 3.5 0 1 1 0 7 l3 6 h-6 l3 -6" fill="#8fe3ef"/>${vSvg('@lock')}</g>`})();
  const m=mountScene(done?'end':'p'+S.part,done?0:S.part,done,hs);
@@ -867,7 +868,7 @@ game.addEventListener('click',e=>{
  if(a==='leave'){leave();return}
  if(a==='share'){const u=joinUrl();if(navigator.share)navigator.share({title:'Skreiet',text:'Bli med i rom '+L.code,url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>{L.err='';L.status='';local=null;b.textContent='Lenken er kopiert'}).catch(()=>{});return}
  if(a==='start'){dispatch({t:'start',from:fromSel()});return}
- if(a==='intro'){L.intro=S.phase==='won'?PARTS.length:S.part;render();return}
+ if(a==='intro'){L.sheet=null;L.intro=S.phase==='won'?PARTS.length:S.part;render();return}
  if(a==='outro'){L.out=+b.dataset.p;render();return}
  if(a==='flukt2'){L.fl=2;render();return}
  if(a==='twskip'){L.twd=true;typer();return}
