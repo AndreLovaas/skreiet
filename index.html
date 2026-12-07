@@ -97,7 +97,7 @@ button:focus-visible{outline:3px solid var(--frost);outline-offset:2px}
 .nbt{padding:14.2cqw 7cqw 0 11cqw;font:600 5.3cqw/6.406cqw Caveat,cursive;color:#3d3d44}.nbt.ink{color:#1f2d6b}
 .hw{font:600 22px/1.15 Caveat,cursive;color:#23306b}
 .sub{font-size:13px;color:#7a6b55}
-.pp{position:relative;padding:9% 8% 9%;margin:2px 0 6px;background:center/100% 100% no-repeat;filter:drop-shadow(0 6px 10px #0004)}
+.pp{color:#2a2219;position:relative;padding:9% 8% 9%;margin:2px 0 6px;background:center/100% 100% no-repeat;filter:drop-shadow(0 6px 10px #0004)}
 .pp [style*="fff8b8"],.pp [style*="f2e6b8"]{background:none!important;box-shadow:none!important;transform:none!important}
 .pp .log td{border-bottom-color:#5a4a3233}.pp .log th{border-bottom-color:#2a221999}
 .pp-ark{background-image:url(img/papir/ark.webp);padding:12% 5% 12% 6%}.pp-ark .log{font-size:12px}
@@ -123,6 +123,15 @@ button:focus-visible{outline:3px solid var(--frost);outline-offset:2px}
 .rfl{animation:rfall 40s linear infinite}@keyframes rfall{to{transform:translate(-30px,var(--rh))}}
 @media(prefers-reduced-motion:reduce){.rs,.rfl{animation:none}}
 .lobsnd{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:20}
+.pcard{background:linear-gradient(#f3ecdb,#e9dfc8);color:#2a2219;border-radius:8px;padding:14px;box-shadow:0 8px 18px #0007,inset 0 0 0 1px #fff6;margin:2px 0 8px}
+.sheet[class*=th-]{color:#eee4cf}.sheet[class*=th-] .sb>.sub{color:var(--ts)}
+.sheet[class*=th-] .sh,.sheet[class*=th-] .tt{border-color:var(--tl)}.sheet[class*=th-] .sh h2{color:var(--th)}
+.sheet[class*=th-] .sh button,.sheet[class*=th-] .tt button{background:var(--tb);border-color:var(--tl);color:#eee4cf}
+.sheet[class*=th-] .tt button[aria-current=true]{background:var(--ta);color:var(--tb);border-color:var(--ta)}
+.th-natt{--ts:#a9b2cc;--tl:#c9a45c55;--th:#f1dfb2;--tb:#0b1124;--ta:#c9a45c;background:linear-gradient(#141d36,#0c1226)!important;border-top:1px solid #c9a45c88}
+.th-tre{--ts:#cbb894;--tl:#d9b46a44;--th:#f3e3bd;--tb:#1a120c;--ta:#d9b46a;background:#22160e url(img/papir/bord.jpg) center/cover!important;box-shadow:inset 0 30px 60px #0008,0 -20px 40px #0008!important}
+.th-gronn{--ts:#b9c2b2;--tl:#9c7b3c66;--th:#e8d5a5;--tb:#0f1a16;--ta:#b8934a;background:radial-gradient(120% 80% at 50% 0%,#24382f,#0f1a16)!important;border-top:3px solid #9c7b3c}
+.th-is{--ts:#b4c3d1;--tl:#9fb6c955;--th:#e3eef7;--tb:#121b24;--ta:#9fb6c9;background:linear-gradient(#25313d,#151e27)!important;border-top:1px solid #9fb6c988}
 table.log{border-collapse:collapse;width:100%;font-size:13px}
 .log th{text-align:left;font:600 12px Inter;color:#7a6b55;border-bottom:1.5px solid #2a2219;padding:4px}
 .log td{border-bottom:1px solid #d8ccb4;padding:5px 4px;vertical-align:middle}
@@ -611,6 +620,10 @@ function epilogue(){return harbour()+'<rect y="-140" width="390" height="700" fi
 
 /* ---------- item views ---------- */
 const PAP={dagbok:'ark',register:'ark',kunder:'ark',bruk:'ark',lykter:'ark',fyrliste:'ark',fyr:'ark',pass:'ark',billett:'ark',lapp:'lapp',ingrid7:'lapp',ingrid8:'lapp',stasjon:'lapp',kalle6:'lapp',brev:'brev',kodebrev:'brev',tlg1:'telegram',tlg2:'telegram',peil:'sjokart',frakt:'frakt',bagasje:'frakt',skjemaA:'skjema',skjemaB:'skjema',skjemaC:'skjema',avhor:'mappe',vik10:'mappe',tidslinje:'mappe',flylogg:'mappe',tide:'tre',morse6:'mkort',morse6b:'mkort',morse9:'mkort'};
+function splitSub(h){const m=h.match(/^(<p class="sub"[^>]*>.*?<\/p>)/s);return m?[m[1],h.slice(m[1].length)]:['',h]}
+function sheetBody(sh){const h=sh==='@lock'?lockView():sh==='@hint'?hintView():sh==='@pad'?padView():view(sh);if(PAP[sh])return paper(sh,h);const [pre,rest]=splitSub(h);return `${pre}<div class="pcard">${rest}</div>`}
+/* the sheet takes the colour of the place: night blue outdoors, wood indoors, green in the train and at Akershus */
+const THEME=['natt','tre','is','tre','tre','natt','natt','tre','gronn','tre','gronn'];
 function paper(id,h){const k=PAP[id];if(!k)return h;const m=h.match(/^(<p class="sub"[^>]*>.*?<\/p>)/s),pre=m?m[1]:'';return `${pre}<div class="pp pp-${k}">${h.slice(pre.length)}</div>`}
 function view(id){
  switch(id){
@@ -914,7 +927,7 @@ function renderInner(){
  let sheet='';const sh=L.sheet;const prevSheet=!!game.querySelector('.sheet');const prevToast=(game.querySelector('.toast')||{}).textContent||'';
  if(sh&&!done){const it=ITEMS[S.part].find(x=>x.id===sh);if(!it&&sh[0]!=='@')L.sheet=null;else{const t=sh==='@lock'?LOCKS[S.part].t:sh==='@hint'?'Hint · '+PARTS[S.part]:sh==='@pad'?'Notatblokk':it.t;
  const tabs=[{id:'@lock',t:'Låsen'},...myItems(i).map(x=>({id:x.id,t:x.t})),{id:'@pad',t:'Notatblokk'},{id:'@hint',t:'Hint'}];
- sheet=`<div class="sheet${prevSheet?' still':''}" role="dialog" aria-label="${t}"><div class="sh"><h2>${t}</h2>${viewers(sh).length?`<span class="vwho">${viewers(sh).map(j=>`<span class="vd" style="background:${PC[j]}">${j+1}</span>`).join('')} ser også</span>`:''}<button data-a="close" aria-label="Lukk">×</button></div><nav class="tt">${tabs.map(x=>`<button data-a="tab" data-id="${x.id}" aria-current="${x.id===sh}">${x.t}${vDots(x.id)}</button>`).join('')}</nav><div class="sb">${sh==='@lock'?lockView():sh==='@hint'?hintView():sh==='@pad'?padView():paper(sh,view(sh))}</div></div>`}}
+ sheet=`<div class="sheet th-${THEME[S.part]||'natt'}${prevSheet?' still':''}" role="dialog" aria-label="${t}"><div class="sh"><h2>${t}</h2>${viewers(sh).length?`<span class="vwho">${viewers(sh).map(j=>`<span class="vd" style="background:${PC[j]}">${j+1}</span>`).join('')} ser også</span>`:''}<button data-a="close" aria-label="Lukk">×</button></div><nav class="tt">${tabs.map(x=>`<button data-a="tab" data-id="${x.id}" aria-current="${x.id===sh}">${x.t}${vDots(x.id)}</button>`).join('')}</nav><div class="sb">${sheetBody(sh)}</div></div>`}}
  let story='';
  if(done&&L.intro<PARTS.length)story=storyHtml(PARTS.length);else if(!done&&L.intro<S.part)story=storyHtml(S.part);
  const oldSheet=game.querySelector('.sheet'),keepSheet=sheet&&oldSheet&&oldSheet._html===sheet?oldSheet:null;
