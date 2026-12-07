@@ -718,7 +718,7 @@ const nm=i=>(S.players[i]&&S.players[i].name)||('Spiller '+(i+1));
 function apply(a,by){
  const say=(t,k)=>S.feed.push({by,t,k:k||''});
  switch(a.t){
- case 'start':S.n=Math.max(1,S.players.length);S.phase='play';S.t0=Date.now();S.part=S.from=Math.max(0,Math.min(LAST,a.from|0));break;
+ case 'start':S.n=Math.max(1,S.players.length);S.phase='play';S.t0=Date.now();S.part=S.from=Math.max(0,Math.min(maxPart(),a.from|0));break;
  case 'hint':if(S.hints[S.part]<3){S.hints[S.part]++;S.pen+=120;say(`${nm(by)} åpnet hint ${S.hints[S.part]}.`)}break;
  case 'wh':S.wheel=((a.v%29)+29)%29;S.hit=null;break;
  case 'wl':S.hit=a.x;S.pad=(S.pad||'')+AL[((a.x-S.wheel)%29+29)%29];break;
@@ -871,7 +871,7 @@ function viewers(id){const lk=S.look||{};return S.players.map((p,j)=>j).filter(j
 const vDots=(id,sz)=>viewers(id).map(j=>`<span class="vd" style="background:${PC[j]}" title="${esc(nm(j))} ser på dette">${j+1}</span>`).join('');
 const vSvg=id=>{const v=viewers(id);return v.map((j,q)=>`<g transform="translate(${(q-(v.length-1)/2)*15} -25)"><circle r="7.5" fill="${PC[j]}" stroke="#0b1124" stroke-width="1.6"/><text y="3" text-anchor="middle" font-size="9" font-weight="700" font-family="Inter" fill="#0b1124">${j+1}</text></g>`).join('')};
 function padView(){return `<p class="sub">Notatblokka er felles. Alle på laget ser det samme.</p>${S.part===1?`<p style="font:600 15px Oswald;margin:4px 0">Fra kodehjulet</p>${padBox(true)}`:''}<p style="font:600 15px Oswald;margin:14px 0 4px">Notater</p><textarea id="notes" rows="6" placeholder="Skriv det dere finner ut her">${esc(S.notes||'')}</textarea>${S.players.length>1?`<p style="font:600 15px Oswald;margin:14px 0 4px">Hvem ser på hva</p>${S.players.map((p,j)=>{const id=(S.look||{})[j],it=id&&ITEMS[S.part].find(x=>x.id===id),w=j===L.me?'Notatblokk':!p.on?'borte':id==='@lock'?'Låsen':id==='@pad'?'Notatblokk':id==='@hint'?'Hint':it?it.t:'Scenen';return `<div class="chk"><span><span class="dot" style="background:${PC[j]}"></span> ${esc(nm(j))}${j===L.me?' (deg)':''}</span><span>${w}</span></div>`}).join('')}`:''}`}
-function render(){
+function render(){if(S.phase==='play'&&S.part>(store.get('skreiet-max')||0))store.set('skreiet-max',S.part);
  const ae0=document.activeElement,mf=ae0&&ae0.classList&&ae0.classList.contains('mxi')?{id:ae0.id,v:ae0.value,s:ae0.selectionStart,e:ae0.selectionEnd}:null;
  const na=document.activeElement&&document.activeElement.id==='notes'?document.activeElement:null,nv=na?{v:na.value,s:na.selectionStart,e:na.selectionEnd}:null;
  const sb0=game.querySelector('.sb'),keep=sb0?{id:L.sheet,y:sb0.scrollTop}:null,tt0=game.querySelector('.tt'),ttx=tt0?tt0.scrollLeft:0;
@@ -883,7 +883,10 @@ function render(){
 }
 const joinUrl=()=>location.origin+location.pathname+'?rom='+L.code;
 function sndHtml(){return `<button class="ib lobsnd" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button>`}
-function fromHtml(){const mx=LAST;return `<label for="from">Start fra</label><select id="from">${PARTS.slice(0,mx+1).map((t,i)=>`<option value="${i}">Del ${i+1} · ${t}</option>`).join('')}</select>`}
+/* Google Play version: open it with ?play=1 once, then parts unlock only after they are solved on this phone */
+const PLAYMODE=(()=>{const q=/[?&]play=1/.test(location.search);if(q)store.set('skreiet-play',1);return q||store.get('skreiet-play')===1})();
+const maxPart=()=>PLAYMODE?Math.min(LAST,store.get('skreiet-max')||0):LAST;
+function fromHtml(){const mx=maxPart();return `<label for="from">Start fra</label><select id="from">${PARTS.slice(0,mx+1).map((t,i)=>`<option value="${i}">Del ${i+1} · ${t}</option>`).join('')}</select>`}
 function lobbyHtml(){
  const bg=sndHtml();
  const msg=`${L.status?`<p class="stat">${esc(L.status)}</p>`:''}${L.err?`<p class="err">${esc(L.err)}</p>`:''}`;
