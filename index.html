@@ -592,7 +592,7 @@ const scopeSvg=()=>`<svg class="scope" id="scope" viewBox="0 0 300 300"><defs><c
 function scopeT(){const z=scopeCfg().z,c=L.scope[S.part]||(L.scope[S.part]={...scopeCfg().c});return `translate(${150-c.x*z} ${150-c.y*z}) scale(${z})`}
 function owns(id){const k=ITEMS[S.part].findIndex(x=>x.id===id);return k>=0&&owner(S.part,k)===L.me}
 const padMini=()=>`<p style="font:600 15px Oswald;margin:0 0 4px">Fra kodehjulet</p>${padBox(true)}<div style="height:12px"></div>`;
-function padBox(ctl){const t=S.pad||'';return `<div class="pad"><div class="pt2">${t?(t.includes('·')?t:t.replace(/(.{5})/g,'$1 ').trim()):'<span class="sub">Tom. Bokstaver du trykker på hjulet havner her, hos alle.</span>'}</div>${ctl?`<div class="wb"><button data-a="pd" data-v=" ">Mellomrom</button><button data-a="pd" data-v="bs" aria-label="Slett siste bokstav">⌫ Slett</button><button data-a="pd" data-v="clr">Tøm</button></div>`:''}</div>`}
+function padBox(ctl){const t=S.pad||'';return `<div class="pad"><div class="pt2">${t?`<span style="white-space:pre-wrap">${esc(t)}</span>`:'<span class="sub">Tom. Bokstaver du trykker på hjulet havner her, hos alle.</span>'}</div>${ctl?`<div class="wb"><button data-a="pd" data-v=" ">Mellomrom</button><button data-a="pd" data-v="bs" aria-label="Slett siste bokstav">⌫ Slett</button><button data-a="pd" data-v="clr">Tøm</button></div>`:''}</div>`}
 function wheelSvg(){const cx=150,cy=150;let s=`<circle cx="${cx}" cy="${cy}" r="146" fill="#f6efe0" stroke="#5a4a32" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="112" fill="none" stroke="#7a6a50"/>`;
  AL.split('').forEach((c,i)=>{const a=i*360/29,hit=S.hit===i;s+=`<g transform="rotate(${a} ${cx} ${cy})" data-a="wl" data-x="${i}" style="cursor:pointer"><circle cx="${cx}" cy="${cy-129}" r="13" fill="${hit?'#1d2a52':'#000'}" opacity="${hit?1:0}"/><text x="${cx}" y="${cy-124}" text-anchor="middle" font-family="Special Elite" font-size="15" fill="${hit?'#fff':'#2a2219'}">${c}</text></g>`});
  s+=`<g id="inner" transform="rotate(${S.wheel*360/29} ${cx} ${cy})"><circle cx="${cx}" cy="${cy}" r="108" fill="#ebe0c4" stroke="#5a4a32" stroke-width="1.5"/>`;
@@ -637,7 +637,7 @@ function apply(a,by){
  case 'hint':if(S.hints[S.part]<3){S.hints[S.part]++;S.pen+=120;say(`${nm(by)} åpnet hint ${S.hints[S.part]}.`)}break;
  case 'wh':S.wheel=((a.v%29)+29)%29;S.hit=null;break;
  case 'wl':S.hit=a.x;S.pad=(S.pad||'')+AL[((a.x-S.wheel)%29+29)%29];break;
- case 'pd':S.pad=a.v==='bs'?(S.pad||'').slice(0,-1):a.v==='clr'?'':(S.pad||'')+'·';break;
+ case 'pd':S.pad=a.v==='bs'?(S.pad||'').slice(0,-1):a.v==='clr'?'':((S.pad||'')+(/ $/.test(S.pad||'')||!S.pad?'':' ')).slice(0,200);break;
  case 'notes':S.notes=String(a.v).slice(0,4000);break;
  case 'mx':if((a.k===0||a.k===1)&&canWrite(by,a.k)){S.mx=S.mx||{};S.mx[a.k]=mxClean(a.v)}break;
  case 'mk':if((a.k===0||a.k===1)&&canWrite(by,a.k)){S.mr=S.mr||{};let v=S.mr[a.k]||'';if(a.v==='bs')v=v.replace(/ \/ $|.$/,'');else if(a.v==='/')v=v.replace(/ +$/,'')+(v.trim()?' / ':'');else if(a.v===' ')v=v&&!/ $/.test(v)?v+' ':v;else if(a.v==='·'||a.v==='–')v+=a.v;S.mr[a.k]=v.slice(0,400)}break;
