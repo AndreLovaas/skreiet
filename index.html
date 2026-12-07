@@ -95,6 +95,20 @@ button:focus-visible{outline:3px solid var(--frost);outline-offset:2px}
 .nbt{padding:14.2cqw 7cqw 0 11cqw;font:600 5.3cqw/6.406cqw Caveat,cursive;color:#3d3d44}.nbt.ink{color:#1f2d6b}
 .hw{font:600 22px/1.15 Caveat,cursive;color:#23306b}
 .sub{font-size:13px;color:#7a6b55}
+.pp{position:relative;padding:9% 8% 9%;margin:2px 0 6px;background:center/100% 100% no-repeat;filter:drop-shadow(0 6px 10px #0004)}
+.pp [style*="fff8b8"],.pp [style*="f2e6b8"]{background:none!important;box-shadow:none!important;transform:none!important}
+.pp .log td{border-bottom-color:#5a4a3233}.pp .log th{border-bottom-color:#2a221999}
+.pp-ark{background-image:url(img/papir/ark.webp);padding:12% 5% 12% 6%}.pp-ark .log{font-size:12px}
+.pp-side{background-image:url(img/papir/side.webp);padding:10% 8% 10% 16%}
+.pp-lapp{background-image:url(img/papir/lapp.webp);padding:16% 10% 11%}
+.pp-brev{background-image:url(img/papir/brev.webp);padding:10% 9%}
+.pp-telegram{background-image:url(img/papir/telegram.webp);padding:10% 10% 16%}
+.pp-sjokart{background-image:url(img/papir/sjokart.webp);padding:9% 8%}
+.pp-frakt{background-image:url(img/papir/fraktbrev.webp);padding:7% 8% 7% 9%}
+.pp-skjema{background-image:url(img/papir/skjema.webp);padding:7% 7% 7% 8%;color:#eef3fb}.pp-skjema .sub,.pp-skjema .ty{color:#eef3fb}
+.pp-mappe{background-image:url(img/papir/mappe.webp);padding:13% 8% 9% 12%}
+.pp-tre{background-image:url(img/papir/tidevann.webp);padding:9% 9%}.pp-tre .log{background:#ece2c8;box-shadow:0 3px 8px #0006}.pp-tre .sub{color:#f3ead7;text-shadow:0 1px 3px #000}
+.pp-messing{background-image:url(img/papir/morsekort.webp);padding:12% 10%}.pp-messing b,.pp-messing .mo{color:#fbf3df!important;text-shadow:0 0 3px #000,0 1px 2px #000}.pp-messing .mo{font-weight:700}
 table.log{border-collapse:collapse;width:100%;font-size:13px}
 .log th{text-align:left;font:600 12px Inter;color:#7a6b55;border-bottom:1.5px solid #2a2219;padding:4px}
 .log td{border-bottom:1px solid #d8ccb4;padding:5px 4px;vertical-align:middle}
@@ -414,8 +428,6 @@ function audio(){
  const nx={tick:0,drip:0,creak:0,clack:0,whistle:performance.now()+15000};let tk=0;
  setInterval(()=>{if(!A||!L.sound)return;const P=A.prof||{},now=performance.now();
   if(P.tick&&now>nx.tick){nx.tick=now+1000;tk^=1;click(tk?3200:2600,.18,.03)}
-  if(P.drip&&now>nx.drip){nx.drip=now+1800+Math.random()*4500;blip(1400+Math.random()*500,500,.12,.05,'sine',echo)}
-  if(P.creak&&now>nx.creak){nx.creak=now+7000+Math.random()*9000;const t=ctx.currentTime,o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(70+Math.random()*30,t);o.frequency.linearRampToValueAtTime(95+Math.random()*40,t+.9);f.type='bandpass';f.frequency.value=600;f.Q.value=4;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.3);g.gain.linearRampToValueAtTime(0,t+1);o.connect(f).connect(g).connect(master);o.start(t);o.stop(t+1.1)}
   if(P.train&&now>nx.whistle){nx.whistle=now+35000+Math.random()*25000;const t=ctx.currentTime;[[466,.0],[554,.0],[440,1.1],[523,1.1]].forEach(([f,d])=>{const o=ctx.createOscillator(),fl=ctx.createBiquadFilter(),g=ctx.createGain();o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.value=1100;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.025,t+d+.15);g.gain.setValueAtTime(.025,t+d+(d?1.4:.8));g.gain.linearRampToValueAtTime(0,t+d+(d?2.2:1));o.connect(fl).connect(g).connect(master);g.connect(echo);o.start(t+d);o.stop(t+d+2.4)})}
   if(P.train&&now>nx.clack){nx.clack=now+1350+Math.random()*80;click(900,.22,.06);setTimeout(()=>click(800,.18,.06),170)}
  },100);
@@ -426,15 +438,15 @@ function audio(){
 const PROF=[
  {w:.5,wf:600,s:.6,sf:420,d:.05,out:1},                       // havna
  {w:.22,wf:320,s:.22,sf:180,d:.05,tick:1},                     // kontoret
- {w:.18,wf:300,s:.3,sf:200,d:.08,drip:1,creak:1},              // ishuset
- {w:.3,wf:360,s:.75,sf:300,d:.06,drip:1,creak:1},              // naustet
+ {w:.18,wf:300,s:.3,sf:200,d:.08},              // ishuset
+ {w:.3,wf:360,s:.75,sf:300,d:.06},              // naustet
  {w:.45,wf:600,s:.7,sf:420,d:.04,eng:.2,out:1},                // ut av havna
  {w:.4,wf:520,s:.6,sf:380,d:.06,eng:.07,out:1},                // skjærgården
  {w:.95,wf:820,s:1,sf:520,d:.05,eng:.12,howl:.35},             // vestfjorden
  {w:.14,wf:260,s:.12,sf:160,d:.04,tick:1},                     // bodø, hotellrom
  {w:.14,wf:300,s:0,sf:150,d:.04,rail:.45,train:1},             // nattoget
- {w:.35,wf:520,s:0,sf:150,d:.05,howl:.45,creak:1},             // fjellstasjonen
- {w:.08,wf:240,s:0,sf:150,d:.1,drip:1}];                       // akershus
+ {w:.35,wf:520,s:0,sf:150,d:.05,howl:.45},             // fjellstasjonen
+ {w:.08,wf:240,s:0,sf:150,d:.1}];                       // akershus
 function mood(){if(!A)return;const t=A.ctx.currentTime;const p=S.phase==='won'?10:S.phase==='play'?S.part:0,P=PROF[p]||PROF[0];A.prof=P;A.inside=!P.out;
  A.wP.gain.setTargetAtTime(P.w*2,t,1.5);A.wf.frequency.setTargetAtTime(P.wf,t,1.5);A.sP.gain.setTargetAtTime(P.s/.6,t,1.5);A.sf.frequency.setTargetAtTime(P.sf,t,1.5);A.dP.gain.setTargetAtTime(P.d/.05,t,1.5);A.eg.gain.setTargetAtTime(P.eng||0,t,1.5);A.rg.gain.setTargetAtTime(P.rail||0,t,1.5);A.hg.gain.setTargetAtTime(P.howl||0,t,1.5);
  A.master.gain.setTargetAtTime(L.sound?.9:0,t,.6)}
@@ -582,6 +594,8 @@ function epilogue(){return harbour()+'<rect y="-140" width="390" height="700" fi
 
 
 /* ---------- item views ---------- */
+const PAP={dagbok:'ark',register:'ark',kunder:'ark',bruk:'ark',lykter:'ark',fyrliste:'ark',fyr:'ark',pass:'ark',billett:'ark',konduktor:'side',lapp:'lapp',ingrid7:'lapp',ingrid8:'lapp',stasjon:'lapp',kalle6:'lapp',brev:'brev',kodebrev:'brev',tlg1:'telegram',tlg2:'telegram',peil:'sjokart',frakt:'frakt',bagasje:'frakt',skjemaA:'skjema',skjemaB:'skjema',skjemaC:'skjema',avhor:'mappe',vik10:'mappe',tidslinje:'mappe',flylogg:'mappe',tide:'tre',morse6:'messing',morse6b:'messing',morse9:'messing'};
+function paper(id,h){const k=PAP[id];if(!k)return h;const m=h.match(/^(<p class="sub"[^>]*>.*?<\/p>)/s),pre=m?m[1]:'';return `${pre}<div class="pp pp-${k}">${h.slice(pre.length)}</div>`}
 function view(id){
  switch(id){
  case 'brev':return `<p class="ty">Jeg skylder dere livet. Nå trenger jeg dere én gang til.</p><p class="ty">«Havørn» er tilbake. Den har ikke fisket en eneste dag. Den kjøper ikke agn, og den leverer ikke fangst. Den venter.</p><p class="ty">Havnefogden er min fetter. Han har lånt meg dagboka si for i dag. Han skulle møte oss på kaia klokka seks, men han er ikke her. Det ligner ikke ham. «Havørn» snakker med noen på land, og det gjør den med flagg.</p><p class="hw" style="font-size:30px">Ingrid</p><div style="background:#fff8b8;padding:12px 14px;transform:rotate(-1.5deg);box-shadow:0 4px 10px #0002" class="hw">Bare vimpler med tall betyr noe.<br>Les dem i den rekkefølgen de gikk opp.</div>`;
@@ -673,7 +687,7 @@ function hintView(){const p=S.part,h=S.hints[p];return `<p class="sub">Hint dele
 
 /* ---------- state ---------- */
 const fresh=()=>({players:[],n:1,phase:'lobby',part:0,t0:0,tEnd:0,pen:0,hints:PARTS.map(()=>0),wrong:0,feed:[],l1:[],l2:[],l3:[0,0,0,0],l4:[0,0,0,0],bk:BK0.map(b=>[b[0],b[1]]),bkm:0,ch:null,kurs:null,dist:null,su:Array(36).fill(0),ku:null,kc:'',mo:'',ac:[null,null,null,null],from:0,wheel:0,pad:'',notes:'',hit:null,trial:{Skrei:1,Sei:1,Lange:1,Brosme:1}});
-let S=fresh();window.__t={get S(){return S},get L(){return L},dispatch:a=>dispatch(a),render:()=>render()};
+let S=fresh();window.__t={get I(){return ITEMS},get S(){return S},get L(){return L},dispatch:a=>dispatch(a),render:()=>render()};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const L={me:0,sheet:null,intro:-1,seen:0,snd:0,scope:{},sound:true,role:null,code:'',status:'',err:'',name:store.get('skreiet-name')||'',pid:store.get('skreiet-pid')||Math.random().toString(36).slice(2,10),skew:0,dragging:false,pending:false};
 store.set('skreiet-pid',L.pid);
@@ -867,7 +881,7 @@ function renderInner(){
  let sheet='';const sh=L.sheet;const prevSheet=!!game.querySelector('.sheet');const prevToast=(game.querySelector('.toast')||{}).textContent||'';
  if(sh&&!done){const it=ITEMS[S.part].find(x=>x.id===sh);if(!it&&sh[0]!=='@')L.sheet=null;else{const t=sh==='@lock'?LOCKS[S.part].t:sh==='@hint'?'Hint · '+PARTS[S.part]:sh==='@pad'?'Notatblokk':it.t;
  const tabs=[{id:'@lock',t:'Låsen'},...myItems(i).map(x=>({id:x.id,t:x.t})),{id:'@pad',t:'Notatblokk'},{id:'@hint',t:'Hint'}];
- sheet=`<div class="sheet${prevSheet?' still':''}" role="dialog" aria-label="${t}"><div class="sh"><h2>${t}</h2>${viewers(sh).length?`<span class="vwho">${viewers(sh).map(j=>`<span class="vd" style="background:${PC[j]}">${j+1}</span>`).join('')} ser også</span>`:''}<button data-a="close" aria-label="Lukk">×</button></div><nav class="tt">${tabs.map(x=>`<button data-a="tab" data-id="${x.id}" aria-current="${x.id===sh}">${x.t}${vDots(x.id)}</button>`).join('')}</nav><div class="sb">${sh==='@lock'?lockView():sh==='@hint'?hintView():sh==='@pad'?padView():view(sh)}</div></div>`}}
+ sheet=`<div class="sheet${prevSheet?' still':''}" role="dialog" aria-label="${t}"><div class="sh"><h2>${t}</h2>${viewers(sh).length?`<span class="vwho">${viewers(sh).map(j=>`<span class="vd" style="background:${PC[j]}">${j+1}</span>`).join('')} ser også</span>`:''}<button data-a="close" aria-label="Lukk">×</button></div><nav class="tt">${tabs.map(x=>`<button data-a="tab" data-id="${x.id}" aria-current="${x.id===sh}">${x.t}${vDots(x.id)}</button>`).join('')}</nav><div class="sb">${sh==='@lock'?lockView():sh==='@hint'?hintView():sh==='@pad'?padView():paper(sh,view(sh))}</div></div>`}}
  let story='';
  if(done&&L.intro<PARTS.length)story=storyHtml(PARTS.length);else if(!done&&L.intro<S.part)story=storyHtml(S.part);
  const oldSheet=game.querySelector('.sheet'),keepSheet=sheet&&oldSheet&&oldSheet._html===sheet?oldSheet:null;
