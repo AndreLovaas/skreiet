@@ -122,6 +122,7 @@ button:focus-visible{outline:3px solid var(--frost);outline-offset:2px}
 .rs{stroke-dasharray:100;stroke-dashoffset:100;opacity:0;animation:rstreak linear infinite}@keyframes rstreak{0%{stroke-dashoffset:100;opacity:.28}35%{stroke-dashoffset:0;opacity:.28}80%{stroke-dashoffset:0;opacity:.14}100%{stroke-dashoffset:0;opacity:0}}
 .rfl{animation:rfall 40s linear infinite}@keyframes rfall{to{transform:translate(-30px,var(--rh))}}
 @media(prefers-reduced-motion:reduce){.rs,.rfl{animation:none}}
+.sndrow{display:flex;align-items:center;gap:12px;margin:10px 0 4px}.sndb{flex:none;padding:8px 14px;border-radius:20px;border:1px solid #c9b48a66;background:#0b112466;color:#f0e6cf;font:600 14px Inter}.sndrow input{flex:1;accent-color:#c9b48a}
 table.log{border-collapse:collapse;width:100%;font-size:13px}
 .log th{text-align:left;font:600 12px Inter;color:#7a6b55;border-bottom:1.5px solid #2a2219;padding:4px}
 .log td{border-bottom:1px solid #d8ccb4;padding:5px 4px;vertical-align:middle}
@@ -323,7 +324,7 @@ const SPD=[['Sakte',.14,7,15],['Middels',.1,5,11],['Rask',.07,3,7]];
 function morseEvents(mi){const[,u,lf,wf]=SPD[L.mspd==null?0:L.mspd],lg=u*lf,wg=u*wf;let t=.6;const ev=[],wv=[],le=[];RADIO6[mi].split(' ').forEach((w,wi)=>{if(wi){wv.push(t+(wg-u*2)/2);t+=wg-lg}[...w].forEach((c,ci)=>{if(ci)t+=lg-u;[...MORSE[c]].forEach((x,xi)=>{if(xi)t+=u;const d=x==='·'?u:u*3;ev.push([t,d]);t+=d});le.push(t)})});return {ev,wv,le,dur:t+.6}}
 function mpStopNodes(){MP.nodes.forEach(n=>{try{n.stop()}catch(e){}});MP.nodes=[];clearInterval(MP.timer)}
 function mpPlay(mi){const a=audio();if(!a)return;const c=a.ctx;if(MP.mi!==mi){mpStopNodes();MP.off=0}MP.mi=mi;const {ev,wv,dur}=morseEvents(mi);MP.dur=dur;mpStopNodes();
- const t0=c.currentTime+.05-MP.off;MP.t0=t0;const out=c.createGain();out.gain.value=.5;out.connect(c.destination);
+ const t0=c.currentTime+.05-MP.off;MP.t0=t0;const out=c.createGain();out.gain.value=.1+.5*L.vol;out.connect(c.destination);
  const o=c.createOscillator();o.frequency.value=640;const g=c.createGain();g.gain.value=0;o.connect(g).connect(out);
  ev.forEach(([t,d])=>{const st=t0+t;if(st+d<c.currentTime)return;const s0=Math.max(st,c.currentTime);g.gain.setValueAtTime(0,s0);g.gain.linearRampToValueAtTime(.6,s0+.006);g.gain.setValueAtTime(.6,st+d-.006);g.gain.linearRampToValueAtTime(0,st+d)});
  const nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),nd=nb.getChannelData(0);for(let k=0;k<nd.length;k++)nd[k]=(Math.random()*2-1)*.5;const ns=c.createBufferSource();ns.buffer=nb;ns.loop=true;const nf=c.createBiquadFilter();nf.type='bandpass';nf.frequency.value=1400;nf.Q.value=.7;const ng=c.createGain();ng.gain.value=.05;ns.connect(nf).connect(ng).connect(out);
@@ -447,7 +448,7 @@ function audio(){
   if(P.train&&now>nx.clack){nx.clack=now+1350+Math.random()*80;click(900,.22,.06);setTimeout(()=>click(800,.18,.06),170)}
  },100);
  A={ctx,master,wf,sf,sg,wg,dg,eg,rg,hg,wP,sP,dP,bell,out:true,inside:false,prof:null};
- master.gain.setTargetAtTime(L.sound?.9:0,ctx.currentTime,1.5);
+ master.gain.setTargetAtTime(L.sound?L.vol:0,ctx.currentTime,1.5);
  return A}
 /* one sound profile per place, all built from the same wind, sea and drone */
 const PROF=[
@@ -464,7 +465,7 @@ const PROF=[
  {w:.08,wf:240,s:0,sf:150,d:.1}];                       // akershus
 function mood(){if(!A)return;const t=A.ctx.currentTime;const p=S.phase==='won'?10:S.phase==='play'?S.part:0,P=PROF[p]||PROF[0];A.prof=P;A.inside=!P.out;
  A.wP.gain.setTargetAtTime(P.w*2,t,1.5);A.wf.frequency.setTargetAtTime(P.wf,t,1.5);A.sP.gain.setTargetAtTime(P.s/.6,t,1.5);A.sf.frequency.setTargetAtTime(P.sf,t,1.5);A.dP.gain.setTargetAtTime(P.d/.05,t,1.5);A.eg.gain.setTargetAtTime(P.eng||0,t,1.5);A.rg.gain.setTargetAtTime(P.rail||0,t,1.5);A.hg.gain.setTargetAtTime(P.howl||0,t,1.5);
- A.master.gain.setTargetAtTime(L.sound?.9:0,t,.6)}
+ A.master.gain.setTargetAtTime(L.sound?L.vol:0,t,.6)}
 function sfxOpen(){if(!A||!L.sound)return;const c=A.ctx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(40,t+.4);g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(A.master);o.start(t);o.stop(t+.6);setTimeout(()=>{A.bell(196,.12);A.bell(293.7,.08)},250)}
 function sfxFlukt(){if(!A||!L.sound||L.flS)return;L.flS=1;const c=A.ctx,t=c.currentTime;const o=c.createOscillator(),o2=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o2.type='square';o.frequency.value=38;o2.frequency.value=19.3;f.type='lowpass';f.frequency.value=160;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+6);g.gain.linearRampToValueAtTime(.3,t+9);g.gain.linearRampToValueAtTime(0,t+14);o.connect(f);o2.connect(f);f.connect(g).connect(A.master);o.start(t);o2.start(t);o.stop(t+14.5);o2.stop(t+14.5);
  [3.2,3.6,4.1,6.8,7.1].forEach(d=>{const k=c.createOscillator(),kg=c.createGain(),tt=t+d;k.type='triangle';k.frequency.setValueAtTime(120,tt);k.frequency.exponentialRampToValueAtTime(50,tt+.12);kg.gain.setValueAtTime(.5,tt);kg.gain.exponentialRampToValueAtTime(.001,tt+.18);k.connect(kg).connect(A.master);k.start(tt);k.stop(tt+.2)})}
@@ -704,7 +705,7 @@ function hintView(){const p=S.part,h=S.hints[p];return `<p class="sub">Hint dele
 const fresh=()=>({players:[],n:1,phase:'lobby',part:0,t0:0,tEnd:0,pen:0,hints:PARTS.map(()=>0),wrong:0,feed:[],l1:[],l2:[],l3:[0,0,0,0],l4:[0,0,0,0],bk:BK0.map(b=>[b[0],b[1]]),bkm:0,ch:null,kurs:null,dist:null,su:Array(36).fill(0),ku:null,kc:'',mo:'',ac:[null,null,null,null],from:0,wheel:0,pad:'',notes:'',hit:null,trial:{Skrei:1,Sei:1,Lange:1,Brosme:1}});
 let S=fresh();window.__t={get I(){return ITEMS},get S(){return S},get L(){return L},dispatch:a=>dispatch(a),render:()=>render()};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const L={me:0,sheet:null,intro:-1,seen:0,snd:0,scope:{},sound:true,role:null,code:'',status:'',err:'',name:store.get('skreiet-name')||'',pid:store.get('skreiet-pid')||Math.random().toString(36).slice(2,10),skew:0,dragging:false,pending:false};
+const L={me:0,sheet:null,intro:-1,seen:0,snd:0,scope:{},sound:store.get('skreiet-snd')!=='0',vol:+(store.get('skreiet-vol')||.8),role:null,code:'',status:'',err:'',name:store.get('skreiet-name')||'',pid:store.get('skreiet-pid')||Math.random().toString(36).slice(2,10),skew:0,dragging:false,pending:false};
 store.set('skreiet-pid',L.pid);
 const owner=(p,k)=>(k+p)%S.n;
 const budget=()=>1200*(Math.max(S.part,2)+1-(S.from||0));
@@ -881,6 +882,7 @@ function render(){
  const q=$('qr');if(q&&window.QRCode){q.innerHTML='';try{new QRCode(q,{text:joinUrl(),width:148,height:148,colorDark:'#0b1124',colorLight:'#ffffff'})}catch(e){}}
 }
 const joinUrl=()=>location.origin+location.pathname+'?rom='+L.code;
+function sndHtml(){return `<div class="sndrow"><button class="sndb" id="sndb" data-a="snd">Lyd: ${L.sound?'på':'av'}</button><input type="range" id="vol" min="0" max="1" step="0.05" value="${L.vol}" aria-label="Lydstyrke"></div>`}
 function fromHtml(){const mx=LAST;return `<label for="from">Start fra</label><select id="from">${PARTS.slice(0,mx+1).map((t,i)=>`<option value="${i}">Del ${i+1} · ${t}</option>`).join('')}</select>`}
 function lobbyHtml(){
  const bg='';
@@ -894,7 +896,7 @@ function lobbyHtml(){
   ${urlCode?`<button class="go" data-a="join" data-c="${urlCode}" style="margin-top:14px">Bli med i rom ${urlCode}</button>`:''}
   <div class="row"><button class="go ${urlCode?'alt2':''}" data-a="host">Lag et rom</button><button class="go alt2" data-a="solo">Spill alene</button></div>
   <div class="row"><input id="code" maxlength="4" placeholder="Romkode" autocapitalize="characters" autocomplete="off" value=""><button class="go alt2" data-a="joincode">Bli med</button></div>
-  ${fromHtml()}${canResume?`<button class="go alt2" data-a="resume">Fortsett rommet ${esc(saved.code)}</button>`:''}${msg}</div>`}
+  ${sndHtml()}${fromHtml()}${canResume?`<button class="go alt2" data-a="resume">Fortsett rommet ${esc(saved.code)}</button>`:''}${msg}</div>`}
  if(L.role==='host')return bg+`<div class="story lob"><span class="k">Du er verten</span><h1>Rom ${esc(L.code)}</h1><div class="qrw"><div id="qr" class="qrbox"></div><div><span>De andre skanner koden med kameraet, eller åpner lenken og skriver romkoden.</span><button class="go alt2" data-a="share" style="margin-top:8px">Del lenken</button></div></div>${plist()}${msg}${fromHtml()}<button class="go" data-a="start" style="margin-top:12px" ${L.status?'disabled':''}>Start med ${S.players.length} ${S.players.length===1?'spiller':'spillere'}</button><button class="go alt2" data-a="leave">Avbryt</button></div>`;
  return bg+`<div class="story lob"><span class="k">Rom ${esc(L.code)}</span><h1>Du er med</h1>${S.players.length?plist():''}${msg}<p class="note">Venter på at verten starter spillet. Hold skjermen på.</p><button class="go alt2" data-a="leave">Gå ut</button></div>`;
 }
@@ -959,7 +961,7 @@ function bindDrag(){
 
 /* ---------- input ---------- */
 game.addEventListener('pointerdown',()=>{audio();mood()},{once:true});
-game.addEventListener('input',e=>{if(e.target.id==='nm'){L.name=e.target.value.trim();store.set('skreiet-name',L.name)}if(e.target.id==='code')e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'')});
+game.addEventListener('input',e=>{if(e.target.id==='vol'){L.vol=+e.target.value;store.set('skreiet-vol',String(L.vol));if(!L.sound){L.sound=true;store.set('skreiet-snd','1');const b=$('sndb');if(b)b.textContent='Lyd: på'}audio();mood();return}if(e.target.id==='nm'){L.name=e.target.value.trim();store.set('skreiet-name',L.name)}if(e.target.id==='code')e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'')});
 game.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;audio();
  if(a==='host'){host(newCode(),false);return}
@@ -976,7 +978,7 @@ game.addEventListener('click',e=>{
  if(a==='twskip'){L.twd=true;typer();return}
  if(a==='askleave'){L.ask='leave';render();return}
  if(a==='noleave'){L.ask=null;render();return}
- if(a==='snd'){L.sound=!L.sound;audio();mood();render();return}
+ if(a==='snd'){L.sound=!L.sound;store.set('skreiet-snd',L.sound?'1':'0');audio();mood();render();return}
  if(a==='open'||a==='tab'){L.sheet=b.dataset.id;render();return}
  if(a==='theirs'){local={by:+b.dataset.o,t:`Det ligger noe her, men ${nm(+b.dataset.o)} har det. Spør hva de ser.`};render();clearTimeout(lt);lt=setTimeout(()=>{local=null;render()},3000);return}
  if(a==='lock'){L.sheet='@lock';render();return}
