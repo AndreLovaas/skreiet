@@ -887,7 +887,7 @@ function lobbyHtml(){
  if(!L.role){
   const urlCode=(new URLSearchParams(location.search).get('rom')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
   const saved=store.get('skreiet-host');const canResume=saved&&saved.code&&Date.now()-saved.t<6*3600e3;
-  return bg+`<div class="story lob"><span class="k">Nøkkelhull · Lofoten 1962</span><h1>Skreiet</h1><p>Et samarbeidsspill for 1–5 spillere, hver på sin telefon. Hver del tar omtrent 20 minutter. Sitt sammen, og ha lyden på.</p>
+  return bg+`<div class="story lob"><span class="k">Nøkkelhull · Lofoten 1962</span><h1>Skreiet</h1><p>Et samarbeidsspill for 1–5 spillere, hver på sin telefon. Hver del tar omtrent 20 minutter. Ha lyden på.</p>
   <label for="nm">Navnet ditt</label><input id="nm" maxlength="18" autocomplete="nickname" value="${esc(L.name)}" placeholder="For eksempel Kari">
   ${urlCode?`<button class="go" data-a="join" data-c="${urlCode}" style="margin-top:14px">Bli med i rom ${urlCode}</button>`:''}
   <div class="row"><button class="go ${urlCode?'alt2':''}" data-a="host">Lag et rom</button><button class="go alt2" data-a="solo">Spill alene</button></div>
