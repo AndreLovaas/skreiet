@@ -122,7 +122,7 @@ button:focus-visible{outline:3px solid var(--frost);outline-offset:2px}
 .rs{stroke-dasharray:100;stroke-dashoffset:100;opacity:0;animation:rstreak linear infinite}@keyframes rstreak{0%{stroke-dashoffset:100;opacity:.28}35%{stroke-dashoffset:0;opacity:.28}80%{stroke-dashoffset:0;opacity:.14}100%{stroke-dashoffset:0;opacity:0}}
 .rfl{animation:rfall 40s linear infinite}@keyframes rfall{to{transform:translate(-30px,var(--rh))}}
 @media(prefers-reduced-motion:reduce){.rs,.rfl{animation:none}}
-.sndrow{display:flex;align-items:center;gap:12px;margin:10px 0 4px}.sndb{flex:none;padding:8px 14px;border-radius:20px;border:1px solid #c9b48a66;background:#0b112466;color:#f0e6cf;font:600 14px Inter}.sndrow input{flex:1;accent-color:#c9b48a}
+.lobsnd{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:20}
 table.log{border-collapse:collapse;width:100%;font-size:13px}
 .log th{text-align:left;font:600 12px Inter;color:#7a6b55;border-bottom:1.5px solid #2a2219;padding:4px}
 .log td{border-bottom:1px solid #d8ccb4;padding:5px 4px;vertical-align:middle}
@@ -705,7 +705,7 @@ function hintView(){const p=S.part,h=S.hints[p];return `<p class="sub">Hint dele
 const fresh=()=>({players:[],n:1,phase:'lobby',part:0,t0:0,tEnd:0,pen:0,hints:PARTS.map(()=>0),wrong:0,feed:[],l1:[],l2:[],l3:[0,0,0,0],l4:[0,0,0,0],bk:BK0.map(b=>[b[0],b[1]]),bkm:0,ch:null,kurs:null,dist:null,su:Array(36).fill(0),ku:null,kc:'',mo:'',ac:[null,null,null,null],from:0,wheel:0,pad:'',notes:'',hit:null,trial:{Skrei:1,Sei:1,Lange:1,Brosme:1}});
 let S=fresh();window.__t={get I(){return ITEMS},get S(){return S},get L(){return L},dispatch:a=>dispatch(a),render:()=>render()};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const L={me:0,sheet:null,intro:-1,seen:0,snd:0,scope:{},sound:store.get('skreiet-snd')!=='0',vol:+(store.get('skreiet-vol')||.8),role:null,code:'',status:'',err:'',name:store.get('skreiet-name')||'',pid:store.get('skreiet-pid')||Math.random().toString(36).slice(2,10),skew:0,dragging:false,pending:false};
+const L={me:0,sheet:null,intro:-1,seen:0,snd:0,scope:{},sound:store.get('skreiet-snd')!=='0',vol:.9,role:null,code:'',status:'',err:'',name:store.get('skreiet-name')||'',pid:store.get('skreiet-pid')||Math.random().toString(36).slice(2,10),skew:0,dragging:false,pending:false};
 store.set('skreiet-pid',L.pid);
 const owner=(p,k)=>(k+p)%S.n;
 const budget=()=>1200*(Math.max(S.part,2)+1-(S.from||0));
@@ -882,10 +882,10 @@ function render(){
  const q=$('qr');if(q&&window.QRCode){q.innerHTML='';try{new QRCode(q,{text:joinUrl(),width:148,height:148,colorDark:'#0b1124',colorLight:'#ffffff'})}catch(e){}}
 }
 const joinUrl=()=>location.origin+location.pathname+'?rom='+L.code;
-function sndHtml(){return `<div class="sndrow"><button class="sndb" id="sndb" data-a="snd">Lyd: ${L.sound?'på':'av'}</button><input type="range" id="vol" min="0" max="1" step="0.05" value="${L.vol}" aria-label="Lydstyrke"></div>`}
+function sndHtml(){return `<button class="ib lobsnd" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button>`}
 function fromHtml(){const mx=LAST;return `<label for="from">Start fra</label><select id="from">${PARTS.slice(0,mx+1).map((t,i)=>`<option value="${i}">Del ${i+1} · ${t}</option>`).join('')}</select>`}
 function lobbyHtml(){
- const bg='';
+ const bg=sndHtml();
  const msg=`${L.status?`<p class="stat">${esc(L.status)}</p>`:''}${L.err?`<p class="err">${esc(L.err)}</p>`:''}`;
  const plist=()=>S.players.map((p,i)=>`<div class="pl"><span class="dot" style="background:${PC[i]}"></span>${esc(p.name)}${p.pid===hostPid()?' (vert)':''}${p.pid===L.pid?' · deg':''}<span class="on ${p.on?'':'off'}">${p.on?'tilkoblet':'borte'}</span></div>`).join('');
  if(!L.role){
@@ -896,7 +896,7 @@ function lobbyHtml(){
   ${urlCode?`<button class="go" data-a="join" data-c="${urlCode}" style="margin-top:14px">Bli med i rom ${urlCode}</button>`:''}
   <div class="row"><button class="go ${urlCode?'alt2':''}" data-a="host">Lag et rom</button><button class="go alt2" data-a="solo">Spill alene</button></div>
   <div class="row"><input id="code" maxlength="4" placeholder="Romkode" autocapitalize="characters" autocomplete="off" value=""><button class="go alt2" data-a="joincode">Bli med</button></div>
-  ${sndHtml()}${fromHtml()}${canResume?`<button class="go alt2" data-a="resume">Fortsett rommet ${esc(saved.code)}</button>`:''}${msg}</div>`}
+  ${fromHtml()}${canResume?`<button class="go alt2" data-a="resume">Fortsett rommet ${esc(saved.code)}</button>`:''}${msg}</div>`}
  if(L.role==='host')return bg+`<div class="story lob"><span class="k">Du er verten</span><h1>Rom ${esc(L.code)}</h1><div class="qrw"><div id="qr" class="qrbox"></div><div><span>De andre skanner koden med kameraet, eller åpner lenken og skriver romkoden.</span><button class="go alt2" data-a="share" style="margin-top:8px">Del lenken</button></div></div>${plist()}${msg}${fromHtml()}<button class="go" data-a="start" style="margin-top:12px" ${L.status?'disabled':''}>Start med ${S.players.length} ${S.players.length===1?'spiller':'spillere'}</button><button class="go alt2" data-a="leave">Avbryt</button></div>`;
  return bg+`<div class="story lob"><span class="k">Rom ${esc(L.code)}</span><h1>Du er med</h1>${S.players.length?plist():''}${msg}<p class="note">Venter på at verten starter spillet. Hold skjermen på.</p><button class="go alt2" data-a="leave">Gå ut</button></div>`;
 }
@@ -961,7 +961,7 @@ function bindDrag(){
 
 /* ---------- input ---------- */
 game.addEventListener('pointerdown',()=>{audio();mood()},{once:true});
-game.addEventListener('input',e=>{if(e.target.id==='vol'){L.vol=+e.target.value;store.set('skreiet-vol',String(L.vol));if(!L.sound){L.sound=true;store.set('skreiet-snd','1');const b=$('sndb');if(b)b.textContent='Lyd: på'}audio();mood();return}if(e.target.id==='nm'){L.name=e.target.value.trim();store.set('skreiet-name',L.name)}if(e.target.id==='code')e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'')});
+game.addEventListener('input',e=>{if(e.target.id==='nm'){L.name=e.target.value.trim();store.set('skreiet-name',L.name)}if(e.target.id==='code')e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'')});
 game.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;audio();
  if(a==='host'){host(newCode(),false);return}
