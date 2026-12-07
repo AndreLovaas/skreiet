@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Skreiet</title>
+<title>Skreien</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600;700&family=Special+Elite&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -975,7 +975,7 @@ function lobbyHtml(){
  if(!L.role){
   const urlCode=(new URLSearchParams(location.search).get('rom')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
   const saved=store.get('skreiet-host');const canResume=saved&&saved.code&&Date.now()-saved.t<6*3600e3;
-  return bg+`<div class="story lob"><span class="k">Nøkkelhull · Lofoten 1962</span><h1>Skreiet</h1><p>Et samarbeidsspill for 1–5 spillere, hver på sin telefon. Hver del tar omtrent 20 minutter. Ha lyden på.</p>
+  return bg+`<div class="story lob"><span class="k">Nøkkelhull · Lofoten 1962</span><h1>Skreien</h1><p>Et samarbeidsspill for 1–5 spillere, hver på sin telefon. Hver del tar omtrent 20 minutter. Ha lyden på.</p>
   <label for="nm">Navnet ditt</label><input id="nm" maxlength="18" autocomplete="nickname" value="${esc(L.name)}" placeholder="For eksempel Kari">
   ${urlCode?`<button class="go" data-a="join" data-c="${urlCode}" style="margin-top:14px">Bli med i rom ${urlCode}</button>`:''}
   <div class="row"><button class="go ${urlCode?'alt2':''}" data-a="host">Lag et rom</button><button class="go alt2" data-a="solo">Spill alene</button></div>
@@ -1054,7 +1054,7 @@ game.addEventListener('click',e=>{
  if(a==='joincode'){const c=($('code').value||'').toUpperCase();if(c.length===4)join(c);else{L.err='Romkoden har fire bokstaver.';render()}return}
  if(a==='solo'){solo();return}
  if(a==='leave'){leave();return}
- if(a==='share'){const u=joinUrl();if(navigator.share)navigator.share({title:'Skreiet',text:'Bli med i rom '+L.code,url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>{L.err='';L.status='';local=null;b.textContent='Lenken er kopiert'}).catch(()=>{});return}
+ if(a==='share'){const u=joinUrl();if(navigator.share)navigator.share({title:'Skreien',text:'Bli med i rom '+L.code,url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>{L.err='';L.status='';local=null;b.textContent='Lenken er kopiert'}).catch(()=>{});return}
  if(a==='start'){dispatch({t:'start',from:fromSel()});return}
  if(a==='intro'){L.sheet=null;L.intro=S.phase==='won'?PARTS.length:S.part;render();return}
  if(a==='outro'){L.out=+b.dataset.p;render();return}
