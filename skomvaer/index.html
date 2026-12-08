@@ -146,6 +146,7 @@ table.log{border-collapse:collapse;width:100%;font-size:13px}
 .log th{text-align:left;font:600 12px Inter;color:#7a6b55;border-bottom:1.5px solid #2a2219;padding:4px}
 .log td{border-bottom:1px solid #d8ccb4;padding:5px 4px;vertical-align:middle}
 .log td.c{white-space:nowrap;font-family:'Special Elite',monospace}
+.log td.c.w{white-space:normal}
 .log .hwc{font:600 18px/1 Caveat,cursive;color:#23306b}
 .pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
 .pn div{display:flex;align-items:center;gap:8px;font:600 16px Oswald}
@@ -173,7 +174,7 @@ table.log{border-collapse:collapse;width:100%;font-size:13px}
 textarea{width:100%;font:16px/1.4 Inter;border:1px solid #c9bb9f;border-radius:10px;padding:10px;background:#fffdf4;color:#2a2219}
 .wheel{display:block;width:100%;max-width:330px;margin:0 auto;touch-action:none;cursor:grab}
 .tkey{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0 4px}.tkey button{grid-column:span 2;height:44px;border-radius:12px;border:1px solid #c9bb9f;background:#fffaf0;cursor:pointer;font:500 14px Inter;color:#2a2219;white-space:nowrap;padding:0 4px}.tkey button:nth-child(-n+2){grid-column:span 3;height:56px;font:700 30px Inter}
-.wb{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.wb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
 .wb button{height:44px;min-width:56px;padding:0 14px;border-radius:12px;border:1px solid #c9bb9f;background:#fffaf0;color:#2a2219;cursor:pointer;font-size:16px;white-space:nowrap}
 .scope{display:block;width:100%;touch-action:none;cursor:grab;border-radius:50%;background:#000;aspect-ratio:1}
 .tri{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin-bottom:8px}
@@ -844,7 +845,7 @@ function view(id){
  case 'atlas':return `<p class="sub">Stjerneatlas, blad 14. Rutenettet står ferdig trykt, stjernene skal føres inn for hånd.</p>${atlasSvg(null,false)}`;
  case 'stjbok':return `<p class="sub">Edvards stjernebok</p><div class="nb"><div class="nbt ink">13/12 Ny stjerne i Herkules?? 3. størrelse. Må finne posisjonen.<br>16/12 Sterkere. Overskyet.<br>18/12 22.10–23.05 på galleriet. Skisse.<br>23.00 Bifyret sett ovenfra: rødt over grunnene, alt i orden.<br>19/12 Skute på grunn i natt!<br>Rødt felt borte?? Hvem?<br>20/12 Inspektørene kommer.</div></div>`;
  case 'kikkert4':return teleView();
- case 'instrument4':return `<p class="sub">Et gulnet kort i messingrammen på stativet</p><table class="log"><tbody><tr><td>Objektiv</td><td class="c">Brennvidde 900 mm</td></tr><tr><td>Okularer</td><td class="c">20 mm og 9 mm</td></tr><tr><td>Forstørrelse</td><td class="c">objektivets brennvidde ÷ okularets brennvidde</td></tr><tr><td>Søkeren</td><td class="c">6 × 30, fast fokus, synsfelt 7°</td></tr></tbody></table><p style="font:600 15px Oswald;margin:12px 0 6px">Fokusskala (stilt inn på stjerner)</p><table class="log"><thead><tr><th>Forstørrelse</th><th>Merke</th></tr></thead><tbody><tr><td>22 ganger</td><td class="c">7</td></tr><tr><td>45 ganger</td><td class="c">11</td></tr><tr><td>64 ganger</td><td class="c">13</td></tr><tr><td>100 ganger</td><td class="c">15</td></tr></tbody></table>`;
+ case 'instrument4':return `<p class="sub">Et gulnet kort i messingrammen på stativet</p><table class="log"><tbody><tr><td>Objektiv</td><td class="c w">Brennvidde 900 mm</td></tr><tr><td>Okularer</td><td class="c w">20 mm og 9 mm</td></tr><tr><td>Forstørrelse</td><td class="c w">objektivets brennvidde ÷ okularets brennvidde</td></tr><tr><td>Søkeren</td><td class="c w">6 × 30, fast fokus, synsfelt 7°</td></tr></tbody></table><p style="font:600 15px Oswald;margin:12px 0 6px">Fokusskala (stilt inn på stjerner)</p><table class="log"><thead><tr><th>Forstørrelse</th><th>Merke</th></tr></thead><tbody><tr><td>22 ganger</td><td class="c">7</td></tr><tr><td>45 ganger</td><td class="c">11</td></tr><tr><td>64 ganger</td><td class="c">13</td></tr><tr><td>100 ganger</td><td class="c">15</td></tr></tbody></table>`;
  case 'obsliste4':return `<p class="sub">Edvards liste over det han viser fram til besøkende. Han skrev rektascensjonen i grader, som han var vant til fra sekstanten.</p><table class="log"><thead><tr><th>Objekt</th><th>Rekt.</th><th>Dekl.</th><th>Forst.</th></tr></thead><tbody><tr><td>Sluttsteinen i Herkules</td><td class="c">254° 40′</td><td class="c">+35° 00′</td><td class="c">6×</td></tr><tr><td>Kulehopen i Herkules</td><td class="c">250° 25′</td><td class="c">+36° 28′</td><td class="c">45×</td></tr><tr><td>Den doble dobbeltstjernen i Lyren</td><td class="c">281° 05′</td><td class="c">+39° 40′</td><td class="c">100×</td></tr></tbody></table><p class="ty" style="margin-top:8px">«Tegn formen i boka hver gang. Den sitter bedre enn tallene.»</p>`;
  case 'himmel':return `<p>Himmelen er svart og full av stjerner. Lavt i nordvest står Vega, den klareste av dem. Over den, i Herkules, står en stjerne som ikke ser ut til å høre hjemme der.</p>`;
  case 'sekstant':return `<p class="sub">Sekstanten fra «Ternen». Buen har en bulk. Sikt mot Polarstjernen fra galleriet, og juster til den sitter nøyaktig på kimingen.</p>${sextantSvg()}`;
