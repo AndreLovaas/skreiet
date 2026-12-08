@@ -545,10 +545,10 @@ const SPOR=[
 SPOR[4].txt+=REGLA[2]+'<br>'+REGLA[3]+'</i>';SPOR[9].txt+=REGLA[4]+'<br>'+REGLA[5]+'</i>';
 const sporOf=p=>SPOR.filter(x=>x.p===p);
 const LB_X=[188,388,586,780,975,1168,1364];
-function lampBoard(p){let s=`<svg viewBox="70 215 1400 560" style="width:100%;display:block;border-radius:8px"><defs><radialGradient id="lbg"><stop offset="0" stop-color="#ffb84a" stop-opacity=".28"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient></defs><image href="img/rekv/lampetavla.jpg" width="1536" height="1024"/>`;
+function lampBoard(p){let s=`<svg viewBox="70 215 1400 630" style="width:100%;display:block;border-radius:8px"><defs><radialGradient id="lbg"><stop offset="0" stop-color="#ffb84a" stop-opacity=".28"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient></defs><image href="img/rekv/lampetavla.jpg" width="1536" height="1024"/>`;
  LAMPS.forEach(([n,d],k)=>{const out=p>=d,x=LB_X[k],nm=n.split(' ')[0],sub=n.includes('(')?n.match(/\((.*)\)/)[1]:'';
   s+=out?`<image href="img/rekv/lampe_slukket.webp" x="${x-60}" y="245" width="121" height="360"/>`:`<circle cx="${x}" cy="480" r="130" fill="url(#lbg)"/><image href="img/rekv/lampe_tent.webp" x="${x-62}" y="244" width="125" height="360"/>`;
-  s+=`<text x="${x}" y="695" text-anchor="middle" font-family="Special Elite" font-size="44" ${nm.length>5?'textLength="128" lengthAdjust="spacingAndGlyphs"':''} fill="#1e1206" opacity=".9">${nm}</text>${sub?`<text x="${x}" y="752" text-anchor="middle" font-family="Caveat" font-size="44" fill="#e8d6b0" opacity=".75">${sub}</text>`:''}`});
+  s+=`<text x="${x}" y="752" text-anchor="middle" font-family="Caveat" font-size="60" font-weight="700" fill="#f1e6cc" opacity=".9">${nm}</text>${sub?`<text x="${x}" y="822" text-anchor="middle" font-family="Caveat" font-size="52" font-weight="700" fill="#f1e6cc" opacity=".8">${sub}</text>`:''}`});
  return s+'</svg>'}
 
 const HINTS=[
