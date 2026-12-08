@@ -276,7 +276,7 @@ const TZ=[1.15,2.6,5.5],TLIM=[2.5,4.8,7.6],TFOK=13;
 /* sky plane for Edvard's telescope: 40 px per degree, RA increasing to the right and north down (the telescope turns the image) */
 const SKY={w:1300,h:1536,ra0:16.0,dec0:24,k:40};
 const skyP=(ra,dec)=>[(ra-SKY.ra0)*15*Math.cos(45*Math.PI/180)*SKY.k,(dec-SKY.dec0)*SKY.k];
-function skyField(){const zi=L.tz||0,lim=TLIM[zi],zs=Math.pow(TZ[zi],.75);const R=rnd(77);let o='<rect width="'+SKY.w+'" height="'+SKY.h+'" fill="#04060c"/>';
+function skyField(){const zi=L.tz||0,lim=TLIM[zi],zs=Math.pow(TZ[zi],.75);const R=rnd(77);let o='<rect width="'+SKY.w+'" height="'+SKY.h+'" fill="#04060c"/>';{const t=(1100/TZ[zi]).toFixed(1);o+=`<pattern id="skbg" width="${t}" height="${t}" patternUnits="userSpaceOnUse"><image href="img/rekv/himmel.jpg" width="${t}" height="${t}"/></pattern><rect width="${SKY.w}" height="${SKY.h}" fill="url(#skbg)" opacity=".9"/>`}
  for(let i=0;i<1800;i++){const x=R()*SKY.w,y=R()*SKY.h,m=4.4+3.2*Math.pow(R(),.55),c1=R(),c2=R();if(m>lim)continue;const r=((0.5+(6.6-m)*0.55)/zs).toFixed(2);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c1<.25?'#ffe9c8':c2<.5?'#dfe8ff':'#f4f6ff'}" opacity="${(0.35+(7.8-m)*0.16).toFixed(2)}"/>`}
  const star=(ra,dec,m,col)=>{if(m>lim)return '';const [x,y]=skyP(ra,dec),r=(1.4+(4.2-m)*1.3)/zs;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r*3.2).toFixed(1)}" fill="url(#sglow)" opacity=".8"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}"/>`};
  STARS.forEach(([n,ra,dec],i)=>{o+=star(ra,dec,SMAG[i],i===0?'#e8f0ff':'#fff8ec')});
