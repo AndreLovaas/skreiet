@@ -752,7 +752,7 @@ function epilogue(){return harbour()+'<rect y="-140" width="390" height="700" fi
 
 
 /* ---------- item views ---------- */
-const NOCARD=new Set(['lamper','lamper10','lodd','atlas','instrument4','sekstant','lasterom','kittelsen']);
+const NOCARD=new Set(['plan1','lamper','lamper10','lodd','atlas','instrument4','sekstant','lasterom','kittelsen']);
 const PAP={brev1:'brev',instruks1:'ark',brikker:'ark',prot2:'ark',instruks2:'ark',prot3:'ark',kvit:'frakt',kalinin3:'mappe',katalog:'ark',loggbok:'ark',fyrliste5:'ark',almanakk:'ark',lasteliste:'frakt',kalinin6:'mappe',brev7:'brev',tide7:'tre',journal7:'ark',instruks9:'ark',avhorp:'mappe',avhorr:'mappe',kontrakt:'mappe',tidslinje:'mappe'};
 function splitSub(h){const m=h.match(/^(<p class="sub"[^>]*>.*?<\/p>)/s);return m?[m[1],h.slice(m[1].length)]:['',h]}
 function sheetBody(sh){if(sh.startsWith('@sp:')){const sp=SPOR.find(x=>x.id===sh.slice(4));return sp?`<p class="sub">Sporet er lagt i saksmappa, under «Spor».</p><div class="pcard"><p>${sp.txt}</p></div>`:''}const h=sh==='@lock'?lockView():sh==='@hint'?hintView():sh==='@pad'?padView():sh==='@case'?caseView():view(sh);if(sh==='@case')return h;if(PAP[sh])return paper(sh,h);if(NOCARD.has(sh))return h;if(sh==='vektA'||sh==='vektB'){const [pre,rest]=splitSub(h);return `${pre}<div class="vside">${rest}</div>`}const [pre,rest]=splitSub(h);return `${pre}<div class="pcard">${rest}</div>`}
@@ -760,14 +760,12 @@ function sheetBody(sh){if(sh.startsWith('@sp:')){const sp=SPOR.find(x=>x.id===sh
 const THEME=['natt','tre','tre','natt','tre','natt','tre','natt','tre','tre'];
 function paper(id,h){const k=PAP[id];if(!k)return h;const m=h.match(/^(<p class="sub"[^>]*>.*?<\/p>)/s),pre=m?m[1]:'';return `${pre}<div class="pp pp-${k}">${h.slice(pre.length)}</div>`}
 /* ---------- Skomvær drawings ---------- */
-function stationPlan(opt){opt=opt||{};let s=`<svg viewBox="0 0 300 312" style="width:100%;display:block;border-radius:6px;background:#e9e2cc;box-shadow:0 8px 18px #0008">`;
- s+=`<path d="M20 120 Q30 40 110 22 Q190 6 255 40 Q300 80 290 160 Q295 240 250 285 Q160 300 90 285 Q20 260 18 190Z" fill="#d6cba8" stroke="#8a7448" stroke-width="1.5"/>`;
- s+=`<path d="${BLDS.map(([n,t,x,y])=>{const up=y<150,ex=x,ey=up?y+(n===4?33:31):y-14,d=Math.hypot(ex-150,ey-150),k=Math.max(0,(d-6)/d);return `M${150+(ex-150)*0.08} ${150+(ey-150)*0.08} L${(150+(ex-150)*k).toFixed(1)} ${(150+(ey-150)*k).toFixed(1)}`}).join(' ')} M240 272 L258 276" stroke="#8a7448" stroke-width="1" stroke-dasharray="3 3" fill="none"/>`;
- s+=`<rect x="236" y="276" width="44" height="14" fill="#9a8a6a" stroke="#6b5a40"/><text x="258" y="286" text-anchor="middle" font-family="Special Elite" font-size="8" fill="#2a2219">KAIA</text>`;
- for(const[n,t,x,y]of BLDS){const tw=n===4;s+=tw?`<circle cx="${x}" cy="${y}" r="13" fill="#b03a2e" stroke="#3a1a12" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="5" fill="#f3e3bd"/>`:`<rect x="${x-22}" y="${y-13}" width="44" height="26" fill="#f1ead8" stroke="#3a2d1c" stroke-width="1.5"/>`;
-  s+=`<text x="${x}" y="${y+(tw?28:26)}" text-anchor="middle" font-family="Special Elite" font-size="9" fill="#2a2219" stroke="#d6cba8" stroke-width="3" paint-order="stroke">${t}</text>`}
- s+=`<g transform="translate(36 40)"><circle r="16" fill="none" stroke="#3a2d1c"/><path d="M0 -14 L4 0 L0 14 L-4 0Z" fill="#3a2d1c"/><text y="-19" text-anchor="middle" font-family="Oswald" font-size="10" fill="#3a2d1c">N</text></g>`;
- return s+`<text x="150" y="307" text-anchor="middle" font-family="Special Elite" font-size="8" fill="#5a4a32">Skomvær fyrstasjon · oppmålt 1932</text></svg>`}
+const BPOS={1:[348,488],2:[223,725],3:[860,1030],4:[628,290],5:[549,1005],6:[918,488],7:[1010,745]};
+function stationPlan(){let s=`<svg viewBox="0 0 1254 1254" style="width:100%;display:block;border-radius:6px;box-shadow:0 8px 18px #0008"><image href="img/rekv/stasjonsplan.jpg" width="1254" height="1254"/>`;
+ for(const[n,t]of BLDS){const[x,y]=BPOS[n];s+=`<text x="${x}" y="${y}" text-anchor="middle" font-family="Special Elite" font-size="42" fill="#22140a" stroke="#e0d0a8" stroke-width="9" stroke-opacity=".7" paint-order="stroke">${t}</text>`}
+ s+=`<text x="1010" y="1185" text-anchor="middle" font-family="Special Elite" font-size="30" fill="#2a1a0a" stroke="#c8c0a8" stroke-width="6" stroke-opacity=".6" paint-order="stroke">KAIA</text>`;
+ s+=`<g transform="translate(150 150)" opacity=".85"><circle r="56" fill="none" stroke="#2a1a0a" stroke-width="3"/><path d="M0 -50 L14 0 L0 50 L-14 0Z" fill="#2a1a0a"/><text y="-66" text-anchor="middle" font-family="Oswald" font-size="38" fill="#2a1a0a">N</text></g>`;
+ return s+`<text x="627" y="1232" text-anchor="middle" font-family="Special Elite" font-size="28" fill="#3a2a14" opacity=".8">Skomvær fyrstasjon · oppmålt 1932</text></svg>`}
 function sectorSvg(cols,lab){const cx=250,cy=120,R=230;const toXY=(b,r)=>{const a=b*Math.PI/180;return[cx+Math.sin(a)*r,cy-Math.cos(a)*r]};
  let s=`<svg viewBox="0 0 320 260" style="width:100%;display:block;border-radius:8px;background:#dfe6e4">`;
  s+=`<path d="M262 40 Q300 60 320 80 L320 200 Q290 190 270 160 Q252 140 262 40Z" fill="#d6cba8" stroke="#8a7448"/>`;
