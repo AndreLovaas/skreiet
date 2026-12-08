@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Skomvær fyr – desember 1934",
+  "short_name": "Skomvær fyr",
+  "description": "Et samarbeidsspill for 1–5 spillere, hver på sin telefon. Løs mordet på Skomvær fyr i mørketida 1934.",
+  "lang": "nb",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1124",
+  "theme_color": "#0b1124",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
