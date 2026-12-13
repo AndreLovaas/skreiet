@@ -252,7 +252,7 @@ svg.drawn{filter:brightness(.62) saturate(.65) contrast(1.05)}
 {
 
 const $=id=>document.getElementById(id);
-const PC=['#8fe3ef','#ff9f8a','#c6a7ff','#f2cf5b','#9fe39a'];
+const PC=['#8fe3ef','#ff9f8a','#c6a7ff','#f2cf5b','#9fe39a','#ffb35c','#f59ac8'];
 const AL='ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ',SH=10;
 const PLAIN='FLYTT KASSEN OM NATTA FØRST TIL SALTET SÅ TIL BÅTENE SÅ OPP PÅ GARNLOFTET SIST TIL LOSJIET';
 const CT=(()=>{const l=PLAIN.replace(/ /g,'').split('').map(c=>AL[(AL.indexOf(c)+SH)%29]).join('');return l.match(/.{1,5}/g)})();
@@ -1043,7 +1043,7 @@ function host(code,resume,tries){
    if(!d||typeof d!=='object')return;
    if(d.type==='hello'){
     let i=S.players.findIndex(p=>p.pid===d.pid);
-    if(i<0){if(S.phase!=='lobby'){c.send({type:'refuse',why:'Spillet har allerede startet.'});return}if(S.players.length>=5){c.send({type:'refuse',why:'Rommet er fullt (5 spillere).'});return}S.players.push({pid:String(d.pid).slice(0,20),name:String(d.name||'').slice(0,18)||('Spiller '+(S.players.length+1)),on:true});i=S.players.length-1}
+    if(i<0){if(S.phase!=='lobby'){c.send({type:'refuse',why:'Spillet har allerede startet.'});return}if(S.players.length>=7){c.send({type:'refuse',why:'Rommet er fullt (7 spillere).'});return}S.players.push({pid:String(d.pid).slice(0,20),name:String(d.name||'').slice(0,18)||('Spiller '+(S.players.length+1)),on:true});i=S.players.length-1}
     else{S.players[i].on=true;if(d.name)S.players[i].name=String(d.name).slice(0,18)}
     c.pid=S.players[i].pid;conns.add(c);changed();broadcast();return}
    if(d.type==='act'&&c.pid){const i=S.players.findIndex(p=>p.pid===c.pid);if(i>=0){apply(d.a,i);changed();broadcast()}}
@@ -1185,7 +1185,7 @@ function lobbyHtml(){
  if(!L.role){
   const urlCode=(new URLSearchParams(location.search).get('rom')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
   const saved=store.get('skomvaer-host');const canResume=saved&&saved.code&&Date.now()-saved.t<6*3600e3;
-  return bg+`<div class="story lob"><span class="k">Nøkkelhull · Røst 1934</span><h1>Skomvær</h1><p>Et samarbeidsspill for 1–5 spillere, hver på sin telefon. Hver del tar omtrent 20 minutter. Ha lyden på.</p>
+  return bg+`<div class="story lob"><span class="k">Nøkkelhull · Røst 1934</span><h1>Skomvær</h1><p>Et samarbeidsspill for 1–7 spillere, hver på sin telefon. Hver del tar omtrent 20 minutter. Ha lyden på.</p>
   <label for="nm">Navnet ditt</label><input id="nm" maxlength="18" autocomplete="nickname" value="${esc(L.name)}" placeholder="For eksempel Kari">
   ${urlCode?`<button class="go" data-a="join" data-c="${urlCode}" style="margin-top:14px">Bli med i rom ${urlCode}</button>`:''}
   <div class="row"><button class="go ${urlCode?'alt2':''}" data-a="host">Lag et rom</button><button class="go alt2" data-a="solo">Spill alene</button></div>
