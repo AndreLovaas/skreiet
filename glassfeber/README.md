@@ -13,7 +13,7 @@ Låser og svar (spoilere):
 4. Pasient null: Samuel Adebayo
 5. Fryseren: hylle 4, boks C, plass F5
 6. Glassene: rød, oransje, blågrønn
-7. Dagboka (Vigenère, nøkkel FYRLYKTA): grønt blekk
+7. Dagboka (Vigenère, nøkkel FYRLYKTA, «STOPPET AV EN MED GRØNT BLEKK»): grønt blekk
 8. Dosene: 13,3 ml til Tomas, 3 pasienter
 9. Kortleseren: 0417
 10. Anklagen: Vos · havneavtalen · Lang · lager 4 på kai B · navnet Glassfeber
