@@ -1,6 +1,6 @@
 # Glassfeber
 
-Et frittstående samarbeids-escape room for 1–5 spillere, hver på sin telefon. Et nytt, dødelig virus i storbyen Velmora, og laget må finne kuren som epidemiologen Mira Haldorsen gjemte på Feltkontor 9. Ti deler, omtrent 20 minutter hver.
+Et frittstående samarbeids-escape room for 1–8 spillere, hver på sin telefon. Et nytt, dødelig virus i storbyen Velmora, og laget må finne kuren som epidemiologen Mira Haldorsen gjemte på Feltkontor 9. Ti deler, omtrent 20 minutter hver.
 
 Bygget på samme motor som Skreien og Skomvær, med egne lagringsnøkler (`glassfeber-*`) og eget romprefiks for PeerJS. Viruset, byen og alle personene er oppdiktet.
 
