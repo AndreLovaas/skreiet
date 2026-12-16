@@ -2,7 +2,7 @@
   "id": "./index.html",
   "name": "Glassfeber – jakten på kuren",
   "short_name": "Glassfeber",
-  "description": "Et samarbeidsspill for 1–5 spillere, hver på sin telefon. Finn kuren mot et dødelig virus i et lite feltkontor i storbyen Velmora.",
+  "description": "Et samarbeidsspill for 1–8 spillere, hver på sin telefon. Finn kuren mot et dødelig virus i et lite feltkontor i storbyen Velmora.",
   "lang": "nb",
   "start_url": "./index.html",
   "scope": "./",
