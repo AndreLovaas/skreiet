@@ -4,7 +4,7 @@ Et frittstående samarbeids-escape room for 1–8 spillere, hver på sin telefon
 
 Bygget på samme motor som Skreien, Skomvær og Glassfeber, med egne lagringsnøkler (`farao-*`) og eget romprefiks for PeerJS (`farao-v1-`). Dalen, farao Ankh-ba-re, arkitekten Senu-ka og alle personene er oppdiktet. Hieroglyfene kommer fra Google-fonten Noto Sans Egyptian Hieroglyphs. Tall tegnes som streker og buer av spillet selv.
 
-Scenene er foreløpig tegnede plassholdere. Bilder settes inn i `img/` når de kommer (bestilling: `escape-room/egypt/bilder/bildebestilling.md` i prosjektmappa).
+Scener ligger i `img/s1–s10.jpg` (del 8 er skalert ned på en uskarp bakgrunn så alle speilene får plass), rekvisitter i `img/rekv/` og papir, skuff og HUD i `img/papir/`. Rekvisittene er tomme bakgrunner, og spillet tegner tegn, tall og bokstaver selv. Bestillingen ligger i `escape-room/egypt/bilder/bildebestilling.md` i prosjektmappa.
 
 Vanskelighetsgrad per del: 2, 2, 4, 3, 2, 3, 3, 4, 3, 3.
 
