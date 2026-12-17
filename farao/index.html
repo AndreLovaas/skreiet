@@ -251,11 +251,80 @@ svg.drawn{filter:brightness(.62) saturate(.65) contrast(1.05)}
 .lw{display:flex;justify-content:center;gap:6px}.lw>div{display:flex;flex-direction:column;align-items:center;gap:4px;background:linear-gradient(#b58b3c,#7a5a22);padding:6px 4px;border-radius:8px}.lw b{font:700 26px Cinzel;color:#1a1008;background:#f1e2bf;width:38px;height:44px;display:grid;place-items:center;border-radius:4px}.lw button{width:38px;height:34px;border:0;border-radius:6px;background:#3a2a12;color:#f1dfb2;cursor:pointer}
 .wscroll{overflow-x:auto;border-radius:8px;box-shadow:inset 0 0 0 1px #c9a45c55}
 
-.pt b{font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nsv{display:inline-block}
+.nsv{display:inline-block}
 
 .pp-pap{background-image:url(img/papir/papyrus.webp);padding:13% 11%}.pp-kalk{background-image:url(img/papir/kalkflis.webp);padding:15% 13%}.pp-eb{background-image:url(img/papir/brev.webp);padding:12% 11%}.pp-bok{background-image:url(img/rekv/dagbok_h.jpg);padding:14% 12% 16%}
-.th-sand{background:linear-gradient(#0000,#0005),url(img/papir/skuff.jpg) center top/cover!important}
 .hud{background:url(img/papir/hud.jpg) center/100% 100% no-repeat}
+/* ===== Steinplata (del 1–10): granittplate med innlagt gullramme. Rammen tegnes med border-image,
+   så gullinjen følger kanten på alle skjermstørrelser og alt innhold ligger innenfor den. ===== */
+.sheet.th-sand{top:calc(max(14px,env(safe-area-inset-top)) + 45px);left:0;right:0;bottom:0;border:0;border-radius:0;background:linear-gradient(#0000 10px,#0b0705 10px)!important;box-shadow:none!important;padding:0 0 20px;isolation:isolate}
+.sheet.th-sand::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-style:solid;border-width:51px 51px 38px 38px;border-image:url(img/papir/skuff.webp) 160 160 120 120 fill stretch}
+.sheet.th-sand .sh{border:0;padding:22px 22px 4px 26px;gap:12px;min-height:66px}
+.sheet.th-sand .sh h2{font:700 19px/1.15 Cinzel,serif;letter-spacing:.035em;text-wrap:balance;color:#f0d79a;background:linear-gradient(#fff3cc,#ebc979 48%,#b3823a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 10px #000a)}
+.sheet.th-sand .sh .vwho{color:#d8c49a}
+.sheet.th-sand .sh button{flex:none;width:40px;height:40px;padding:0 0 2px;border-radius:50%;border:1.5px solid #d9b46a;background:radial-gradient(circle at 50% 30%,#4d3618,#170e06 72%);color:#f6e3ad;font:300 26px/1 Inter,sans-serif;display:grid;place-items:center;box-shadow:0 0 0 3px #00000080,0 4px 12px #000b,inset 0 1px 0 #ffffff2e}
+.sheet.th-sand .sh button:active{transform:scale(.94)}
+.sheet.th-sand .tt{position:relative;border:0;margin:0 18px 0 20px;padding:11px 18px 13px;gap:8px;scrollbar-width:none;scroll-padding-inline:24px;
+ -webkit-mask-image:linear-gradient(90deg,#0000,#000 16px,#000 calc(100% - 16px),#0000);mask-image:linear-gradient(90deg,#0000,#000 16px,#000 calc(100% - 16px),#0000);
+ background:linear-gradient(90deg,#c9a45c00,#c9a45c 14%,#f3d995 50%,#c9a45c 86%,#c9a45c00) left top/100% 1px no-repeat,linear-gradient(90deg,#c9a45c00,#c9a45c 14%,#f3d995 50%,#c9a45c 86%,#c9a45c00) left bottom/100% 1px no-repeat}
+.sheet.th-sand .tt::-webkit-scrollbar{display:none}
+.sheet.th-sand .tt button{height:34px;padding:0 14px;border-radius:17px;border:1px solid #c9a45c5e;background:linear-gradient(#2c1e10,#130b05);color:#eadcbc;font:500 13px Inter,sans-serif;box-shadow:inset 0 1px 0 #ffffff12;display:inline-flex;align-items:center;gap:4px}
+.sheet.th-sand .tt button[aria-current=true]{background:linear-gradient(#f8e6ad,#d6ad5c 55%,#a7782f);color:#1d1206;border-color:#f6dc9a;font-weight:600;box-shadow:0 0 14px #e0b75a59,inset 0 1px 0 #fffa}
+.sheet.th-sand .sb{padding:16px 24px 28px 26px;font-size:15px;scrollbar-width:thin;scrollbar-color:#c9a45c66 #0000;
+ -webkit-mask-image:linear-gradient(#0000,#000 12px,#000 calc(100% - 24px),#0000);mask-image:linear-gradient(#0000,#000 12px,#000 calc(100% - 24px),#0000)}
+.sheet.th-sand .sb>p:not(.sub):not(.hw){color:#efe4cc}
+.sheet.th-sand .sb>.sub{color:#cdb98e;font-size:13.5px;line-height:1.45}
+
+/* papirkort: gammelt brevpapir med ujevn kant, uansett høyde */
+.sheet.th-sand .pcard,.sheet.th-sand .hint{background:none;box-shadow:none;border-radius:0;border-style:solid;border-width:16px;border-image:url(img/papir/kort.webp) 56 fill/16px stretch;padding:6px 6px 4px;margin:4px 0 12px;color:#2a1d10;filter:drop-shadow(0 8px 12px #000c)}
+.sheet.th-sand .pcard .sub{color:#6e5a3c}
+.sheet.th-sand .pcard .pcard{border:1px solid #a8823e66;border-image:none;border-radius:10px;background:#fff5dc66;filter:none;padding:10px 10px 12px;box-shadow:inset 0 1px 0 #fff8}
+.sheet.th-sand .pcard .hint{border:0;border-image:none;filter:none;padding:0 0 10px;margin:0 0 10px;border-bottom:1px solid #a8823e55}.sheet.th-sand .pcard .hint:last-child{border:0;margin:0;padding:0}
+.sheet.th-sand .hint b{font:700 13px Cinzel,serif;letter-spacing:.06em;color:#7a4a14;margin-bottom:4px}
+.sheet.th-sand .rmsg{background:#fbf1d8;border-color:#c9a45c}
+
+/* knapper: lapis og gull */
+.sheet.th-sand .go{border:1px solid #e3c272;background:linear-gradient(#2f58b4,#1a3477 60%,#142a63);color:#fbecc4;font:600 16px Cinzel,serif;letter-spacing:.05em;box-shadow:inset 0 1px 0 #ffffff40,0 6px 14px #000a;margin-top:12px}
+.sheet.th-sand .go:active{transform:translateY(1px)}
+.sheet.th-sand .go.alt{background:linear-gradient(#fbf1d8,#ead6a8);color:#3a2410;border-color:#a8823e;box-shadow:0 2px 6px #0003;font:600 15px Inter,sans-serif;letter-spacing:0}
+.sheet.th-sand .wb button,.sheet.th-sand .chips button,.sheet.th-sand .ofb button,.sheet.th-sand .tri button,.sheet.th-sand .tum button{background:linear-gradient(#fbf1d8,#e7d1a0);border:1px solid #a8823e;color:#2a1a08;box-shadow:inset 0 1px 0 #fff9,0 2px 6px #0004}
+.sheet.th-sand .chips button[aria-pressed=true]{background:linear-gradient(#2f58b4,#1a3477);color:#fbecc4;border-color:#e3c272}
+.sheet.th-sand .sb>.chips button:not([aria-pressed=true]),.sheet.th-sand .sb>.wb button{background:linear-gradient(#3a2914,#1c1208);color:#f1dfb2;border-color:#c9a45c88}
+.sheet.th-sand textarea{background:#fbf3df;border-color:#a8823e;color:#2a1d10}
+.sheet.th-sand .pad{background:none;border:0;padding:0}
+.sheet.th-sand .ofr{border-bottom-color:#a8823e44}
+.sheet.th-sand .cs-tt button{border-color:#c9a45c66;background:linear-gradient(#2c1e10,#130b05);color:#eadcbc}.sheet.th-sand .cs-tt button.on{background:linear-gradient(#f8e6ad,#d6ad5c 55%,#a7782f);color:#1d1206;border-color:#f6dc9a}
+
+/* HUD: navnet på delen øverst, del og spiller under */
+.pt b{font:600 clamp(12.5px,3.6vw,14px)/1.2 Cinzel,serif!important;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f6e3ad}
+.pt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pdl{font:600 11px Cinzel,serif;letter-spacing:.08em;color:#d9b46a}
+
+/* ===== Egypt-tema også utenfor arkene: forside, fortellertekst, inventar, varsler ===== */
+.story{background:radial-gradient(120% 60% at 50% 0%,#3a2612e6,#0000 70%),linear-gradient(#0d0804f2,#140b05f7)}
+.story .k{color:#d9b46a;letter-spacing:.1em}
+.story h1{color:#f0d79a;background:linear-gradient(#fff3cc,#ebc979 50%,#b3823a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #000) drop-shadow(0 0 18px #000c);padding-bottom:4px}
+.story p{color:#e8dcc2}
+.story .go,.ask .go{border:1px solid #f3d995;background:linear-gradient(#f8e6ad,#d6ad5c 55%,#a7782f);color:#1d1206;font:600 16px Cinzel,serif;letter-spacing:.05em;box-shadow:inset 0 1px 0 #fffb,0 8px 18px #000b}
+.story .go.alt2{background:#1a100866;color:#f1dfb2;border:1px solid #c9a45c99;box-shadow:none}
+.story .go:disabled{opacity:.45}
+.lob{background:linear-gradient(#0d080400 0,#0d080400 22%,#0d0804b3 38%,#0d0804f2 50%,#0d0804)}
+.scene[data-key=lobby]>svg{transform:translateY(-40%);transform-origin:50% 0}
+.lob input,.story select{background:#1e150cdd;border:1px solid #c9a45c66;color:#f3e6c8}
+.lob input::placeholder{color:#a8977a}
+.lob label{color:#d9c08a}
+.lobsnd .ib,.ib{border-color:#c9a45c66;background:radial-gradient(circle at 50% 30%,#3a2814e6,#120a05e6);color:#f1dfb2}
+.seg button{background:#1e150c;border-color:#c9a45c55}.seg button[aria-pressed=true]{background:linear-gradient(#f8e6ad,#d6ad5c);color:#1d1206;border-color:#f3d995}
+.pl{border-bottom-color:#c9a45c33}
+.ask{background:#0b0603d9}
+.ask>div{background:none;border-style:solid;border-width:18px;border-image:url(img/papir/kort.webp) 56 fill/18px stretch;border-radius:0;padding:8px 8px 4px;filter:drop-shadow(0 14px 24px #000)}
+.ask h2{color:#3a1f08}.ask p{color:#3a2a18}
+.ask .go.alt2{background:transparent;color:#3a2410;border:1px solid #a8823e;box-shadow:none;font:600 15px Inter,sans-serif;letter-spacing:0}
+.inv{background:linear-gradient(#1c130a,#0c0703);border-top:1px solid #c9a45c88;box-shadow:0 -1px 0 #000,inset 0 1px 0 #f3d99522}
+.inv button{border-color:#c9a45c55;background:linear-gradient(#2c1e10,#140c06);color:#ecdcb8;box-shadow:inset 0 1px 0 #ffffff10}
+.inv button svg{color:#d9b46a}
+.inv .lk{border-color:#5fd0c4aa;background:linear-gradient(#173a3a,#0a1a1a)}
+.toast{background:#1a1008f0;border-color:#d9b46a;color:#f3e6c8;box-shadow:0 10px 24px #000b}
+@media(min-width:700px) and (min-height:700px){.game{box-shadow:0 0 0 10px #0a0603,0 0 0 12px #6a5230,0 40px 60px -30px #000}}
 </style>
 </head>
 <body>
@@ -866,7 +935,7 @@ const HOLES3=ST3.filter(s=>s[1]&&s[2]===1&&s[3]).map(s=>[s[0],s[1]]);
 function figPaths(){return `<g fill="none" stroke="#d9b45a" stroke-width="1.2" opacity=".35" stroke-linejoin="round"><path d="M80 140 q-8 -18 6 -22 q14 4 6 22 M56 150 q30 -12 60 0 l-4 40 q-6 30 4 70 M60 150 l-6 40 q8 30 -6 70 M50 165 l-22 -30 M118 155 l20 -34"/><path d="M48 18 q40 -6 70 10 q14 40 -4 70 l-20 40 q-10 14 -40 8 l6 -20 q10 -22 0 -60 q-10 -30 -12 -48"/><path d="M168 170 q40 -30 92 -6 q14 24 0 56 l-6 40 l-14 0 l-2 -30 q-26 10 -50 0 l-2 30 l-14 0 l-6 -44 q-6 -24 2 -46 z M168 170 q-10 -6 -14 6"/><path d="M190 40 q40 -10 80 6 l10 10 q-30 6 -60 0 q-20 10 -40 4 z M210 56 l-6 30 M240 56 l4 28"/></g>`}
 function starsSvg(){const R=rnd(31);return ST3.map(([x,y,t,h])=>`<circle cx="${x}" cy="${y}" r="${h?2.6:(1.2+R()*1.6).toFixed(1)}" fill="#f4dc8a"/>`).join('')}
 function chartSvg3(withMask){const o=M3(),T=m3T(o);let s=`<svg viewBox="0 0 300 300" style="width:100%;display:block;border-radius:6px;box-shadow:0 8px 18px #000a"><defs><radialGradient id="lap3" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#1c3a7a"/><stop offset="1" stop-color="#0b1a3e"/></radialGradient><mask id="m3h" maskUnits="userSpaceOnUse" x="-50" y="-50" width="400" height="400"><g transform="${T}"><rect width="300" height="300" fill="#fff"/>${HOLES3.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7.5" fill="#000"/>`).join('')}</g></mask></defs><image href="img/rekv/stjernekart.jpg" width="300" height="300" preserveAspectRatio="none"/><rect width="300" height="300" fill="#08142e" opacity=".3"/><rect x="3" y="3" width="294" height="294" fill="none" stroke="#c9a45c" stroke-width="2"/>${figPaths()}${starsSvg()}<text x="150" y="16" text-anchor="middle" font-family="Cinzel" font-size="8" fill="#c9a45c" opacity=".6">✦</text>`;
- if(withMask&&o.on)s+=`<g mask="url(#m3h)"><g transform="${T}"><image href="img/rekv/maske.jpg" width="300" height="300" preserveAspectRatio="none"/>${gS(G.horus,262,40,40,'#2a1608',0,` transform="rotate(90 262 40)"`)}${gS(G.owl,190,282,18,'#2a1608',1)}${gS(G.viper,212,282,18,'#2a1608',1)}${gS(G.quail,234,282,18,'#2a1608',1)}</g></g>`;
+ if(withMask&&o.on)s+=`<g mask="url(#m3h)"><g transform="${T}"><image href="img/rekv/maske.webp" width="300" height="300" preserveAspectRatio="none"/>${gS(G.horus,262,40,40,'#2a1608',0,` transform="rotate(90 262 40)"`)}${gS(G.owl,190,282,18,'#2a1608',1)}${gS(G.viper,212,282,18,'#2a1608',1)}${gS(G.quail,234,282,18,'#2a1608',1)}</g></g>`;
  return s+'</svg>'}
 const mask3Ctl=()=>{const o=M3();return `<div class="wb" style="flex-wrap:wrap;justify-content:center;margin-top:8px"><button data-a="eg" data-k="m3r">Drei arket ↻</button><button data-a="eg" data-k="m3f">Snu arket</button><button data-a="eg" data-k="m3o">${o.on?'Ta av arket':'Legg på arket'}</button></div>`};
 /* del 4: tiles */
@@ -907,7 +976,7 @@ function planSvg(tap){const C=42,O=14;let s=`<svg viewBox="0 0 322 330" style="w
  M8.forEach(([n,v,x,y,],m)=>{const cx=O+x*C+C/2,cy=O+y*C+C/2;s+=`<circle cx="${cx}" cy="${cy}" r="16" fill="${m===1?'#7a6a5a':'#c9a45c'}" stroke="#2a1608" stroke-width="1.5" ${tap?`data-a="eg" data-k="d8" data-v="${m}" style="cursor:pointer"`:''}/>`;if(m===1)s+=`<path d="M${cx-10} ${cy-8} l6 6 l-3 4 l8 8" stroke="#2a1608" fill="none" pointer-events="none"/>`;if(m===3)s+=`<path d="M${cx-14} ${cy+12} q7 -6 14 0 t14 0" stroke="#2a1608" stroke-width="2" fill="none" pointer-events="none"/>`;
   s+=numS(v,cx,cy-21,8,'#2a1608');
   if(tap){const d=(S.d8||[0,0,0,0,0,0])[m],[dx,dy]=D8[d];s+=`<line x1="${cx}" y1="${cy}" x2="${cx+dx*13}" y2="${cy+dy*13}" stroke="#2a1608" stroke-width="3" pointer-events="none"/><circle cx="${cx+dx*13}" cy="${cy+dy*13}" r="3" fill="#2a1608" pointer-events="none"/>`}});
- s+=`<text x="${O+M8[0][2]*C+C/2}" y="${O+M8[0][3]*C-2}" text-anchor="middle" font-family="Cinzel" font-size="8" fill="#5a2a10">↓ SJAKTA</text><text x="300" y="${O+8}" font-family="Cinzel" font-size="10" fill="#5a2a10">N↑</text>`;
+ s+=`<text x="${O+M8[0][2]*C+C/2}" y="${O+M8[0][3]*C-9}" text-anchor="middle" font-family="Cinzel" font-size="8" fill="#5a2a10">SJAKTA ↓</text><text x="300" y="${O+8}" font-family="Cinzel" font-size="10" fill="#5a2a10">N↑</text>`;
  return s+'</svg>'}
 function paintSvg(){let s='';const GOD=[2,4,5,7,9,11];for(let h=1;h<=12;h++){const x=8+((h-1)%6)*55,y=h<=6?10:110;s+=`<rect x="${x}" y="${y}" width="51" height="92" fill="#1a1a3a"/><rect x="${x}" y="${y}" width="51" height="92" fill="none" stroke="#c9a45c"/>`+gS(G.boat,x+26,y+60,26,'#e8c878',1)+numS(h,x+26,y+13,9,'#e8c878');if(GOD.includes(h))s+=gS(G.god,x+26,y+34,20,'#f1dfb2',1);if(h===7)s+=gS(G.apep,x+26,y+82,18,'#d0402a',1)}
  return papy('0 0 340 212',`<rect width="340" height="212" fill="#2a1e14"/>${s}`)}
@@ -926,7 +995,7 @@ function view(id){
  switch(id){
  case 'segl1':return `<p class="sub">To runde leirsegl i pussen på døra. Kartusjen i midten bærer kongens navn.</p>${sealsView()}`;
  case 'handbok1':return `<p class="sub">Ingeborg Hvals håndbok, side 12</p><p class="ty"><b>Slik leser du hieroglyfer</b></p><p class="ty">Tegn med ansikt, som fugler, dyr og mennesker, ser alltid mot starten av linja.</p><p class="ty">Ser fuglen mot høyre, begynner du til høyre og leser mot venstre. Ser den mot venstre, leser du fra venstre.</p><p class="ty">Tegn uten ansikt, som sola og ankh, sier ingenting om retningen.</p><p style="text-align:center;font-size:30px;margin:8px 0">${gH(G.owl,1)} ${gH(G.water,1)} ${gH(G.reed,1)} <span style="font:14px Inter">← les denne veien</span></p>`;
- case 'skisse1':return `<p class="sub">Hvals skisse fra desember 1921, før pengene tok slutt.</p><svg viewBox="0 0 300 260" style="width:100%;display:block;background:#f1e6cc;border-radius:4px"><path d="M60 30 L240 30 L240 240 L60 240 Z" fill="none" stroke="#2a2a3a" stroke-width="2"/><path d="M60 30 q90 -30 180 0" fill="none" stroke="#2a2a3a"/><circle cx="150" cy="200" r="16" fill="none" stroke="#2a2a3a" stroke-width="2"/><ellipse cx="150" cy="200" rx="10" ry="5" fill="none" stroke="#2a2a3a"/><text x="186" y="204" font-family="Caveat" font-weight="700" font-size="18" fill="#1d2f6e">segl, ubrutt</text><text x="70" y="62" font-family="Caveat" font-weight="700" font-size="18" fill="#1d2f6e">ellers ren puss, ingen merker</text></svg><p class="hw" style="margin-top:8px">Kråkedalen, grav 1. Én forsegling. Ingen har vært inne siden de lukket den. – I.H.</p>`;
+ case 'skisse1':return `<p class="sub">Hvals skisse fra desember 1921, før pengene tok slutt.</p><svg viewBox="0 0 300 260" style="width:100%;display:block"><path d="M60 30 L240 30 L240 240 L60 240 Z" fill="none" stroke="#2a2a3a" stroke-width="2"/><path d="M60 30 q90 -30 180 0" fill="none" stroke="#2a2a3a"/><circle cx="150" cy="200" r="16" fill="none" stroke="#2a2a3a" stroke-width="2"/><ellipse cx="150" cy="200" rx="10" ry="5" fill="none" stroke="#2a2a3a"/><text x="150" y="232" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="17" fill="#1d2f6e">segl, ubrutt</text><text text-anchor="middle" font-family="Caveat" font-weight="700" font-size="18" fill="#1d2f6e"><tspan x="150" y="70">ellers ren puss,</tspan><tspan x="150" y="90">ingen merker</tspan></text></svg><p class="hw" style="margin-top:8px">Kråkedalen, grav 1. Én forsegling. Ingen har vært inne siden de lukket den. – I.H.</p>`;
  case 'fyrstikk1':return `<p class="sub">En tom fyrstikkeske, presset ned i sanden på trappa.</p><p class="ty">HOTEL NILSTJERNA · KAIRO</p><p class="ty">Fyrstikkene er brukt opp. Esken er ikke bleket av solen ennå.</p><p class="sub">Ingen i leiren bor på hotell i Kairo.</p>`;
  case 'hval1':return `<p class="ty">«Døra har en lås av gammel type. Steinknappene i rammen må trykkes i samme rekkefølge som navnet i seglet leses.»</p><p class="ty">«Trykker vi feil, kan trappa rase. Jeg har sett det i Deir el-Medina.»</p><p class="ty">«Og se godt på seglene. Det sto bare ett der i fjor.»</p>`;
  case 'liste2':return `<p class="sub">Lista er malt over offerbordet. Til høyre for hver rad står en liten fugl.</p>${offerSvg()}`;
@@ -935,7 +1004,7 @@ function view(id){
  case 'kar2':return `<p class="sub">Ved døra ligger skårene av ett oljekar. Oljen har satt seg som en mørk flekk i sanden for tre tusen år siden.</p><p>Resten av offergavene ligger strødd rundt bordet. Raset har veltet alt ned på gulvet.</p>`;
  case 'moberg2':return `<p class="sub">En blyantlapp, revet fra en notisbok. Engelsk, slurvete håndskrift.</p><p class="hw">bread 23?<br>beer 41?<br>geese 6<br>oil ?? – broken<br>Tried twice. Nothing.</p>`;
  case 'kart3':return `<p class="sub">Stjernekartet i taket. Legg papyrusarket over og drei og snu det. Alle på laget ser det samme arket.</p>${chartSvg3(true)}${mask3Ctl()}`;
- case 'maske3':return `<p class="sub">Et kvadratisk papyrusark med sju hull. I ett hjørne er Horusøyet tegnet. Langs én kant står tre små tegn. Slik lå arket i kassa.</p><svg viewBox="0 0 300 300" style="width:100%;display:block;background:#1a120c;border-radius:6px"><g transform="${m3T({f:0,r:0})}"><image href="img/rekv/maske.jpg" width="300" height="300" preserveAspectRatio="none"/>${HOLES3.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7.5" fill="#1a120c"/>`).join('')}${gS(G.horus,262,40,40,'#2a1608',0,' transform="rotate(90 262 40)"')}${gS(G.owl,190,282,18,'#2a1608',1)}${gS(G.viper,212,282,18,'#2a1608',1)}${gS(G.quail,234,282,18,'#2a1608',1)}</g></svg><p class="sub" style="margin-top:6px">Tegningen går gjennom arket, så den ses like godt fra begge sider.</p>`;
+ case 'maske3':return `<p class="sub">Et kvadratisk papyrusark med sju hull. I ett hjørne er Horusøyet tegnet. Langs én kant står tre små tegn. Slik lå arket i kassa.</p><svg viewBox="0 0 300 300" style="width:100%;display:block;filter:drop-shadow(0 8px 12px #000b)"><g transform="${m3T({f:0,r:0})}"><image href="img/rekv/maske.webp" width="300" height="300" preserveAspectRatio="none"/>${HOLES3.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7.5" fill="#1a120c"/>`).join('')}${gS(G.horus,262,40,40,'#2a1608',0,' transform="rotate(90 262 40)"')}${gS(G.owl,190,282,18,'#2a1608',1)}${gS(G.viper,212,282,18,'#2a1608',1)}${gS(G.quail,234,282,18,'#2a1608',1)}</g></svg><p class="sub" style="margin-top:6px">Tegningen går gjennom arket, så den ses like godt fra begge sider.</p>`;
  case 'rull3':return `<p class="sub">En papyrusrull i Hvals kasse, oversatt med blyant i margen.</p><p class="hw">Når Thots øye ser mot de uforgjengelige,<br>viser himmelen veien til den som går inn.<br>Trykk der lyset faller.</p>`;
  case 'hval3':return `<p class="sub">En lapp, senket ned sjakta i et tau.</p><p class="hw">De uforgjengelige er stjernene som aldri går ned. Egypterne samlet dem i Oksebeinet, vår Karlsvogn. De står alltid i nord.<br>På dette kartet er nord opp. – I.H.</p>`;
  case 'figur3':return `<p class="sub">Hvals håndbok, side 44: figurene på egyptiske stjernetak</p><p class="ty"><b>Sah</b> – en mann som skritter, Osiris' stjerner (Orion).</p><p class="ty"><b>Oksebeinet</b> – et forbein av en okse (Karlsvogna). Står i nord.</p><p class="ty"><b>Flodhesten</b> – står ofte ved Oksebeinet.</p><p class="ty"><b>Krokodillen</b> – på ryggen av Flodhesten eller alene.</p>`;
@@ -1298,7 +1367,7 @@ function render(){if(S.phase==='play'&&S.part>(store.get('farao-max')||0))store.
  const sb0=game.querySelector('.sb'),keep=sb0?{id:L.sheet,y:sb0.scrollTop}:null,tt0=game.querySelector('.tt'),ttx=tt0?tt0.scrollLeft:0;
  renderInner();
  if(mf){const el=$(mf.id);if(el){if(document.activeElement!==el){el.value=mf.v;el.focus({preventScroll:true});try{el.setSelectionRange(mf.s,mf.e)}catch(e){}}fillMx()}}
- const sb1=game.querySelector('.sb');if(sb1&&keep&&keep.id===L.sheet)sb1.scrollTop=keep.y;const tt1=game.querySelector('.tt');if(tt1)tt1.scrollLeft=ttx;
+ const sb1=game.querySelector('.sb');if(sb1&&keep&&keep.id===L.sheet)sb1.scrollTop=keep.y;const tt1=game.querySelector('.tt');if(tt1){tt1.scrollLeft=ttx;tabsInView(tt1)}
  const nb=$('notes');if(nb){if(nv){nb.value=nv.v;nb.focus();try{nb.setSelectionRange(nv.s,nv.e)}catch(e){}}let nt=0;nb.oninput=e=>{clearTimeout(nt);const v=e.target.value;nt=setTimeout(()=>dispatch({t:'notes',v}),400)}}
  const q=$('qr');if(q&&window.QRCode){q.innerHTML='';try{new QRCode(q,{text:joinUrl(),width:148,height:148,colorDark:'#0b1124',colorLight:'#ffffff'})}catch(e){}}
 }
@@ -1341,7 +1410,7 @@ function renderInner(){
  const oldSheet=game.querySelector('.sheet'),keepSheet=sheet&&oldSheet&&oldSheet._html===sheet?oldSheet:null;
  let toast='';const f=local||S.feed.slice(L.seen).filter(e=>e.by!==i).pop();if(f&&!story)toast=`<div class="toast${prevToast.trim()===String(f.t).trim()?' still':''}" role="status"><span class="dot" style="background:${PC[f.by]||'#8fe3ef'}"></span> ${esc(f.t)}</div>`;
  const net=L.role==='client'?`<span class="net ${L.status?'bad':''}" title="${L.status?'Frakoblet':'Tilkoblet'}"></span>`:'';
- $('ui').innerHTML=`<div class="hud"><span class="tm${l<600?' low':''}">${mmss(l)}</span><div class="pt"><b>${done?'Ferdig':'Del '+(S.part+1)+' · '+PARTS[S.part]}</b>${net}<span class="dot" style="background:${PC[i]}"></span> ${esc(nm(i))}${L.code?' · rom '+esc(L.code):''}</div><button class="ib" data-a="askleave" aria-label="Tilbake til start" style="margin-right:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></button><button class="ib" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button></div>${m.html}${done?`<div class="story" style="background:linear-gradient(#05091400 0,#050914dd 45%,#050914f7 70%)"><span class="k">Brukt tid ${mmss(budget()-l)}</span><h1>Saken er løst</h1><p>Hint brukt: ${S.hints.reduce((a,b)=>a+b,0)}. Feil forsøk: ${S.wrong}.</p><p>På forsiden kan dere velge hvilken del dere starter fra.</p><button class="go" data-a="again">Spill igjen</button><button class="go alt2" data-a="leave">Til forsiden</button></div>`:`<div class="inv">${inv}</div>`}${L.status&&!done?`<div class="toast" role="status">${esc(L.status)}</div>`:''}${keepSheet?'<div id="shph"></div>':sheet}${toast}${story}`;
+ $('ui').innerHTML=`<div class="hud"><span class="tm${l<600?' low':''}">${mmss(l)}</span><div class="pt"><b>${done?'Ferdig':PARTS[S.part]}</b>${done?'':'<span class="pdl">Del '+(S.part+1)+'</span> · '}${net}<span class="dot" style="background:${PC[i]}"></span> ${esc(nm(i))}${L.code?' · rom '+esc(L.code):''}</div><button class="ib" data-a="askleave" aria-label="Tilbake til start" style="margin-right:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></button><button class="ib" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button></div>${m.html}${done?`<div class="story" style="background:linear-gradient(#05091400 0,#050914dd 45%,#050914f7 70%)"><span class="k">Brukt tid ${mmss(budget()-l)}</span><h1>Saken er løst</h1><p>Hint brukt: ${S.hints.reduce((a,b)=>a+b,0)}. Feil forsøk: ${S.wrong}.</p><p>På forsiden kan dere velge hvilken del dere starter fra.</p><button class="go" data-a="again">Spill igjen</button><button class="go alt2" data-a="leave">Til forsiden</button></div>`:`<div class="inv">${inv}</div>`}${L.status&&!done?`<div class="toast" role="status">${esc(L.status)}</div>`:''}${keepSheet?'<div id="shph"></div>':sheet}${toast}${story}`;
  afterMount(m);
  if(!twRaf)typer();
  if(!lysRaf&&$('lys'))lysTick();
@@ -1352,6 +1421,8 @@ function renderInner(){
  if(toast&&!local)setTimeout(()=>{if(L.seen!==S.feed.length){L.seen=S.feed.length;render()}},3000);
  bindDrag();
 }
+/* pull the open tab into view when it is cut off at the edge of the tab row */
+function tabsInView(tt){const b=tt.querySelector('[aria-current=true]');if(!b)return;const T=tt.getBoundingClientRect(),B=b.getBoundingClientRect(),l=B.left-T.left+tt.scrollLeft,m=28;if(l<tt.scrollLeft+m||l+B.width>tt.scrollLeft+tt.clientWidth-m)tt.scrollLeft=l-(tt.clientWidth-B.width)/2}
 function twHtml(key,k,h,ps,btn,cls){return `<div class="story${cls?' '+cls:''}" data-tw="${key}"><div class="stx"><span class="k">${k}</span><h1>${h}</h1>${ps.map(x=>`<p class="tw"><span class="tv"></span><span class="th">${x}</span></p>`).join('')}</div><div class="stb"><button class="go alt2 skip" data-a="twskip">Vis hele teksten</button>${btn}</div></div>`}
 function storyHtml(p){
  if(p>0&&p<=PARTS.length&&p>(S.from||0)&&L.out!==p&&OUTRO[p-1]){const[k,h,ps]=OUTRO[p-1];return twHtml('o'+p,k,h,ps,`<button class="go cont" data-a="outro" data-p="${p}">Videre</button>`)}
