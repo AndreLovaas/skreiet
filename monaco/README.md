@@ -16,7 +16,7 @@ Låser og svar (spoilere):
 3. Rulettbordet: 7193 (de røde av 7, 22, 19, 0, 3, 11)
 4. Pokerbordet: plass 3 (J♥ er joker, straight flush 5–9 i hjerter)
 5. Hvelvet: 31 – 21 – 35
-6. Byttet: skrin 1, 3, 6 og 8
+6. Byttet: skrin 1, 3, 6 og 8 (ikke kroneskrin 4, som er for lett)
 7. Sperrede gater: Trapp 3 → Hotel Miramare → Fiskerpassasjen
 8. Havna: AURORE
 9. Dobbeltspillet: Luc Delorme, kai 2
