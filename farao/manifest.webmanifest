@@ -1,0 +1,18 @@
+{
+  "id": "./index.html",
+  "name": "Faraos siste arkitekt",
+  "short_name": "Farao",
+  "description": "Et samarbeidsspill for 1–8 spillere, hver på sin telefon. En utgravning i Egypt i 1922 går galt, og laget blir sperret inne i en grav.",
+  "lang": "nb",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120c07",
+  "theme_color": "#160e08",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
