@@ -1368,7 +1368,7 @@ function render(){if(S.phase==='play'&&S.part>(store.get('farao-max')||0))store.
  const sb0=game.querySelector('.sb'),keep=sb0?{id:L.sheet,y:sb0.scrollTop}:null,tt0=game.querySelector('.tt'),ttx=tt0?tt0.scrollLeft:0;
  renderInner();
  if(mf){const el=$(mf.id);if(el){if(document.activeElement!==el){el.value=mf.v;el.focus({preventScroll:true});try{el.setSelectionRange(mf.s,mf.e)}catch(e){}}fillMx()}}
- const sb1=game.querySelector('.sb');if(sb1&&keep&&keep.id===L.sheet)sb1.scrollTop=keep.y;const tt1=game.querySelector('.tt');if(tt1){tt1.scrollLeft=ttx;tabsInView(tt1)}
+ const sb1=game.querySelector('.sb');if(sb1&&keep&&keep.id===L.sheet)sb1.scrollTop=keep.y;hsRestore();const tt1=game.querySelector('.tt');if(tt1){tt1.scrollLeft=ttx;if(L.ttFor!==L.sheet)tabsInView(tt1)}L.ttFor=L.sheet;
  const nb=$('notes');if(nb){if(nv){nb.value=nv.v;nb.focus();try{nb.setSelectionRange(nv.s,nv.e)}catch(e){}}let nt=0;nb.oninput=e=>{clearTimeout(nt);const v=e.target.value;nt=setTimeout(()=>dispatch({t:'notes',v}),400)}}
  const q=$('qr');if(q&&window.QRCode){q.innerHTML='';try{new QRCode(q,{text:joinUrl(),width:148,height:148,colorDark:'#0b1124',colorLight:'#ffffff'})}catch(e){}}
 }
@@ -1439,6 +1439,18 @@ setInterval(()=>{if(S.phase!=='play')return;const l=left();const e=game.querySel
 
 /* ---------- drag: wheel and telescope ---------- */
 function endDrag(){L.dragging=false;if(L.pending){L.pending=false;render()}}
+/* sideways scrolling: the item bar and the wide pictures keep their position when the screen is redrawn.
+   The position is remembered while the player scrolls and put back after each render, and a redraw
+   caused by another phone waits until the finger is off the strip and it has stopped gliding. */
+const HSC='.inv,.wscroll',HST=HSC+',.tt';
+function hsKey(el){if(el.classList.contains('inv'))return S.part+':inv';const sh=el.closest('.sheet');return S.part+':'+L.sheet+':'+(sh?[...sh.querySelectorAll('.wscroll')].indexOf(el):0)}
+document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.nodeType===1&&t.isConnected&&t.matches(HSC))(L.hsx||(L.hsx={}))[hsKey(t)]=t.scrollLeft},true);
+function hsRestore(){const m=L.hsx||{};game.querySelectorAll(HSC).forEach(el=>{const x=m[hsKey(el)];if(x&&el.scrollLeft!==x)el.scrollLeft=x})}
+let hsT=null;
+const hsEnd=()=>{if(!hsT)return;clearTimeout(hsT.t);hsT=null;endDrag()};
+document.addEventListener('touchstart',e=>{const el=e.target.closest&&e.target.closest(HST);if(!el)return;if(hsT)clearTimeout(hsT.t);hsT={el,x:el.scrollLeft,t:0};L.dragging=true},{passive:true,capture:true});
+const hsUp=e=>{if(!hsT||e.touches.length)return;const el=hsT.el;if(el.scrollLeft===hsT.x){hsEnd();return}let last=el.scrollLeft,n=0;const chk=()=>{if(!hsT)return;if(!el.isConnected||el.scrollLeft===last||++n>20)hsEnd();else{last=el.scrollLeft;hsT.t=setTimeout(chk,100)}};hsT.t=setTimeout(chk,100)};
+document.addEventListener('touchend',hsUp,{passive:true,capture:true});document.addEventListener('touchcancel',hsUp,{passive:true,capture:true});
 function bindDrag(){
  const w=$('wheel');if(w){let st=null;const ang=e=>{const r=w.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
   w.onpointerdown=e=>{const rc=w.getBoundingClientRect(),dx=e.clientX-rc.left-rc.width/2,dy=e.clientY-rc.top-rc.height/2;if(Math.hypot(dx,dy)>rc.width*108/300)return;st={a:ang(e),r:S.wheel,v:S.wheel};L.dragging=true;try{w.setPointerCapture(e.pointerId)}catch(_){}};
