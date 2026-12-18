@@ -268,6 +268,10 @@ svg.drawn{filter:brightness(.62) saturate(.65) contrast(1.05)}
  -webkit-mask-image:linear-gradient(90deg,#0000,#000 16px,#000 calc(100% - 16px),#0000);mask-image:linear-gradient(90deg,#0000,#000 16px,#000 calc(100% - 16px),#0000);
  background:linear-gradient(90deg,#c9a45c00,#c9a45c 14%,#f3d995 50%,#c9a45c 86%,#c9a45c00) left top/100% 1px no-repeat,linear-gradient(90deg,#c9a45c00,#c9a45c 14%,#f3d995 50%,#c9a45c 86%,#c9a45c00) left bottom/100% 1px no-repeat}
 .sheet.th-sand .tt::-webkit-scrollbar{display:none}
+.sheet.th-sand .tt{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;gap:6px;padding:10px 4px 11px}
+.sheet.th-sand .tt button{height:30px;padding:0 11px;font-size:12.5px}
+.sheet.th-sand .sb{-webkit-mask-image:linear-gradient(#0000,#000 12px);mask-image:linear-gradient(#0000,#000 12px)}
+.sheet.th-sand .go[data-a=try]:not(:disabled){position:sticky;bottom:10px;z-index:2;box-shadow:inset 0 1px 0 #ffffff40,0 6px 14px #000a,0 0 0 4px #f6ecd2}
 .sheet.th-sand .tt button{height:34px;padding:0 14px;border-radius:17px;border:1px solid #c9a45c5e;background:linear-gradient(#3c1712,#1a0806);color:#eadcbc;font:500 13px Inter,sans-serif;box-shadow:inset 0 1px 0 #ffffff12;display:inline-flex;align-items:center;gap:4px}
 .sheet.th-sand .tt button[aria-current=true]{background:linear-gradient(#f8e6ad,#d6ad5c 55%,#a7782f);color:#1d1206;border-color:#f6dc9a;font-weight:600;box-shadow:0 0 14px #e0b75a59,inset 0 1px 0 #fffa}
 .sheet.th-sand .sb{padding:16px 24px 28px 26px;font-size:15px;scrollbar-width:thin;scrollbar-color:#c9a45c66 #0000;
@@ -591,7 +595,7 @@ const ITEMS=[
  [{id:'lapp1',s:'Lappen',t:'Lapp fra Céleste',x:200,y:560},{id:'program1',s:'Programmet',t:'Grand Prix-programmet',x:330,y:1000},{id:'tider1',s:'Tidslista',t:'Tidene fra kvalifiseringen',x:640,y:1010},{id:'radio1',s:'Radioen',t:'Céleste på walkie-talkien',x:880,y:560}],
  [{id:'vakt2',s:'Vaktlista',t:'Vaktlista for personalgangen',x:690,y:760},{id:'luc2',s:'Lucs lapp',t:'Lapp fra Hjerter knekt',x:520,y:880},{id:'kort2',s:'Personalkortet',t:'Personalkortet',x:370,y:900},{id:'radio2',s:'Radioen',t:'Céleste på walkie-talkien',x:180,y:330}],
  [{id:'avis3',s:'Avisa',t:'Avisa på bordkanten',x:650,y:930},{id:'rulett3',s:'Rulettduken',t:'Rulettduken',x:170,y:860},{id:'hjul3',s:'Hjulet',t:'Rulettbordet',x:380,y:790}],
- [{id:'bord4',s:'Bordet',t:'Felleskortene på bordet',x:500,y:770},{id:'hand4',s:'Hullkortene',t:'Hullkortene ved plassene',x:290,y:880},{id:'visitt4',s:'Visittkortet',t:'Kortet under askebegeret',x:480,y:935},{id:'rang4',s:'Rangeringen',t:'Kort med pokerhender',x:150,y:1090}],
+ [{id:'bord4',s:'Bordet',t:'Pokerbordet',x:500,y:770},{id:'hand4',s:'Hullkortene',t:'Hullkortene til laget',x:290,y:880},{id:'visitt4',s:'Visittkortet',t:'Kortet under askebegeret',x:480,y:935},{id:'rang4',s:'Rangeringen',t:'Kort med pokerhender',x:150,y:1090}],
  [{id:'speil5',s:'Speilet',t:'Speilet på veggen',x:320,y:470},{id:'plate5',s:'Plata',t:'Messingplata på hvelvdøra',x:950,y:420},{id:'kal5',s:'Kalenderen',t:'Vasseurs lommekalender',x:400,y:1140},{id:'notat5',s:'Notatet',t:'Et kort i kalenderen',x:640,y:1180}],
  [{id:'skrin6',s:'Skrinene',t:'De åtte skrinene',x:350,y:520},{id:'bevis6',s:'Beviset',t:'Forsikringsbeviset',x:250,y:1070},{id:'luc6',s:'Lucs lapp',t:'Lapp mellom skrinene',x:330,y:760}],
  [{id:'kart7',s:'Kartet',t:'Bykartet',x:330,y:1150},{id:'radio7',s:'Radioen',t:'Speakeren og Céleste',x:720,y:640},{id:'skilt7',s:'Skiltene',t:'Skilt i gatene',x:180,y:500}],
@@ -599,7 +603,7 @@ const ITEMS=[
  [{id:'plan9a',s:'Célestes plan',t:'Fluktplanen med grønt blekk',x:250,y:1180},{id:'plan9b',s:'Skipperens kopi',t:'Den maskinskrevne kopien',x:520,y:1170},{id:'tlg9',s:'Tipset',t:'Tipset politiet fikk',x:820,y:1140},{id:'kikkert9',s:'Kikkerten',t:'Kai 6 gjennom kikkerten',x:640,y:830},{id:'radio9',s:'Radioen',t:'Céleste på walkie-talkien',x:380,y:880}],
  [{id:'lys10',s:'Lysene',t:'Lysene i havneinnløpet',x:512,y:560},{id:'plan10',s:'Seilingsplanen',t:'Célestes seilingsplan',x:500,y:1250}]];
 const LOCKN=['Kofferten','Personaldøra','Personalheisen','Sjetongene','Hvelvet','Skrinene','Ruta','Havnetavla','Beskjeden','Kursen'];
-const LOCKS=[{t:'Kofferten',x:440,y:700},{t:'Personaldøra',x:760,y:1150},{t:'Personalheisen',x:790,y:480},{t:'Sjetongene',x:830,y:880},{t:'Hvelvet',x:860,y:560},{t:'Skrinene',x:500,y:660},{t:'Ruta',x:600,y:940},{t:'Havnetavla',x:700,y:560},{t:'Beskjeden',x:400,y:480},{t:'Kursen',x:300,y:950}];
+const LOCKS=[{t:'Kofferten',x:440,y:700},{t:'Personaldøra',x:760,y:1150},{t:'Personalheisen',x:790,y:480},{t:'Pokerbordet',x:830,y:880},{t:'Hvelvet',x:860,y:560},{t:'Skrinene',x:500,y:660},{t:'Ruta',x:600,y:940},{t:'Havnetavla',x:700,y:560},{t:'Beskjeden',x:400,y:480},{t:'Kursen',x:300,y:950}];
 const SCN=PARTS.map((_,i)=>({img:'img/s'+(i+1)+'.jpg',al:'xMidYMid',lamps:[]})),SCN_LOBBY={img:'img/lobby.jpg',al:'xMidYMid',lamps:[]};
 Object.assign(ICP,{chip:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',card:'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 9c-1.5-2-4 0-2 2l2 2 2-2c2-2-.5-4-2-2z"/>',mirror:'<rect x="5" y="3" width="14" height="18" rx="6"/><path d="M9 8l3-2M9 12l6-4"/>',key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',gem:'<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 5 3-5M12 9v11"/>',car:'<path d="M3 15l2-5h14l2 5v3H3z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M8 10l1-3h6l1 3"/>',boat:'<path d="M3 15h18l-3 5H6z"/><path d="M12 15V4l6 9h-6"/>'});
 Object.assign(ICM,{lapp1:'note',program1:'book',tider1:'list',radio1:'radio',vakt2:'list',luc2:'note',kort2:'ticket',radio2:'radio',avis3:'page',rulett3:'chip',hjul3:'wheel',bord4:'card',hand4:'card',visitt4:'ticket',rang4:'list',speil5:'mirror',plate5:'tag',kal5:'book',notat5:'note',skrin6:'gem',bevis6:'form',luc6:'note',kart7:'map',radio7:'radio',skilt7:'flag',fyrstikk8:'ticket',plakat8:'flag',radio8:'radio',plan9a:'note',plan9b:'page',tlg9:'page',kikkert9:'spyglass',radio9:'radio',lys10:'lighthouse',plan10:'map'});
@@ -607,7 +611,7 @@ const STORY=[
 ["Del 1 · Monte Carlo, søndag 3. juni 1962, kl. 13.30","Kofferten",["Fra balkongen på Hôtel des Palmiers hører dere motorene varme opp nede ved havna. Om halvannen time starter Grand Prix-løpet, og hele byen står langs løypa.","Céleste Marchetti har planlagt dette i et halvt år. Mens alle ser på løpet, skal dere tømme hvelvet på Casino Belvédère for Azurkronen, smykket som er lånt ut til helgens galla.","Utstyret ligger i kofferten på senga. Céleste har låst den, og koden må dere finne selv."]],
 ["Del 2 · kl. 14.05","Vaktskiftet",["Kofferten spretter opp. Croupieruniformer, et personalkort, et tau og en lommelykt.","Øverst ligger en avskrift av vaktlista for personalgangen bak kassaburet, med en lapp fra innsideren. Han kaller seg bare Hjerter knekt.","«Han heter Luc og er croupier der,» sier Céleste over walkie-talkien. «Uten ham kommer vi ikke inn.»"]],
 ["Del 3 · kl. 15.32","Rulettbordet",["Løpet har gått i en halvtime, og brølet fra seksten motorer runger mellom husene. Spillesalen er nesten tom, for alle står ute på terrassen.","Dere går inn i uniform. Ved et rulettbord ligger dagens avis igjen, brettet sammen.","Bak søylene ligger personalheisen. Den har et tastatur med fire sifre."]],
-["Del 4 · kl. 15.40","Pokerbordet",["Heisen stopper i Salon Privé. Her spilles det Texas hold'em for de rikeste gjestene, men nå er rommet tomt.","Siste hånd fra formiddagen ligger igjen, med felleskortene opp. Det var Luc som delte. Det lukter sigar.","Céleste: «Luc sa at nøkkelen til forkontoret ligger under sjetongene til vinneren. Løfter dere feil stabel, går alarmen.»"]],
+["Del 4 · kl. 15.40","Pokerbordet",["Heisen stopper i Salon Privé. Rundt det ovale bordet sitter tre gjester og spiller Texas hold'em. Luc har byttet bord og deler kortene.","Det står en tom stol på plass 3. Luc nikker mot den uten å se på dere. Det lukter sigar.","Céleste: «Luc sa at nøkkelen til forkontoret ligger under dealerknappen. Den går til den som vinner siste hånd.»"]],
 ["Del 5 · kl. 15.51","Hvelvet",["Fire minutter i personalgangen, akkurat som Luc lovet. Nøkkelen passer i døra til direktørens forkontor.","Hvelvdøra er rund og tung. Låsen har tre skiver og en messingplate. På veggen rett overfor henger et stort speil i forgylt ramme.","Direktør Armand Vasseur stoler ikke på hukommelsen sin. Han har skrevet koden ned et sted, på sin egen måte."]],
 ["Del 6 · kl. 15.58","Byttet",["Hvelvdøra glir opp. Inne står åtte flate skrin i blå fløyel på hyllene.","Fem har en liten krone stemplet på låsen, tre har en stjerne. På bordet ligger forsikringsbeviset for Azurkronen.","Lucs lapp er stukket inn mellom skrinene."]],
 ["Del 7 · kl. 16.05","Sperrede gater",["Alarmen går. Dere er ute bakdøra før vaktene rekker å snu.","Men byen er stengt. Løpsbanen går rundt hele sentrum, med halmballer, gjerder og flaggvakter. Hundre tusen mennesker ser på hver meter av den.","Dere må ned til havna uten å krysse banen på gateplan."]],
@@ -619,7 +623,7 @@ const OUTRO=[
 ["Del 1 · løst","2962",["Bellandi, Ferrante, Ashby og Wittmer. Garniers tid teller ikke, fordi han kjørte over den hvite linja.","Låsen klikker. Kofferten er full av utstyr."]],
 ["Del 2 · løst","15.47",["Fra 15.47 til 15.51 er gangen tom. Ingen vakter, ingen kasserer.","Luc har fått beskjed. Han venter ved personaldøra."]],
 ["Del 3 · løst","7193",["Hjerter knekt peker på det røde. De røde tallene i avisa er 7, 19 og 3.","Heisdøra glir opp uten en lyd."]],
-["Del 4 · løst","Plass 3",["Ved Lucs bord er hjerter knekt joker. Da blir 8♥ og J♥ en straight flush fra 5 til 9, og den slår husene på plass 2 og 6.","Under sjetongene på plass 3 ligger en messingnøkkel."]],
+["Del 4 · løst","Siste hånd",["Whitcombe trodde huset hans vant. Men ved Lucs bord er hjerter knekt joker, og 5♥ 6♥ 7♥ 8♥ med J♥ blir en straight flush.","Luc skyver potten over bordet. Under dealerknappen ligger en messingnøkkel."]],
 ["Del 5 · løst","31 – 21 – 35",["«I går» fra fredag 1. juni er 31. mai. Plata leses i speilet: II = 21. Klokka i speilet ser ut til å vise 25 over, men speilbildet er snudd, så viseren står på 35.","Skivene faller på plass, og hvelvdøra sukker opp."]],
 ["Del 6 · løst","Kroneskrinene",["Skrin 1, 3, 6 og 8 har Maison Orsinis krone og riktig vekt. Skrin 4 har også krone, men veier bare 12 gram og hører ikke til Azurkronen. Stjerneskrinene er kopier.","Luc ville at dere skulle ta kopiene. Hvorfor?"]],
 ["Del 7 · løst","Under banen",["Trapp 3 under den øvre veien, heisen gjennom Hotel Miramare og Fiskerpassasjen under havneveien.","Ingen så dere krysse."]],
@@ -635,7 +639,7 @@ const HINTS=[
  ['Startgriden settes opp etter tidene fra kvalifiseringen. Hvem var raskest?','Én tid teller ikke. Se etter stempelet på tidslista.','Bellandi, Ferrante, Ashby og Wittmer. Koden er 2962.'],
  ['Skriv opp hvilke minutter hver vakt er i gangen. En runde tar tre minutter.','En vakt som kommer 15.06, er i gangen 15.06, 15.07 og 15.08. Begynn å lete etter 15.20.','Se mellom 15.46 og 15.51. Still klokka på 15.47.'],
  ['Luc kaller seg Hjerter knekt. Hvilken farge har hjerter?','Finn de innringede tallene i avisa, og se på rulettduken hvilke av dem som er røde.','7, 19 og 3 er røde. Koden er 7193.'],
- ['Les kortene høyt for hverandre. Hvem vinner etter vanlige regler? Les så Lucs visittkort.','Luc er Hjerter knekt, så J♥ er joker og kan være hvilket som helst kort, også 9♥.','Plass 3 får straight flush fra 5 til 9 i hjerter. Løft sjetongene på plass 3.'],
+ ['Les hullkortene høyt for hverandre. Hvilken hånd kan laget lage? Les så Lucs visittkort.','Luc er Hjerter knekt, så ved hans bord er J♥ joker og kan være hvilket som helst kort, også 9♥.','I siste hånd blir J♥ til 9♥. 5♥ 6♥ 7♥ 8♥ 9♥ er straight flush og slår Whitcombes hus. Følg all-in.'],
  ['Alle tre tallene er skjult, og to av dem må leses gjennom speilet.','«I går» fra fredag 1. juni er 31. mai. Plata på døra er speilvendt. I speilet står det II = 21.','Klokka i speilet ser ut til å vise 25 over, men i virkeligheten står viseren på 35. Koden er 31, 21, 35.'],
  ['Stoler dere på Luc, eller på forsikringsbeviset?','Alle de ekte delene har Maison Orsinis krone, men ett kroneskrin er for lett. Regn om fra karat til gram.','Ta skrin 1, 3, 6 og 8.'],
  ['Dere kan gå over, under eller gjennom hus, men aldri over banen på gateplan.','Gangbrua er stengt, og Trapp 5 er bevoktet. Hotellet har inngang i to etasjer.','Trapp 3, heisen i Hotel Miramare og Fiskerpassasjen.'],
@@ -952,7 +956,7 @@ function lock1(){const w=S.m1||[0,0,0,0];let s=`<defs><linearGradient id="br1" x
 /* del 2 */
 const VAKT=[['Bastien','15.06','15 min'],['Gérard','15.06','12 min'],['Yves','15.04','20 min']];
 const hhmm=t=>`${Math.floor(t/60)%24}.${String(t%60).padStart(2,'0')}`;
-function lock2(){const t=S.m2==null?900:S.m2;return `<p>Klokka over personaldøra. Luc åpner fra innsiden på minuttet klokka viser. Still den, og vent ved døra.</p>${svgI('dor.jpg','205 80 600 470',clockFace(505,330,112,t))}<p style="text-align:center;font:600 18px ${PF};margin:10px 0 6px">Klokka står på ${hhmm(t)}</p><div class="wb" style="flex-wrap:wrap;justify-content:center">${[[-60,'−1 t'],[-10,'−10 min'],[-1,'−1 min'],[1,'+1 min'],[10,'+10 min'],[60,'+1 t']].map(([v,l])=>`<button data-a="eg" data-k="m2" data-v="${v}">${l}</button>`).join('')}</div>${go('Vent ved døra')}`}
+function lock2(){const t=S.m2==null?900:S.m2;return `<p>Klokka over personaldøra. Luc åpner fra innsiden på minuttet klokka viser. Still den, og vent ved døra.</p>${svgI('dor.jpg','205 80 600 470',clockFace(556,341,143,t))}<p style="text-align:center;font:600 18px ${PF};margin:10px 0 6px">Klokka står på ${hhmm(t)}</p><div class="wb" style="flex-wrap:wrap;justify-content:center">${[[-60,'−1 t'],[-10,'−10 min'],[-1,'−1 min'],[1,'+1 min'],[10,'+10 min'],[60,'+1 t']].map(([v,l])=>`<button data-a="eg" data-k="m2" data-v="${v}">${l}</button>`).join('')}</div>${go('Vent ved døra')}`}
 
 /* del 3 */
 const CIRC3=[7,22,19,0,3,11];
@@ -967,26 +971,83 @@ function lock3(){const c=S.m3||'',B=[[360,430,'1'],[510,430,'2'],[660,430,'3'],[
  return `<p>Tastaturet ved personalheisen. Tast fire sifre. ✕ sletter.</p>${svgI('heis.jpg','230 230 580 1010','')}`.replace('</svg>',s+'</svg>')+go('Ring på heisen',c.length<4)}
 
 /* del 4: Texas hold'em */
-const BOARD4=['9s','9d','7h','6h','5h'],HOLE4=[['Kc','Kd'],['9h','7c'],['8h','Jh'],['Ah','2h'],['8c','Td'],['7d','7s']];
+/* Ekte hold'em: laget har én felles plass (plass 3) mot én gjest per hånd. Tre hender, faste bud.
+   Ved Lucs bord er J♥ joker. Bare siste hånd har J♥. */
+const PK4=[
+ {opp:'Grevinne von Arneth',seat:0,oc:['Ks','Kh'],hole:['7c','2d'],board:['Kd','Qs','4h','9c','3d'],act:[100,200,0,300]},
+ {opp:'Monsieur Fabre',seat:4,oc:['Qd','Jd'],hole:['As','Ad'],board:['Ac','8d','3s','3h','Qc'],act:[100,0,200,0]},
+ {opp:'Mr. Whitcombe',seat:1,oc:['9h','7c'],hole:['8h','Jh'],board:['9s','7h','6h','5h','9d'],act:[100,200,300,'all']}];
+const BOARD4=PK4[2].board,HOLE4=PK4[2].hole,ANTE4=50,BET4=100;
 const SEAT4=[[300,205],[600,160],[890,200],[890,525],[600,565],[300,515]];
-const seeSeat=j=>S.n<=1||owner(3,j)===L.me;
-function tableSvg(tap){let s='';BOARD4.forEach((c,k)=>s+=cardG(c,412+k*77,282,66));
- SEAT4.forEach(([x,y],j)=>{const on=S.m4===j,lx=x+(x<450?110:x>750?-110:0),ly=y+(y<300?95:-95);
-  s+=`<g${tap?` data-a="eg" data-k="m4" data-v="${j}" style="cursor:pointer"`:''}><circle cx="${x}" cy="${y}" r="74" fill="#000" opacity="0"/>${on?`<circle cx="${x}" cy="${y}" r="62" fill="none" stroke="#ffd56a" stroke-width="7"/>`:''}${cardG(null,lx-36,ly-28,40)}${cardG(null,lx-2,ly-28,40)}<circle cx="${x}" cy="${y+(y<300?-62:62)}" r="26" fill="#f6efdc" stroke="#8a6a2a" stroke-width="3"/><text x="${x}" y="${y+(y<300?-52:72)}" text-anchor="middle" font-family="${PF}" font-weight="700" font-size="28" fill="#2a1a10" pointer-events="none">${j+1}</text></g>`});
+const RV4='23456789TJQKA';
+function ev5(c){const r=c.map(x=>RV4.indexOf(x[0])).sort((a,b)=>b-a),su=c.map(x=>x[1]);const fl=su.every(x=>x===su[0]);
+ const cnt={};r.forEach(v=>cnt[v]=(cnt[v]||0)+1);const g=Object.entries(cnt).map(([v,n])=>[n,+v]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
+ const u=[...new Set(r)];let st=-1;if(u.length===5){if(u[0]-u[4]===4)st=u[0];else if(u.join()==='12,3,2,1,0')st=3}
+ const k=g.map(x=>x[1]);
+ if(st>=0&&fl)return [8,st];if(g[0][0]===4)return [7,...k];if(g[0][0]===3&&g[1][0]===2)return [6,...k];if(fl)return [5,...r];if(st>=0)return [4,st];
+ if(g[0][0]===3)return [3,...k];if(g[0][0]===2&&g[1][0]===2)return [2,...k];if(g[0][0]===2)return [1,...k];return [0,...r]}
+const cmp4=(a,b)=>{for(let i=0;i<Math.max(a.length,b.length);i++){const d=(a[i]||0)-(b[i]||0);if(d)return d}return 0};
+function best4(cards,wild){const all=[];if(wild&&cards.includes('Jh')){for(const r of RV4)for(const su of 'shdc')all.push(cards.map(c=>c==='Jh'?r+su:c))}else all.push(cards);
+ let best=null;for(const cs of all)for(let a=0;a<7;a++)for(let b=a+1;b<7;b++){const v=ev5(cs.filter((_,i)=>i!==a&&i!==b));if(!best||cmp4(v,best)>0)best=v}return best}
+const CAT4=['høyeste kort','ett par','to par','tre like','straight','flush','hus','fire like','straight flush'];
+const nb4=st=>st>=3?5:st===2?4:st===1?3:0;
+function deal4(h,stack,by){if(stack<300){stack+=1000;S.feed.push({by,t:'Luc skyver en ny stabel på 1000 over bordet uten et ord.',k:''})}
+ S.pk={h,st:0,stack:stack-ANTE4,start:stack,pot:ANTE4*4,res:null,log:[`Hånd ${h+1}. Alle legger ${ANTE4} i potten. ${PK4[h].opp} blir sittende, de to andre kaster.`]}}
+function npc4(){const P=S.pk,H=PK4[P.h],a=H.act[P.st];if(a==='all')return P.stack;return Math.min(a,P.stack)}
+function show4(){const P=S.pk,H=PK4[P.h],me=best4(H.hole.concat(H.board),true),op=best4(H.oc.concat(H.board),true),d=cmp4(me,op);
+ P.st=4;P.log.push(`Kortene snus. Dere har ${CAT4[me[0]]}, ${PK4[P.h].opp} har ${CAT4[op[0]]}.`);
+ if(d>0){P.res='win';P.stack+=P.pot;P.log.push(`Dere vinner potten på ${P.pot}.`);if(P.h===2)S.m4=true}
+ else if(d<0){P.res='lose';P.log.push(`${H.opp} tar potten på ${P.pot}.`)}else{P.res='split';P.stack+=P.pot/2;P.log.push('Potten deles.')}}
+function act4(v,by){const P=S.pk;
+ if(v==='start'){if(!P)deal4(0,2000,by);return}
+ if(!P)return;const[hs,ss,a]=String(v).split(':');if(+hs!==P.h||+ss!==P.st)return;
+ if(a==='next'&&P.res&&P.h<2){deal4(P.h+1,P.stack,by);return}
+ if(a==='retry'&&P.res&&P.h===2&&!S.m4){S.pen+=60;S.feed.push({by,t:`${nm(by)} ber Luc dele siste hånd på nytt. Minus 1 minutt.`,k:'wrong'});deal4(2,P.start,by);return}
+ if(P.res)return;const H=PK4[P.h],o=npc4(),W=S.n>1?nm(by):'Dere';
+ if(a==='fold'){P.res='fold';P.log.push(`${W} kaster. ${H.opp} tar potten på ${P.pot}.`);return}
+ if(o>0&&a==='call'){const c=Math.min(o,P.stack);P.stack-=c;P.pot+=2*c;P.log.push(`${H.opp} ${H.act[P.st]==='all'?'går all-in':'byr '+o}. ${W} følger.`)}
+ else if(o===0&&a==='check')P.log.push(`${H.opp} sjekker. ${W} sjekker.`);
+ else if(o===0&&a==='bet'){const c=Math.min(BET4,P.stack);P.stack-=c;P.pot+=2*c;P.log.push(`${H.opp} sjekker. ${W} byr ${c}, og ${H.opp} følger.`)}
+ else return;
+ if(P.st<3)P.st++;else show4()}
+const seeHole4=k=>S.n<=1||L.me%2===k;
+function rowSvg4(cs,n,w){return `<svg viewBox="0 0 ${n*73+4} 102" style="width:${n===5?'100%':'46%'};display:block;margin:4px 0 8px">${cs.map((c,k)=>cardG(c,4+k*73,4,66)).join('')}</svg>`}
+function boardNow4(){const P=S.pk;if(!P)return [null,null,null,null,null];const b=PK4[P.h].board,n=nb4(P.st);return b.map((c,k)=>k<n?c:null)}
+function holeNow4(){const P=S.pk;if(!P)return [null,null];const h=PK4[P.h].hole;return h.map((c,k)=>seeHole4(k)?c:null)}
+function tableSvg(){let s='';const B=boardNow4(),P=S.pk;B.forEach((c,k)=>s+=cardG(c,412+k*77,282,66));
+ SEAT4.forEach(([x,y],j)=>{const act=P&&(j===2||j===PK4[P.h].seat),lx=x+(x<450?110:x>750?-110:0),ly=y+(y<300?95:-95);
+  s+=`<g opacity="${act||!P?1:.45}">${j===2?`<circle cx="${x}" cy="${y}" r="62" fill="none" stroke="#ffd56a" stroke-width="7"/>`:''}${cardG(j===2?holeNow4()[0]:null,lx-36,ly-28,40)}${cardG(j===2?holeNow4()[1]:null,lx-2,ly-28,40)}<circle cx="${x}" cy="${y+(y<300?-62:62)}" r="26" fill="#f6efdc" stroke="#8a6a2a" stroke-width="3"/><text x="${x}" y="${y+(y<300?-52:72)}" text-anchor="middle" font-family="${PF}" font-weight="700" font-size="28" fill="#2a1a10">${j+1}</text></g>`});
  return svgI('pokerbord.jpg','0 0 1200 800',s)}
-function handHtml(){const mine=HOLE4.map((_,j)=>j).filter(seeSeat);return `<p class="sub">Hullkortene ligger med bildet ned foran hver plass. Hver av dere har kikket under noen av dem. ${S.n>1?`Du har sett ${mine.length?'plass '+mine.map(j=>j+1).join(', ').replace(/, (\d+)$/,' og $1'):'ingen plasser'}. Les kortene høyt for de andre.`:'Du spiller alene og har sett alle.'}</p>${HOLE4.map((h,j)=>{const v=seeSeat(j);return `<div class="pcard seat"><svg viewBox="0 0 150 96" width="120" style="flex:none">${cardG(v?h[0]:null,4,4,62)}${cardG(v?h[1]:null,76,4,62)}</svg><div><b class="st">Plass ${j+1}</b><p>${v?h.map(cardH).join(' og '):`Bare ${esc(nm(owner(3,j)))} har sett disse kortene. Be om å få dem lest opp.`}</p></div></div>`}).join('')}`}
+function holeTxt4(){return S.n<=1?'Du spiller alene og ser begge hullkortene.':`Du ser bare det ${L.me%2?'andre':'første'} hullkortet. De andre på laget ser ${L.me%2?'det første':'det andre'}. Les kortene høyt for hverandre.`}
+function handHtml(){return `<p class="sub">Laget spiller plass 3. ${holeTxt4()}</p>${S.pk?rowSvg4(holeNow4(),2):'<p>Dere har ikke satt dere ved bordet ennå.</p>'}`}
 const RANK4=[['Straight flush','Fem kort på rad i samme farge.'],['Fire like','Fire kort med samme verdi.'],['Hus','Tre like og et par.'],['Flush','Fem kort i samme farge.'],['Straight','Fem kort på rad, i hvilken som helst farge.'],['Tre like','Tre kort med samme verdi.'],['To par','To forskjellige par.'],['Ett par','To kort med samme verdi.'],['Høyeste kort','Ingen av delene over.']];
-function lock4(){return `<p>Trykk på sjetongstabelen til vinneren. Bare én plass har nøkkelen under seg.</p><svg viewBox="0 0 370 102" style="width:100%;display:block;margin:6px 0 10px">${BOARD4.map((c,k)=>cardG(c,4+k*73,4,66)).join('')}</svg>${tableSvg(true)}<p class="sub" style="margin-top:6px">${S.m4==null?'Ingen stabel valgt.':`Valgt: plass ${S.m4+1}.`}</p>${go('Løft sjetongene',S.m4==null)}`}
+function lock4(){const P=S.pk;
+ if(!P)return `<p>Luc deler Texas hold'em. Laget får plass 3 og 2000 i sjetonger. Dere spiller tre hender, og alle på laget kan sjekke, by, følge eller kaste.</p><p class="sub">Hullkortene fordeles på telefonene deres. Les dem høyt for hverandre.</p><div class="chips" style="justify-content:center;margin-top:12px"><button data-a="eg" data-k="pk" data-v="start">Sett dere ved bordet</button></div>${S.m4?go('Ta nøkkelen'):''}`;
+ const H=PK4[P.h],o=P.res?0:npc4(),opC=(P.st===4&&P.res!=='fold')||(P.h===2&&P.st===3)?H.oc:[null,null],k=`${P.h}:${P.st}:`;
+ const streets=['Før floppen','Floppen','Turn','River','Oppgjør'];
+ let btn='';
+ if(!P.res){btn=o>0?`<button data-a="eg" data-k="pk" data-v="${k}call">${H.act[P.st]==='all'?`Følg all-in (${o})`:`Følg ${o}`}</button><button data-a="eg" data-k="pk" data-v="${k}fold">Kast</button>`:`<button data-a="eg" data-k="pk" data-v="${k}check">Sjekk</button><button data-a="eg" data-k="pk" data-v="${k}bet">By ${BET4}</button><button data-a="eg" data-k="pk" data-v="${k}fold">Kast</button>`}
+ else if(P.h<2)btn=`<button data-a="eg" data-k="pk" data-v="${k}next">Neste hånd</button>`;
+ else if(!S.m4)btn=`<button data-a="eg" data-k="pk" data-v="${k}retry">Be Luc dele på nytt (minus 1 minutt)</button>`;
+ const say4=P.res?'':o>0?(H.act[P.st]==='all'?`${H.opp} snur kortene sine og skyver alle sjetongene fram: «Hus, niere over sjuere. Kast, så slipper dere å tape alt.»`:`${H.opp} byr ${o}.`):`${H.opp} sjekker.`;
+ return `<p style="font:600 15px ${PF};margin:0 0 4px">Hånd ${P.h+1} av 3 · ${streets[P.st]}</p>
+ <p class="sub" style="margin:0">Felleskortene</p>${rowSvg4(boardNow4(),5)}
+ <div class="pcard seat"><svg viewBox="0 0 150 96" width="104" style="flex:none">${cardG(opC[0],4,4,62)}${cardG(opC[1],76,4,62)}</svg><div><b class="st">${H.opp}</b><p>Plass ${H.seat+1}</p></div></div>
+ <div class="pcard seat"><svg viewBox="0 0 150 96" width="104" style="flex:none">${cardG(holeNow4()[0],4,4,62)}${cardG(holeNow4()[1],76,4,62)}</svg><div><b class="st">Laget · plass 3</b><p>Sjetonger: ${P.stack} · Potten: ${P.pot}</p></div></div>
+ ${S.n>1?`<p class="sub">${holeTxt4()}</p>`:''}
+ <p class="ty" style="font-size:13px;line-height:1.45">${P.log.slice(-4).map(esc).join('<br>')}${say4?`<br><b>${esc(say4)}</b>`:''}</p>
+ <div class="chips" style="justify-content:center">${btn}</div>${S.m4?`<p style="margin-top:10px">Luc skyver potten over bordet. Under dealerknappen ligger en messingnøkkel.</p>`:''}${S.m4?go('Ta nøkkelen'):''}`}
 
 /* del 5: the vault */
-const DIAL5=[[606,168],[606,398],[606,628]],DIR5=['venstre','høyre','venstre'];
+const DIAL5=[[613,163],[616,394],[615,630]],DIR5=['venstre','høyre','venstre'];
 function plateG(x,y,w,h,mirror){const t=`<text x="${x+w/2}" y="${y+h*.46}" text-anchor="middle" font-family="${PF}" font-weight="700" font-size="${h*.3}" fill="#3a2406">II = 21</text><text x="${x+w/2}" y="${y+h*.82}" text-anchor="middle" font-family="${PF}" font-weight="700" font-size="${h*.2}" fill="#3a2406" letter-spacing="4">V – H – V</text>`;
  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h*.06}" fill="url(#brass5)" stroke="#5a3c10" stroke-width="${h*.03}"/>${mirror?`<g transform="translate(${2*x+w} 0) scale(-1 1)">${t}</g>`:t}`}
 const BRASS5=`<defs><linearGradient id="brass5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d892"/><stop offset=".5" stop-color="#c4973c"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs>`;
 function kalSvg(){const E=[[110,150,'Mandag 28. mai','Forsikringsmannen kl. 11.'],[110,330,'Tirsdag 29.','Gullsmed B.: kopiene torsdag.'],[110,520,'Onsdag 30.','Grevinnens sjåfør ringte. Forsinket fra Wien.'],[640,120,'Torsdag 31.','Gullsmed B. kl. 16. Pakken rett i hvelvet.'],[640,290,'Fredag 1. juni','Kronen kom i går. Alt i orden.'],[640,460,'Lørdag 2.','Galla kl. 21.'],[640,630,'Søndag 3.','Grand Prix. Luc kl. 13.30.']];
  return svgW('kalender.jpg','40 40 1120 720',E.map(([x,y,d,t])=>`<text x="${x}" y="${y}" font-family="${PF}" font-weight="700" font-size="32" fill="#2a1a10">${d}</text><text x="${x}" y="${y+52}" font-family="Caveat" font-weight="700" font-size="40" fill="#1d2f6e">${t}</text>`).join(''))}
 function speilSvg(){return svgI('speil.jpg','150 60 980 940',`${BRASS5}<rect x="262" y="210" width="748" height="660" fill="#0a0806" opacity=".35"/><g opacity=".82">${clockFace(500,420,175,10*60+35,true,true)}${plateG(730,610,240,150,false)}</g><rect x="262" y="210" width="748" height="660" fill="url(#sglare)" opacity=".5"/><defs><linearGradient id="sglare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`)}
-function lock5(){const v=S.m5||[0,0,0];let s=DIAL5.map(([x,y],j)=>`<g transform="rotate(${v[j]*6} ${x} ${y})"><path d="M${x-7} ${y} L${x} ${y-96} L${x+7} ${y}Z" fill="#9b2b22" opacity=".9"/></g><circle cx="${x}" cy="${y}" r="40" fill="#f3ead2" stroke="#4a3008" stroke-width="4"/><text x="${x}" y="${y+15}" text-anchor="middle" font-family="${PF}" font-weight="700" font-size="40" fill="#1a1008">${v[j]}</text><text x="${x-150}" y="${y+12}" text-anchor="middle" font-family="${PF}" font-weight="700" font-size="44" fill="#f6e3ad" stroke="#000" stroke-width="3" paint-order="stroke">${['I','II','III'][j]}</text>`).join('');
+function lock5(){const v=S.m5||[0,0,0];let s=DIAL5.map(([x,y],j)=>{let nums='';for(let k=0;k<60;k+=5)nums+=`<text x="${x}" y="${y-66}" transform="rotate(${k*6} ${x} ${y})" text-anchor="middle" font-family="${PF}" font-weight="700" font-size="15" fill="#2e1c06" opacity=".9">${k}</text>`;
+ return `<g transform="rotate(${-v[j]*6} ${x} ${y})">${nums}</g><path d="M${x-9} ${y-104} L${x+9} ${y-104} L${x} ${y-88}Z" fill="#b3262e" stroke="#3a0a08" stroke-width="1.5"/><text x="${x}" y="${y+14.5}" text-anchor="middle" font-family="${PF}" font-weight="700" font-size="38" fill="#fbe7b0" opacity=".55">${v[j]}</text><text x="${x}" y="${y+13}" text-anchor="middle" font-family="${PF}" font-weight="700" font-size="38" fill="#3a2406">${v[j]}</text><text x="${x-150}" y="${y+12}" text-anchor="middle" font-family="${PF}" font-weight="700" font-size="44" fill="#f6e3ad" stroke="#000" stroke-width="3" paint-order="stroke">${['I','II','III'][j]}</text>`}).join('');
  return `<p>Tre skiver, 0 til 59. Still dem i rekkefølge, og drei i retningen som står på plata.</p>${svgI('hvelvlas.jpg','380 40 520 720',s)}${v.map((x,j)=>`<div class="wb dl5"><span>${['I','II','III'][j]} · ${DIR5[j]}</span><button data-a="eg" data-k="m5" data-v="${j}:-5">−5</button><button data-a="eg" data-k="m5" data-v="${j}:-1">−1</button><b>${x}</b><button data-a="eg" data-k="m5" data-v="${j}:1">+1</button><button data-a="eg" data-k="m5" data-v="${j}:5">+5</button></div>`).join('')}${go('Drei håndtaket')}`}
 
 /* del 6: the jewel cases */
@@ -1060,7 +1121,7 @@ function view(id){
  case 'avis3':return `<p class="sub">Dagens avis, brettet sammen på kanten av rulettbordet. Noen har ringet inn tall med rød blyant.</p>${avisHtml()}`;
  case 'rulett3':return `<p class="sub">Rulettduken ved Lucs bord.</p>${rulettSvg()}`;
  case 'hjul3':return `<p class="sub">Rulettbordet</p><p>Kula ligger stille i grønn null. Luc er ikke ved bordet. Vikaren sier at han tok pause rett før løpet startet.</p><p>Personalheisen ligger bak søylene. Tastaturet har fire sifre.</p>`;
- case 'bord4':return `<p class="sub">Felleskortene ligger midt på bordet. Hullkortene ligger med bildet ned foran plassene 1 til 6.</p><svg viewBox="0 0 370 102" style="width:100%;display:block;margin:6px 0 10px">${BOARD4.map((c,k)=>cardG(c,4+k*73,4,66)).join('')}</svg>${tableSvg(false)}`;
+ case 'bord4':return `<p class="sub">Pokerbordet sett ovenfra. Laget sitter på plass 3.</p>${rowSvg4(boardNow4(),5)}${tableSvg()}`;
  case 'hand4':return handHtml();
  case 'visitt4':return `<p class="sub">Et visittkort, halvt under askebegeret.</p><p class="ty" style="text-align:center"><b>LUC DELORME</b><br>Croupier · Casino Belvédère</p><p class="hw" style="text-align:center;margin-top:10px">Ved mitt bord er jeg alltid joker.</p>`;
  case 'rang4':return `<p class="sub">Et lite kort til nye gjester: pokerhendene fra best til dårligst. Hver spiller lager den beste hånden på fem kort av sine to hullkort og de fem felleskortene.</p><table class="log"><tbody>${RANK4.map(([a,b],i)=>`<tr><td>${i+1}</td><td><b>${a}</b></td><td>${b}</td></tr>`).join('')}</tbody></table>`;
@@ -1125,7 +1186,7 @@ const lockOk=()=>{const p=S.part;
  if(p===0)return (S.m1||[]).join('')==='2962';
  if(p===1)return ((S.m2==null?900:S.m2)%720)===3*60+47;
  if(p===2)return S.m3==='7193';
- if(p===3)return S.m4===2;
+ if(p===3)return S.m4===true;
  if(p===4)return (S.m5||[]).join()==='31,21,35';
  if(p===5)return [...(S.m6||[])].sort((a,b)=>a-b).join()===BOX6ANS.join();
  if(p===6)return (S.m7||[]).join()==='t3,hotel,fisk';
@@ -1142,7 +1203,7 @@ function egApply(a,by){const k=a.k,v=a.v;
  case 'm2':S.m2=((S.m2==null?900:S.m2)+(v|0)+1440)%1440;break;
  case 'm3':{const c=S.m3||'';if(c.length<4)S.m3=c+String(v);break}
  case 'm3x':S.m3='';break;
- case 'm4':S.m4=v|0;break;
+ case 'pk':act4(v,by);break;
  case 'm5':{const[j,d]=String(v).split(':').map(Number),w=S.m5||[0,0,0];w[j]=(w[j]+d+60)%60;S.m5=w;break}
  case 'm6':{const i=v|0,s=S.m6||[];S.m6=s.includes(i)?s.filter(x=>x!==i):s.concat([i]);break}
  case 'm7':{const R=S.m7||[];if(!R.includes(v)&&R.length<7)S.m7=R.concat([v]);break}
@@ -1162,7 +1223,7 @@ function vdialG(j){const v=S.l3[j],A=d=>-135+d*30;let s=`<circle cx="80" cy="80"
 function hintView(){const p=S.part,h=S.hints[p];return `<p class="sub">Hint deles med hele laget og koster 2 minutter.</p>${HINTS[p].map((t,j)=>j<h?`<div class="hint"><b>Hint ${j+1}</b>${t}</div>`:j===h?`<div class="hint"><b>Hint ${j+1}</b><button class="go alt" data-a="hint">Vis hint ${j+1} (+2 min)</button></div>`:'').join('')}`}
 
 /* ---------- state ---------- */
-const fresh=()=>({spor:[],players:[],n:1,phase:'lobby',part:0,t0:0,tEnd:0,pen:0,hints:PARTS.map(()=>0),wrong:0,feed:[],l1:[],l2:[],l3:[0,0,0,0],l4:[0,0,0,0],bk:bk0(),bkm:0,ch:null,kurs:null,dist:null,su:Array(36).fill(0),ku:null,kc:'',mo:'',ac:[null,null,null,null,null],from:0,wheel:0,pad:'',notes:'',hit:null,trial:{Skrei:1,Sei:1,Lange:1,Brosme:1},k1:[],clk:[0,0],sec:['g','w','r','w','r','g'],who:null,star:null,near:null,lat:66*60,crate:null,cont:null,horn:'',mz:[[1,0]],lens:[1,2,7,8],gear:[],pin:'',pins:{},src:null,tl:{},shelf:null,box:null,cell:null,av:null,vt:[],syr:0,cnt:null,card:'',txt:'',m1:[0,0,0,0],m2:900,m3:'',m4:null,m5:[0,0,0],m6:[],m7:[],m8:'',m9:[null,null],m10:[]});
+const fresh=()=>({spor:[],players:[],n:1,phase:'lobby',part:0,t0:0,tEnd:0,pen:0,hints:PARTS.map(()=>0),wrong:0,feed:[],l1:[],l2:[],l3:[0,0,0,0],l4:[0,0,0,0],bk:bk0(),bkm:0,ch:null,kurs:null,dist:null,su:Array(36).fill(0),ku:null,kc:'',mo:'',ac:[null,null,null,null,null],from:0,wheel:0,pad:'',notes:'',hit:null,trial:{Skrei:1,Sei:1,Lange:1,Brosme:1},k1:[],clk:[0,0],sec:['g','w','r','w','r','g'],who:null,star:null,near:null,lat:66*60,crate:null,cont:null,horn:'',mz:[[1,0]],lens:[1,2,7,8],gear:[],pin:'',pins:{},src:null,tl:{},shelf:null,box:null,cell:null,av:null,vt:[],syr:0,cnt:null,card:'',txt:'',m1:[0,0,0,0],m2:900,m3:'',m4:null,pk:null,m5:[0,0,0],m6:[],m7:[],m8:'',m9:[null,null],m10:[]});
 let S=fresh();window.__t={get I(){return ITEMS},get S(){return S},get L(){return L},dispatch:a=>dispatch(a),render:()=>render(),skyP:(a,b)=>skyP(a,b)};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const L={me:0,sheet:null,intro:-1,seen:0,snd:0,scope:{},sound:store.get('monaco-snd')!=='0',vol:.9,role:null,code:'',status:'',err:'',name:store.get('monaco-name')||'',pid:store.get('monaco-pid')||Math.random().toString(36).slice(2,10),skew:0,dragging:false,pending:false};
@@ -1379,7 +1440,7 @@ const CASEN=[
   ["Koden var startnumrene til de fire første på startgriden.","Hva er koden til kofferten?"],
   ["Personalgangen var tom fra 15.47 til 15.51.","Når er personalgangen tom?"],
   ["Luc la igjen de røde tallene i avisa.","Hva er koden til heisen?"],
-  ["Ved Lucs bord var hjerter knekt joker. Plass 3 vant med straight flush.","Hvem vant hånden?"],
+  ["Ved Lucs bord var hjerter knekt joker. Vi vant siste hånd med straight flush.","Hvordan vinner vi nøkkelen?"],
   ["Vasseur skrev koden i kalenderen, på plata og i speilet.","Hva er koden til hvelvet?"],
   ["Stjerneskrinene var kopier. Luc ville at vi skulle ta dem.","Hvilke skrin er ekte?"],
   ["Vi kom oss under banen uten å bli sett.","Hvordan kommer vi ned til havna?"],
@@ -1446,7 +1507,7 @@ function renderInner(){
  const inv=done?'':`<button class="lk" data-a="lock">${icn('lock')}<span class="il">Låsen</span><i class="vds">${vDots('@lock')}</i></button>${myItems(i).map((it,k)=>`<button data-a="open" data-id="${it.id}" data-n="nr. ${k+1}">${icn(ICM[it.id])}<span class="il">${shy(it.s||it.t)}</span><i class="vds">${vDots(it.id)}</i></button>`).join('')}<button data-a="case">${icn('folder')}<span class="il">${shy('Saksmappa')}</span><i class="vds">${vDots('@case')}</i></button><button data-a="pad">${icn('pencil')}<span class="il">${shy('Notatblokk')}</span><i class="vds">${vDots('@pad')}</i></button><button data-a="hints">${icn('hint')}<span class="il">Hint</span><i class="vds">${vDots('@hint')}</i></button>`;
  let sheet='';const sh=L.sheet;const prevSheet=!!game.querySelector('.sheet');const prevToast=(game.querySelector('.toast')||{}).textContent||'';
  if(sh&&!done){const it=ITEMS[S.part].find(x=>x.id===sh),spx=sh.startsWith('@sp:')?SPOR.find(x=>x.id===sh.slice(4)):null;if(!it&&sh[0]!=='@')L.sheet=null;else{const t=spx?'Spor · '+spx.t:sh==='@lock'?LOCKS[S.part].t:sh==='@hint'?'Hint · '+PARTS[S.part]:sh==='@pad'?'Notatblokk':sh==='@case'?'Saksmappa':it.t;
- const tabs=[{id:'@lock',t:'Låsen'},...myItems(i).map(x=>({id:x.id,t:x.t})),{id:'@case',t:'Saksmappa'},{id:'@pad',t:'Notatblokk'},{id:'@hint',t:'Hint'}];
+ const tabs=[{id:'@lock',t:'Låsen'},...myItems(i).map(x=>({id:x.id,t:x.s||x.t})),{id:'@case',t:'Saksmappa'},{id:'@pad',t:'Notatblokk'},{id:'@hint',t:'Hint'}].filter(x=>x.id[0]!=='@'||x.id==='@lock'||x.id===sh);
  sheet=`<div class="sheet th-${THEME[S.part]||'natt'}${prevSheet?' still':''}" role="dialog" aria-label="${t}"><div class="sh"><h2>${t}</h2>${viewers(sh).length?`<span class="vwho">${viewers(sh).map(j=>`<span class="vd" style="background:${PC[j]}">${j+1}</span>`).join('')} ser også</span>`:''}<button data-a="close" aria-label="Lukk">×</button></div><nav class="tt">${tabs.map(x=>`<button data-a="tab" data-id="${x.id}" aria-current="${x.id===sh}">${x.t}${vDots(x.id)}</button>`).join('')}</nav><div class="sb">${sheetBody(sh)}</div></div>`}}
  let story='';
  if(done&&L.intro<PARTS.length)story=storyHtml(PARTS.length);else if(!done&&L.intro<S.part)story=storyHtml(S.part);

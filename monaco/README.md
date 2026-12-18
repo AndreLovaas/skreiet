@@ -6,7 +6,7 @@ Bygget på samme motor som Skreien, Skomvær, Glassfeber og Farao, med egne lagr
 
 Scener ligger i `img/s1–s10.jpg`, rekvisitter i `img/rekv/` og papir, filt og HUD i `img/papir/`. Rekvisittene er tomme bakgrunner, og spillet tegner tall, kort, flagg, stempler og klokkevisere selv. Bestillingen ligger i `escape-room/monaco/bilder/bildebestilling.md` i prosjektmappa.
 
-I del 4 er hullkortene fordelt på telefonene: hver spiller ser bare kortene på sine egne plasser og må lese dem høyt for de andre.
+I del 4 spiller laget Texas hold'em på én felles plass mot tre gjester. Hullkortene er fordelt på telefonene (hver ser ett av de to), og alle kan sjekke, by, følge eller kaste.
 
 Vanskelighetsgrad per del: 2, 3, 2, 3, 4, 3, 3, 2, 3, 3.
 
@@ -14,7 +14,7 @@ Låser og svar (spoilere):
 1. Kofferten: 2962 (Garniers tid er annullert)
 2. Vaktskiftet: 15.47
 3. Rulettbordet: 7193 (de røde av 7, 22, 19, 0, 3, 11)
-4. Pokerbordet: plass 3 (J♥ er joker, straight flush 5–9 i hjerter)
+4. Pokerbordet: tre ekte hender mot gjestene (faste bud). Siste hånd: følg Whitcombes all-in, fordi J♥ er joker og gir straight flush 5–9 i hjerter mot huset hans.
 5. Hvelvet: 31 – 21 – 35
 6. Byttet: skrin 1, 3, 6 og 8 (ikke kroneskrin 4, som er for lett)
 7. Sperrede gater: Trapp 3 → Hotel Miramare → Fiskerpassasjen
