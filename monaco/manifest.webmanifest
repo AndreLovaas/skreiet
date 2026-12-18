@@ -1,0 +1,18 @@
+{
+  "id": "./index.html",
+  "name": "Kasinokuppet",
+  "short_name": "Kasinokuppet",
+  "description": "Et samarbeidsspill for 1–8 spillere, hver på sin telefon. Laget raner et kasino i Monte Carlo under Grand Prix-helga i 1962, og må rømme med byttet.",
+  "lang": "nb",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120504",
+  "theme_color": "#1a0806",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
