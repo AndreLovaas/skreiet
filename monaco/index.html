@@ -268,6 +268,10 @@ svg.drawn{filter:brightness(.62) saturate(.65) contrast(1.05)}
  -webkit-mask-image:linear-gradient(90deg,#0000,#000 16px,#000 calc(100% - 16px),#0000);mask-image:linear-gradient(90deg,#0000,#000 16px,#000 calc(100% - 16px),#0000);
  background:linear-gradient(90deg,#c9a45c00,#c9a45c 14%,#f3d995 50%,#c9a45c 86%,#c9a45c00) left top/100% 1px no-repeat,linear-gradient(90deg,#c9a45c00,#c9a45c 14%,#f3d995 50%,#c9a45c 86%,#c9a45c00) left bottom/100% 1px no-repeat}
 .sheet.th-sand .tt::-webkit-scrollbar{display:none}
+.sheet.th-sand .tt{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;gap:6px;padding:10px 4px 11px}
+.sheet.th-sand .tt button{height:30px;padding:0 11px;font-size:12.5px}
+.sheet.th-sand .sb{-webkit-mask-image:linear-gradient(#0000,#000 12px);mask-image:linear-gradient(#0000,#000 12px)}
+.sheet.th-sand .go[data-a=try]{position:sticky;bottom:10px;z-index:2;box-shadow:inset 0 1px 0 #ffffff40,0 6px 14px #000a,0 0 0 4px #f6ecd2}
 .sheet.th-sand .tt button{height:34px;padding:0 14px;border-radius:17px;border:1px solid #c9a45c5e;background:linear-gradient(#3c1712,#1a0806);color:#eadcbc;font:500 13px Inter,sans-serif;box-shadow:inset 0 1px 0 #ffffff12;display:inline-flex;align-items:center;gap:4px}
 .sheet.th-sand .tt button[aria-current=true]{background:linear-gradient(#f8e6ad,#d6ad5c 55%,#a7782f);color:#1d1206;border-color:#f6dc9a;font-weight:600;box-shadow:0 0 14px #e0b75a59,inset 0 1px 0 #fffa}
 .sheet.th-sand .sb{padding:16px 24px 28px 26px;font-size:15px;scrollbar-width:thin;scrollbar-color:#c9a45c66 #0000;
@@ -952,7 +956,7 @@ function lock1(){const w=S.m1||[0,0,0,0];let s=`<defs><linearGradient id="br1" x
 /* del 2 */
 const VAKT=[['Bastien','15.06','15 min'],['Gérard','15.06','12 min'],['Yves','15.04','20 min']];
 const hhmm=t=>`${Math.floor(t/60)%24}.${String(t%60).padStart(2,'0')}`;
-function lock2(){const t=S.m2==null?900:S.m2;return `<p>Klokka over personaldøra. Luc åpner fra innsiden på minuttet klokka viser. Still den, og vent ved døra.</p>${svgI('dor.jpg','205 80 600 470',clockFace(505,330,112,t))}<p style="text-align:center;font:600 18px ${PF};margin:10px 0 6px">Klokka står på ${hhmm(t)}</p><div class="wb" style="flex-wrap:wrap;justify-content:center">${[[-60,'−1 t'],[-10,'−10 min'],[-1,'−1 min'],[1,'+1 min'],[10,'+10 min'],[60,'+1 t']].map(([v,l])=>`<button data-a="eg" data-k="m2" data-v="${v}">${l}</button>`).join('')}</div>${go('Vent ved døra')}`}
+function lock2(){const t=S.m2==null?900:S.m2;return `<p>Klokka over personaldøra. Luc åpner fra innsiden på minuttet klokka viser. Still den, og vent ved døra.</p>${svgI('dor.jpg','205 80 600 470',clockFace(556,341,143,t))}<p style="text-align:center;font:600 18px ${PF};margin:10px 0 6px">Klokka står på ${hhmm(t)}</p><div class="wb" style="flex-wrap:wrap;justify-content:center">${[[-60,'−1 t'],[-10,'−10 min'],[-1,'−1 min'],[1,'+1 min'],[10,'+10 min'],[60,'+1 t']].map(([v,l])=>`<button data-a="eg" data-k="m2" data-v="${v}">${l}</button>`).join('')}</div>${go('Vent ved døra')}`}
 
 /* del 3 */
 const CIRC3=[7,22,19,0,3,11];
@@ -1446,7 +1450,7 @@ function renderInner(){
  const inv=done?'':`<button class="lk" data-a="lock">${icn('lock')}<span class="il">Låsen</span><i class="vds">${vDots('@lock')}</i></button>${myItems(i).map((it,k)=>`<button data-a="open" data-id="${it.id}" data-n="nr. ${k+1}">${icn(ICM[it.id])}<span class="il">${shy(it.s||it.t)}</span><i class="vds">${vDots(it.id)}</i></button>`).join('')}<button data-a="case">${icn('folder')}<span class="il">${shy('Saksmappa')}</span><i class="vds">${vDots('@case')}</i></button><button data-a="pad">${icn('pencil')}<span class="il">${shy('Notatblokk')}</span><i class="vds">${vDots('@pad')}</i></button><button data-a="hints">${icn('hint')}<span class="il">Hint</span><i class="vds">${vDots('@hint')}</i></button>`;
  let sheet='';const sh=L.sheet;const prevSheet=!!game.querySelector('.sheet');const prevToast=(game.querySelector('.toast')||{}).textContent||'';
  if(sh&&!done){const it=ITEMS[S.part].find(x=>x.id===sh),spx=sh.startsWith('@sp:')?SPOR.find(x=>x.id===sh.slice(4)):null;if(!it&&sh[0]!=='@')L.sheet=null;else{const t=spx?'Spor · '+spx.t:sh==='@lock'?LOCKS[S.part].t:sh==='@hint'?'Hint · '+PARTS[S.part]:sh==='@pad'?'Notatblokk':sh==='@case'?'Saksmappa':it.t;
- const tabs=[{id:'@lock',t:'Låsen'},...myItems(i).map(x=>({id:x.id,t:x.t})),{id:'@case',t:'Saksmappa'},{id:'@pad',t:'Notatblokk'},{id:'@hint',t:'Hint'}];
+ const tabs=[{id:'@lock',t:'Låsen'},...myItems(i).map(x=>({id:x.id,t:x.s||x.t})),{id:'@case',t:'Saksmappa'},{id:'@pad',t:'Notatblokk'},{id:'@hint',t:'Hint'}].filter(x=>x.id[0]!=='@'||x.id==='@lock'||x.id===sh);
  sheet=`<div class="sheet th-${THEME[S.part]||'natt'}${prevSheet?' still':''}" role="dialog" aria-label="${t}"><div class="sh"><h2>${t}</h2>${viewers(sh).length?`<span class="vwho">${viewers(sh).map(j=>`<span class="vd" style="background:${PC[j]}">${j+1}</span>`).join('')} ser også</span>`:''}<button data-a="close" aria-label="Lukk">×</button></div><nav class="tt">${tabs.map(x=>`<button data-a="tab" data-id="${x.id}" aria-current="${x.id===sh}">${x.t}${vDots(x.id)}</button>`).join('')}</nav><div class="sb">${sheetBody(sh)}</div></div>`}}
  let story='';
  if(done&&L.intro<PARTS.length)story=storyHtml(PARTS.length);else if(!done&&L.intro<S.part)story=storyHtml(S.part);
