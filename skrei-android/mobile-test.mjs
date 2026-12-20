@@ -33,6 +33,38 @@ try{
  await page.reload();
  assert.deepEqual(await page.locator('option').evaluateAll(os=>os.map(o=>o.value)),['0','1']);
  await tap('continue');assert.equal(await page.locator('.pt b').textContent(),expected);
+ // Seed completed chapters only in this isolated Chrome test. The engine test solves them all.
+ await page.evaluate(()=>localStorage.setItem('skrei-solved-v1',JSON.stringify(Array.from({length:11},(_,i)=>i))));
+ await page.reload();
+ assert.equal(await page.locator('#from option').count(),11);
+ const titles=['Vik’s office lock','Fish works door','Loading hatch','Time of death','The helm','Through the rocks','Nautical chart','Hale’s suitcase','Sleeping car','Telegraph to Oslo','The accusation'];
+ for(let part=0;part<11;part++){
+  await page.selectOption('#from',String(part));
+  await tap('solo');
+  // Skip the typewriter, including the escape story before the boathouse.
+  await page.evaluate(()=>{
+   for(let i=0;i<3;i++){
+    const story=document.querySelector('.story[data-tw]');
+    if(!story)break;
+    story.querySelector('.skip').click();
+    story.querySelector('.cont').click();
+   }
+  });
+  const result=await page.evaluate(()=>{
+   const items=[...document.querySelectorAll('.inv button')].map(b=>[b.dataset.a,b.dataset.id]);
+   const headings=[];
+   for(const [a,id] of items){
+    const b=[...document.querySelectorAll('.inv button')].find(x=>x.dataset.a===a&&x.dataset.id===id);
+    b.click();
+    headings.push(document.querySelector('.sheet h2').textContent);
+    document.querySelector('[data-a="close"]').click();
+   }
+   return headings;
+  });
+  if(lang==='en')assert.equal(result[0],titles[part]);
+  assert.ok(result.length>=8);
+  await page.evaluate(()=>{document.querySelector('[data-a="askleave"]').click();document.querySelector('[data-a="leave"]').click()});
+ }
  assert.deepEqual(errors,[]);
  console.log('PASS · '+lang+' · mobilvisning, første lås, delvalg og fortsett');
  await page.close();

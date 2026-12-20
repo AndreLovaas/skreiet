@@ -40,16 +40,32 @@ jobs:
           npm run android
       - name: Kontroller spillet
         run: |
-          if test -f tests/skrei.cjs; then node tests/skrei.cjs; fi
-          if test -f skrei-android/mobile-test.mjs; then cd skrei-android && node mobile-test.mjs; fi
+          node tests/skrei.cjs
+          cd skrei-android && node mobile-test.mjs
       - name: Bygg testapp og usignert butikkpakke
         working-directory: skrei-android/android
-        run: bash gradlew --no-daemon assembleDebug bundleRelease
+        run: |
+          if ! bash gradlew --no-daemon --max-workers=2 assembleDebug bundleRelease; then
+            # A backup mirror of Maven Central for transient repository failures.
+            sleep 15
+            sed -i "s|mavenCentral()|maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }\n        mavenCentral()|g" build.gradle
+            bash gradlew --no-daemon --max-workers=2 assembleDebug bundleRelease
+          fi
+      - name: Verifiser spillfiler i APK og AAB
+        run: |
+          set -eo pipefail
+          out=skrei-android/android/app/build/outputs
+          for file in index.html skrei-en.js; do
+            unzip -p "$out/apk/debug/app-debug.apk" "assets/public/$file" | cmp - "$file"
+            unzip -p "$out/bundle/release/app-release.aab" "base/assets/public/$file" | cmp - "$file"
+          done
+          mkdir -p testpakke
+          cp "$out/apk/debug/app-debug.apk" testpakke/Skrei-test.apk
+          cp "$out/bundle/release/app-release.aab" testpakke/Skrei-usignert.aab
+          cp skrei-android/package-lock.json testpakke/
+          cd testpakke && sha256sum *.apk *.aab > SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: Skrei-Android-test
           if-no-files-found: error
-          path: |
-            skrei-android/android/app/build/outputs/apk/debug/app-debug.apk
-            skrei-android/android/app/build/outputs/bundle/release/app-release.aab
-            skrei-android/package-lock.json
+          path: testpakke/
