@@ -19,13 +19,13 @@ function load(memory=new Map(),query='',native=false){
   .replace(/\}\s*$/, 'globalThis.api={get state(){return S},L,apply,dispatch,solo,leave,host,join,fromHtml,joinUrl,sheetBody,ITEMS,lobbyHtml,STORY,OUTRO,FLUKT,HINTS,PARTS,LOCKS,LOCKN,solved,canStart,resumeSolo,savedSolo,switchLanguage,tr,decodedWords};}'),ctx,{filename:'index.html'});
  return {api:ctx.api,ui,el,getPeer:()=>peer};
 }
-const first=[6,2,5,1],route=[[0,4,4,1],[1,1,2],[2,2,0],[3,5,4],[5,3,4],[6,1,1],[7,0,4],[10,4,0],[0,4,2,1],[0,4,2,0],[0,5,2,1],[10,4,4],[0,4,3,0],[0,3,3,0],[2,3,0],[8,5,2],[6,3,1],[1,1,0],[9,3,2],[4,2,1],[0,0,3,0],[0,0,2,1],[0,0,0,1],[1,1,2],[0,0,0,0],[0,1,0,0],[4,2,2],[0,2,0,1]];
+const first=[8,4,3,1],route=[[0,4,4,1],[1,1,2],[2,2,0],[3,5,4],[5,3,4],[6,1,1],[7,0,4],[10,4,0],[0,4,2,1],[0,4,2,0],[0,5,2,1],[10,4,4],[0,4,3,0],[0,3,3,0],[2,3,0],[8,5,2],[6,3,1],[1,1,0],[9,3,2],[4,2,1],[0,0,3,0],[0,0,2,1],[0,0,0,1],[1,1,2],[0,0,0,0],[0,1,0,0],[4,2,2],[0,2,0,1]];
 function play(language){
  const memory=new Map([['skreiet-max','10']]);
  for(const query of ['','?play=1','?app=1','?play=0&from=10']){
   const {api:g,ui}=load(memory,query);
   assert.match(ui.innerHTML,/<h1>Skrei<\/h1>/);assert.doesNotMatch(ui.innerHTML,/<option/);
-  g.apply({t:'start',from:10},0);assert.equal(g.state.phase,'lobby');
+  g.apply({t:'start',from:9},0);assert.equal(g.state.phase,'lobby');
  }
  let g=load(memory).api;
  g.switchLanguage(language);
@@ -42,36 +42,37 @@ function play(language){
  assert.equal(g.tr('Havna'),language==='en'?'The harbour':'Havna');
  const act=(t,v,more)=>g.dispatch({t,v,...more});
  let sheets=0;
- for(let p=0;p<11;p++){
+ for(let p=0;p<10;p++){
   assert.equal(g.state.part,p);assert.equal(g.solved.size,p);assert.equal(g.canStart(p+1),false);
   for(const id of [...g.ITEMS[p].map(x=>x.id),'@lock','@case','@hint','@pad']){
    const body=g.sheetBody(id);assert.ok(body?.length>10,id);sheets++;
   }
+  if(p===3){g.L.ctab=1;assert.doesNotMatch(g.sheetBody('@case'),/16.52/);g.L.ctab=0}
+  if(p===6){assert.doesNotMatch(g.sheetBody('radio6'),/data-a="(mp|spd)"/);assert.match(g.sheetBody('kalle6'),/LK4M/)}
   switch(p){
    case 0:first.forEach(v=>act('l1',v));break;
    case 1:['square','para_r','para_r','tri_f'].forEach(v=>act('l2',v));break;
-   case 2:[2,5,4,6].forEach((v,j)=>act('vd',v,{j}));break;
+   case 2:[4,5,6,2].forEach((v,j)=>act('vd',v,{j}));break;
    case 3:[1,6,5,2].forEach((v,j)=>{for(let i=0;i<v;i++)act('tu',null,{j,d:1})});break;
    case 4:
     for(const [k,x,y,v] of route)act(k===0&&g.state.bk[0][2]!==v?'bt':'bk',v,{k,x,y});
     assert.equal(g.state.bkm,28);break;
    case 5:act('lei',1);act('lfy','Flatøy');break;
-   case 6:act('kurs',50);act('dist',18);break;
+   case 6:act('kurs',60);act('dist',21);act('sender',1);act('try');assert.equal(g.state.part,6);act('sender',0);break;
    case 7:[...'452163136254513426624315245631361542'].forEach((n,i)=>act('su',+n,{i}));break;
-   case 8:act('ku',7);[3,9,5,8].forEach(n=>act('kc',n));break;
-   case 9:[...'··· ––– ·–·· ·–'].forEach(n=>act('mo',n));break;
-   case 10:[4,2,1,2].forEach((v,j)=>act('ac',v,{j}));break;
+   case 8:act('ku',7);[6,8,2,4].forEach(n=>act('kc',n));break;
+   case 9:[4,2,1,2].forEach((v,j)=>act('ac',v,{j}));break;
   }
   act('try');assert.equal(g.solved.has(p),true,'Del '+(p+1));
-  if(p<10){
+  if(p<9){
    g.leave();g=load(memory).api;assert.equal(g.fromHtml().match(/<option/g).length,p+2);
    if(p===1){g.L.selected=0;g.solo();assert.equal(g.state.part,0);g.leave();assert.equal(g.savedSolo().game.part,2)}
    g.resumeSolo();
   }
  }
  assert.equal(g.state.phase,'won');assert.equal(g.savedSolo(),null);
- assert.equal(load(memory).api.solved.size,11);act('again');assert.equal(g.state.part,0);
- console.log('PASS · '+language+' · 11 deler, '+sheets+' oppgavevisninger, alenelagring og delvalg');
+ assert.equal(load(memory).api.solved.size,10);act('again');assert.equal(g.state.part,0);
+ console.log('PASS · '+language+' · 10 deler, '+sheets+' oppgavevisninger, alenelagring og delvalg');
  g.leave();g.L.selected=4;g.solo();
  for(const [k,x,y,v] of route.slice(0,23))act(k===0&&g.state.bk[0][2]!==v?'bt':'bk',v,{k,x,y});
  act('try');assert.equal(g.state.bk[0][2],1);assert.equal(g.state.part,4);
@@ -92,15 +93,23 @@ function pair(hostMemory){
  return {h,c};
 }
 {
- const {h,c}=pair(new Map());h.dispatch({t:'start',from:10});assert.equal(h.state.phase,'lobby');
+ const {h,c}=pair(new Map());h.dispatch({t:'start',from:9});assert.equal(h.state.phase,'lobby');
  h.dispatch({t:'start',from:0});first.forEach(v=>c.dispatch({t:'l1',v}));c.dispatch({t:'try'});
  for(const x of [h,c]){assert.equal(x.state.part,1);assert.equal(x.solved.size,1);assert.equal(x.canStart(2),false)}
  c.dispatch({t:'again'});assert.equal(h.state.part,1);
 }
 {
- const {h,c}=pair(memory);h.dispatch({t:'start',from:10});assert.equal(c.solved.size,0);
+ const {h,c}=pair(memory);h.dispatch({t:'start',from:9});assert.equal(c.solved.size,0);
  [4,2,1,2].forEach((v,j)=>h.dispatch({t:'ac',j,v}));h.dispatch({t:'try'});
- assert.equal(c.solved.size,1);assert.equal(c.solved.has(10),true);assert.equal(c.canStart(9),false);
+ assert.equal(c.solved.size,1);assert.equal(c.solved.has(9),true);assert.equal(c.canStart(8),false);
  h.dispatch({t:'again'});assert.equal(c.L.intro,-1);
 }
 console.log('PASS · simulert vert og gjest på ulike språk, låst start, felles løsning, siste del og QR-lenke');
+
+{
+ const old=new Map([['skrei-solved-v1','[0,1,2,3,4,5,6,7,8,9]']]);
+ const {api:g,ui}=load(old);assert.equal(g.solved.size,9);assert.ok(g.canStart(9));assert.equal(g.PARTS.length,10);
+ g.L.selected=0;g.solo();g.L.intro=0;
+ for(let n=0;n<45;n++){g.dispatch({t:'try'});assert.match(ui.innerHTML,/class="toast/);g.L.seen=g.state.feed.length}
+ assert.equal(g.state.part,0);
+}

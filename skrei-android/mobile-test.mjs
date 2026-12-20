@@ -26,7 +26,7 @@ try{
  await tap('solo');await tap('twskip');await tap('intro');
  await page.locator('.inv [data-a="lock"]').tap();
  assert.equal(await page.locator('.sheet h2').textContent(),lang==='en'?'Vik’s office lock':'Kodelåsen på Viks kontor');
- for(const v of [6,2,5,1])await page.locator('[data-a="l1"][data-v="'+v+'"]').tap();
+ for(const v of [8,4,3,1])await page.locator('[data-a="l1"][data-v="'+v+'"]').tap();
  await tap('try');
  const expected=lang==='en'?'Part 2 · The office':'Del 2 · Kontoret';
  assert.equal(await page.locator('.pt b').textContent(),expected);
@@ -34,11 +34,11 @@ try{
  assert.deepEqual(await page.locator('option').evaluateAll(os=>os.map(o=>o.value)),['0','1']);
  await tap('continue');assert.equal(await page.locator('.pt b').textContent(),expected);
  // Seed completed chapters only in this isolated Chrome test. The engine test solves them all.
- await page.evaluate(()=>localStorage.setItem('skrei-solved-v1',JSON.stringify(Array.from({length:11},(_,i)=>i))));
+ await page.evaluate(()=>localStorage.setItem('skrei-solved-v2',JSON.stringify(Array.from({length:10},(_,i)=>i))));
  await page.reload();
- assert.equal(await page.locator('#from option').count(),11);
- const titles=['Vik’s office lock','Fish works door','Loading hatch','Time of death','The helm','Through the rocks','Nautical chart','Hale’s suitcase','Sleeping car','Telegraph to Oslo','The accusation'];
- for(let part=0;part<11;part++){
+ assert.equal(await page.locator('#from option').count(),10);
+ const titles=['Vik’s office lock','Fish works door','Loading hatch','Time of death','The helm','Through the rocks','Nautical chart','Hale’s suitcase','Sleeping car','The accusation'];
+ for(let part=0;part<10;part++){
   await page.selectOption('#from',String(part));
   await tap('solo');
   // Skip the typewriter, including the escape story before the boathouse.
@@ -56,6 +56,9 @@ try{
    for(const [a,id] of items){
     const b=[...document.querySelectorAll('.inv button')].find(x=>x.dataset.a===a&&x.dataset.id===id);
     b.click();
+    if(id==='radio6'){
+     if(document.querySelectorAll('.mxd .mxr').length<35||document.querySelector('[data-a="mp"]'))throw Error('Radio transcript missing');
+    }
     headings.push(document.querySelector('.sheet h2').textContent);
     document.querySelector('[data-a="close"]').click();
    }
