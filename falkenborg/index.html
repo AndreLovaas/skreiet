@@ -214,7 +214,12 @@ textarea{width:100%;font:16px/1.4 Inter;border:1px solid #c9bb9f;border-radius:1
 @media(min-width:700px) and (min-height:700px){.game{height:min(900px,calc(100dvh - 40px));margin-top:20px;border-radius:36px;box-shadow:0 0 0 10px #05070f,0 0 0 12px #2a3358,0 40px 60px -30px #000}}
 .hud{padding-top:max(14px,env(safe-area-inset-top))}
 .inv{padding-bottom:max(10px,env(safe-area-inset-bottom));height:auto;min-height:104px}
-.lob{overflow-y:auto;justify-content:flex-end;background:linear-gradient(#05091400 0,#050914bb 40%,#050914f5 62%)}
+.lob>*{flex-shrink:0}
+.lob>.k:first-child{margin-top:auto;padding-right:32px}
+.lob .partnote{font-size:14px;line-height:1.35;color:#e1d5b9}
+.lob #from{min-height:46px;font-size:16px;margin:0 0 6px}
+.game .story.lob{padding-top:max(34px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom))}
+.lob{overflow-y:auto;justify-content:flex-start;background:linear-gradient(#05091400 0,#050914bb 40%,#050914f5 62%)}
 .lob input{width:100%;height:50px;border-radius:12px;border:1px solid var(--line);background:#121a33;color:var(--ink);font:16px Inter;padding:0 14px}
 .lob label{display:block;font-size:14px;color:var(--mute);margin:10px 0 6px}
 .row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1}
@@ -1395,7 +1400,7 @@ const nm=i=>(S.players[i]&&S.players[i].name)||('Spiller '+(i+1));
 function apply(a,by){
  const say=(t,k)=>S.feed.push({by,t,k:k||''});
  switch(a.t){
- case 'start':if(S.phase!=='lobby'||(S.host&&S.players[by]?.pid!==S.host))break;S.round=Date.now();S.n=Math.max(1,S.players.length);S.phase='play';S.t0=Date.now();S.part=S.from=Math.max(0,Math.min(maxPart(),a.from|0));break;
+ case 'start':if(S.phase!=='lobby'||(S.host&&S.players[by]?.pid!==S.host))break;S.round=Date.now();S.n=Math.max(1,S.players.length);S.phase='play';S.t0=Date.now();S.part=S.from=Math.max(0,Math.min(LAST,a.from|0));break;
  case 'examine':{
    if(S.phase!=='play'||typeof a.id!=='string')break;
    if(!ITEMS[S.part].some(d=>d.id===a.id)&&!(/^(reverse|metal[0-3]|glass[0-9])$/.test(a.id)))break;
@@ -1662,7 +1667,7 @@ function caseView(){return caseFile();const P=S.phase==='won'?PARTS.length:S.par
  else{h=`${tombPlan(P)}<p class="cs-cap">Veien fra hotellet og ut av byen, så langt dere har kommet.</p>`}
  return `<div class="cs">${tabs}${h}</div>`}
 function padView(){return `<p class="sub">Notatblokka er felles. Alle på laget ser det samme.</p><p style="font:600 15px Playfair Display;margin:14px 0 4px">Notater</p><textarea id="notes" rows="6" placeholder="Skriv det dere finner ut her">${esc(S.notes||'')}</textarea>${S.players.length>1?`<p style="font:600 15px Playfair Display;margin:14px 0 4px">Hvem ser på hva</p>${S.players.map((p,j)=>{const id=(S.look||{})[j],it=id&&ITEMS[S.part].find(x=>x.id===id),w=j===L.me?'Notatblokk':!p.on?'borte':id==='@lock'?'Låsen':id==='@pad'?'Notatblokk':id==='@case'?'Saksmappa':id==='@hint'?'Hint':it?it.t:'Scenen';return `<div class="chk"><span><span class="dot" style="background:${PC[j]}"></span> ${esc(nm(j))}${j===L.me?' (deg)':''}</span><span>${w}</span></div>`}).join('')}`:''}`}
-function render(){if(S.phase==='play'&&S.part>(store.get('falkenborg-max')||0))store.set('falkenborg-max',S.part);
+function render(){
  const ae0=document.activeElement,mf=ae0&&ae0.classList&&ae0.classList.contains('mxi')?{id:ae0.id,v:ae0.value,s:ae0.selectionStart,e:ae0.selectionEnd}:null;
  const na=document.activeElement&&document.activeElement.id==='notes'?document.activeElement:null,nv=na?{v:na.value,s:na.selectionStart,e:na.selectionEnd}:null;
  const stage=stepKey()+':'+!!S.confirm,previousStage=L.panelStep;L.panelStep=stage;const sb0=game.querySelector('.sb'),keep=sb0&&previousStage===stage?{id:L.sheet,y:sb0.scrollTop}:null,tt0=game.querySelector('.tt'),ttx=tt0?tt0.scrollLeft:0;
@@ -1674,10 +1679,13 @@ function render(){if(S.phase==='play'&&S.part>(store.get('falkenborg-max')||0))s
 }
 const joinUrl=()=>location.origin+location.pathname+'?rom='+L.code;
 function sndHtml(){return `<button class="ib lobsnd" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button>`}
-/* Google Play version: open it with ?play=1 once, then parts unlock only after they are solved on this phone */
-const PLAYMODE=(()=>{const q=/[?&]play=1/.test(location.search);if(q)store.set('falkenborg-play',1);return q||store.get('falkenborg-play')===1})();
-const maxPart=()=>Math.min(LAST,store.get('falkenborg-max')||0);
-function fromHtml(){const mx=maxPart();return `<label for="from">Start fra</label><select id="from">${PARTS.slice(0,mx+1).map((t,i)=>`<option value="${i}">Del ${i+1} · ${t}</option>`).join('')}</select>`}
+// Keep the selection across lobby redraws, including when teammates join.
+const requestedPart=Number(new URLSearchParams(location.search).get('del'));
+L.startPart=Number.isInteger(requestedPart)&&requestedPart>=1&&requestedPart<=PARTS.length?requestedPart-1:0;
+function fromHtml(){
+ return `<label for="from">Velg del</label><select id="from">${PARTS.map((t,i)=>`<option value="${i}"${i===L.startPart?' selected':''}>Del ${i+1} · ${t}</option>`).join('')}</select>
+ <div class="partnote">Du kan starte i alle deler. Tidligere spor ligger i saksmappa.</div>`
+}
 function lobbyHtml(){
  const bg=sndHtml();
  const msg=`${L.status?`<p class="stat">${esc(L.status)}</p>`:''}${L.err?`<p class="err">${esc(L.err)}</p>`:''}`;
@@ -1685,12 +1693,13 @@ function lobbyHtml(){
  if(!L.role){
   const urlCode=(new URLSearchParams(location.search).get('rom')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
   const saved=store.get('falkenborg-v4-host');const canResume=saved&&saved.code&&Date.now()-saved.t<6*3600e3;
-  return bg+`<div class="story lob"><span class="k">Nøkkelhull · Falkenborg · 1938</span><h1>Den siste julesangen</h1><p>Lille julaften blir Wilhelm funnet død. Snøen har stengt veien, og morderen er i huset. Et samarbeidsspill for 1–8 spillere, hver på sin telefon. Klokken teller opp. Et feilforsøk legger til ett minutt, et hint to. Bare varslede valg kan koste dere seieren. Lyd er valgfritt.</p>
+  return bg+`<div class="story lob"><span class="k">Nøkkelhull · Falkenborg · 1938</span><h1>Den siste julesangen</h1><p>Lille julaften blir Wilhelm funnet død. Snøen har stengt veien, og morderen er i huset. Spill alene eller sammen på 2–8 telefoner. Feil svar gir ett minutt ekstra, hint gir to. Dere får en advarsel før avgjørende valg.</p>
   <label for="nm">Navnet ditt</label><input id="nm" maxlength="18" autocomplete="nickname" value="${esc(L.name)}" placeholder="For eksempel Kari">
   ${urlCode?`<button class="go" data-a="join" data-c="${urlCode}" style="margin-top:14px">Bli med i rom ${urlCode}</button>`:''}
+  ${fromHtml()}
   <div class="row"><button class="go ${urlCode?'alt2':''}" data-a="host">Lag et rom</button><button class="go alt2" data-a="solo">Spill alene</button></div>
   <div class="row"><input id="code" maxlength="4" placeholder="Romkode" autocapitalize="characters" autocomplete="off" value=""><button class="go alt2" data-a="joincode">Bli med</button></div>
-  ${fromHtml()}${canResume?`<button class="go alt2" data-a="resume">Fortsett rommet ${esc(saved.code)}</button>`:''}${msg}</div>`}
+  ${canResume?`<button class="go alt2" data-a="resume">Fortsett rommet ${esc(saved.code)}</button>`:''}${msg}</div>`}
  if(L.role==='host')return bg+`<div class="story lob"><span class="k">Du er verten</span><h1>Rom ${esc(L.code)}</h1><div class="qrw"><div id="qr" class="qrbox"></div><div><span>De andre skanner koden med kameraet, eller åpner lenken og skriver romkoden.</span><button class="go alt2" data-a="share" style="margin-top:8px">Del lenken</button></div></div>${plist()}${msg}${fromHtml()}<button class="go" data-a="start" style="margin-top:12px" ${L.status?'disabled':''}>Start med ${S.players.length} ${S.players.length===1?'spiller':'spillere'}</button><button class="go alt2" data-a="leave">Avbryt</button></div>`;
  return bg+`<div class="story lob"><span class="k">Rom ${esc(L.code)}</span><h1>Du er med</h1>${S.players.length?plist():''}${msg}<p class="note">Venter på at verten starter spillet. Hold skjermen på.</p><button class="go alt2" data-a="leave">Gå ut</button></div>`;
 }
@@ -1773,6 +1782,7 @@ function bindDrag(){
 
 /* ---------- input ---------- */
 game.addEventListener('pointerdown',()=>{audio();mood()},{once:true});
+game.addEventListener('change',e=>{if(e.target.id==='from')L.startPart=+e.target.value});
 game.addEventListener('input',e=>{if(e.target.id==='nm'){L.name=e.target.value.trim();store.set('falkenborg-name',L.name)}if(e.target.id==='code')e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'')});
 game.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;audio();
@@ -1977,7 +1987,7 @@ function falkTry(a,by,say){
  say(nm(by)+' løste '+LOCKS[S.part].t.toLowerCase()+'.','open');
  S.sub=0;
  if(S.part===LAST)return finish(S.savedReport||S.from===9?'win':'cost');
- S.part++;store.set('falkenborg-max',Math.max(store.get('falkenborg-max')||0,S.part))
+ S.part++;
 }
 const fkGlyph={Måne:'☾',Stjerne:'★',Fugl:'➶',Krone:'♛',Nord:'↑',Øst:'→',Sør:'↓',Vest:'←',Opp:'↑',Ned:'↓'};
 function wheels(k,p){
@@ -2043,7 +2053,7 @@ function caseFile(){
   const docs=ITEMS[i].filter(d=>i<old||discovered(d.id));opened+=docs.length;
   return docs.length?'<div class="pcard fdoc"><b>'+String(i+1).padStart(2,'0')+' · '+r[0]+'</b><div class="fkrow">'+docs.map(d=>'<button class="fk" data-a="fileopen" data-id="'+i+'/'+d.id+'">'+d.t+'</button>').join('')+'</div></div>':''
  }).reverse().join('');
- return '<p class="sub">'+(opened?'Åpne et funn for å undersøke det igjen. Avsluttede rom er arkivert i sin helhet.':'Når noen åpner en rekvisitt, blir den tilgjengelig her for hele laget.')+'</p>'+html
+ return '<p class="sub">'+(opened?'Åpne et funn for å undersøke det igjen. Alle funn fra tidligere deler ligger her.':'Når noen åpner en rekvisitt, blir den tilgjengelig her for hele laget.')+'</p>'+html
 }
 function pocketWatch(){
  let ticks='';
