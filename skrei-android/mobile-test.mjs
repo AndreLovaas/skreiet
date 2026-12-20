@@ -7,6 +7,10 @@ try{
  for(const lang of ['nb','en']){
  const page=await browser.newPage({viewport:{width:360,height:640},isMobile:true,hasTouch:true});
  const errors=[];
+ page.on('dialog',async dialog=>{
+  if(dialog.type()==='confirm')await dialog.accept();
+  else{errors.push(dialog.message());await dialog.dismiss()}
+ });
  page.on('pageerror',e=>{errors.push(e.message);console.error(e)});
  page.setDefaultTimeout(9000);
  const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json'};
@@ -18,9 +22,12 @@ try{
   catch{errors.push(file);await r.abort()}
  });
  await page.goto('http://localhost/index.html?play=0');
- assert.equal(await page.title(),'Skrei');
+ assert.equal(await page.title(),'Skrei – Mysteriet i Henningsvær');
  assert.equal(await page.locator('#from').count(),0);
  await page.locator('[data-a="lang"][data-v="'+lang+'"]').tap();
+ const gameTitle=lang==='en'?'Skrei – The Henningsvær Mystery':'Skrei – Mysteriet i Henningsvær';
+ assert.equal(await page.title(),gameTitle);
+ assert.equal(await page.locator('.gameTitle').innerText(),gameTitle);
  const tap=async a=>page.locator('[data-a="'+a+'"]').first().tap();
  assert.equal(await page.locator('[data-a=solo]').textContent(),lang==='en'?'Play solo':'Spill alene');
  await tap('solo');await tap('twskip');await tap('intro');
@@ -66,6 +73,24 @@ try{
   });
   if(lang==='en')assert.equal(result[0],titles[part]);
   assert.ok(result.length>=8);
+  if(part===2||part===6){
+   await page.locator('.inv [data-a="lock"]').tap();
+   for(const width of [320,390]){
+    await page.setViewportSize({width,height:720});
+    const action=part===2?'weight':'kurs';
+    const values=part===2?[4,5,6,2]:[45,75,60];
+    for(const v of values){
+     const key=page.locator('.chips.large button[data-a="'+action+'"][data-v="'+v+'"]');
+     const box=await key.boundingBox();
+     assert.ok(box.width>=44&&box.height>=44&&box.x>=0&&box.x+box.width<=width+1);
+     await key.tap();
+     if(part===6)assert.equal(await key.getAttribute('aria-pressed'),'true');
+    }
+    if(part===2)assert.deepEqual(await page.locator('.weights button').allTextContents(),['1 · 4','2 · 5','3 · 6','4 · 2']);
+   }
+   await page.setViewportSize({width:360,height:640});
+   await tap('close');
+  }
   await page.evaluate(()=>{document.querySelector('[data-a="askleave"]').click();document.querySelector('[data-a="leave"]').click()});
  }
  assert.deepEqual(errors,[]);

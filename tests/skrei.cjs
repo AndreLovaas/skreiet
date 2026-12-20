@@ -16,15 +16,15 @@ function load(memory=new Map(),query='',native=false){
  // Exercise the actual rules and sheet generators without running canvas animations.
  vm.runInNewContext(fs.readFileSync('skrei-en.js','utf8'),ctx);
  vm.runInNewContext('{'+source.replace('function mountScene(key,part,dark,hs){','function mountScene(key,part,dark,hs){return {html:"",hs};')
-  .replace(/\}\s*$/, 'globalThis.api={get state(){return S},L,apply,dispatch,solo,leave,host,join,fromHtml,joinUrl,sheetBody,ITEMS,lobbyHtml,STORY,OUTRO,FLUKT,HINTS,PARTS,LOCKS,LOCKN,solved,canStart,resumeSolo,savedSolo,switchLanguage,tr,decodedWords};}'),ctx,{filename:'index.html'});
- return {api:ctx.api,ui,el,getPeer:()=>peer};
+  .replace(/\}\s*$/, 'globalThis.api={get state(){return S},L,apply,dispatch,solo,leave,host,join,fromHtml,joinUrl,sheetBody,ITEMS,lobbyHtml,STORY,OUTRO,FLUKT,HINTS,PARTS,LOCKS,LOCKN,solved,canStart,resumeSolo,savedSolo,switchLanguage,tr,decodedWords,nextBoatMove,lightOn,tideHeight,savedRoom,hostPid};}'),ctx,{filename:'index.html'});
+ return {api:ctx.api,ui,el,getPeer:()=>peer,win:ctx.window};
 }
 const first=[8,4,3,1],route=[[0,4,4,1],[1,1,2],[2,2,0],[3,5,4],[5,3,4],[6,1,1],[7,0,4],[10,4,0],[0,4,2,1],[0,4,2,0],[0,5,2,1],[10,4,4],[0,4,3,0],[0,3,3,0],[2,3,0],[8,5,2],[6,3,1],[1,1,0],[9,3,2],[4,2,1],[0,0,3,0],[0,0,2,1],[0,0,0,1],[1,1,2],[0,0,0,0],[0,1,0,0],[4,2,2],[0,2,0,1]];
 function play(language){
  const memory=new Map([['skreiet-max','10']]);
  for(const query of ['','?play=1','?app=1','?play=0&from=10']){
   const {api:g,ui}=load(memory,query);
-  assert.match(ui.innerHTML,/<h1>Skrei<\/h1>/);assert.doesNotMatch(ui.innerHTML,/<option/);
+  assert.match(ui.innerHTML,/<h1 class="gameTitle">Skrei – Mysteriet i Henningsvær<\/h1>/);assert.doesNotMatch(ui.innerHTML,/<option/);
   g.apply({t:'start',from:9},0);assert.equal(g.state.phase,'lobby');
  }
  let g=load(memory).api;
@@ -90,7 +90,7 @@ function pair(hostMemory){
  assert.equal(h.tr('Havna'),'Havna');assert.equal(c.tr('Havna'),'The harbour');
  assert.equal(h.joinUrl(),'https://andrelovaas.github.io/skreiet/index.html?rom=ABCD');
  c.dispatch({t:'start',from:0});assert.equal(h.state.phase,'lobby');
- return {h,c};
+ return {h,c,a,b,x,y};
 }
 {
  const {h,c}=pair(new Map());h.dispatch({t:'start',from:9});assert.equal(h.state.phase,'lobby');
@@ -113,3 +113,48 @@ console.log('PASS · simulert vert og gjest på ulike språk, låst start, felle
  for(let n=0;n<45;n++){g.dispatch({t:'try'});assert.match(ui.innerHTML,/class="toast/);g.L.seen=g.state.feed.length}
  assert.equal(g.state.part,0);
 }
+{
+ const g=load(memory).api;g.L.selected=4;g.solo();
+ console.time('boat');let count=0;
+ while(g.state.bk[0].join()!=='2,0,1'&&count<40){const moves=g.nextBoatMove(g.state.bk);let step=moves.next();while(!step.done)step=moves.next();const a=step.value;assert.ok(a);g.dispatch(a);count++}
+ console.timeEnd('boat');assert.equal(count,28);
+}
+{
+ const m=new Map(),{api:g,win}=load(m);
+ g.solo();g.dispatch({t:'notes',v:'Behold meg'});g.leave();
+ win.confirm=()=>false;g.solo();assert.equal(g.state.phase,'lobby');
+ assert.equal(g.savedSolo().game.notes,'Behold meg');
+ win.confirm=()=>true;g.solo();assert.equal(g.savedSolo().game.notes,'');
+ for(const [hours,height] of [[4+21/60,2.8],[10.6,.7],[16+49/60,3],[23+2/60,.5]])assert.ok(Math.abs(g.tideHeight(hours)-height)<.001);
+ assert.equal(g.lightOn(2,0),true);assert.equal(g.lightOn(2,.25),false);
+ assert.equal(g.lightOn(3,.25),true);
+}
+{
+ const {h,c,b,y}=pair(memory);h.dispatch({t:'start',from:9});
+ h.dispatch({t:'notes',v:'A'});c.dispatch({t:'notes',v:'B'});
+ assert.equal(h.state.teamNotes.join(),'A,B');assert.equal(c.state.teamNotes.join(),'A,B');
+ y.emit('close');assert.equal(c.L.role,'client');
+ b.getPeer().emit('error',{type:'peer-unavailable'});assert.equal(c.L.role,'host');
+ b.getPeer().emit('open');assert.equal(c.savedRoom().S.part,9);assert.equal(c.canStart(9),false);
+}
+{
+ const {h,c,b,y}=pair(new Map());h.dispatch({t:'start',from:0});
+ y.emit('close');b.getPeer().emit('error',{type:'peer-unavailable'});
+ c.host('ABCD',true,2);b.getPeer().emit('error',{type:'unavailable-id'});
+ assert.equal(c.L.role,'client');assert.equal(c.hostPid(),h.L.pid);
+}
+{
+ const {h,x}=pair(new Map());x.emit('close');h.dispatch({t:'start',from:0});
+ assert.equal(h.state.n,1);assert.equal(h.state.players.length,1);
+}
+{
+ const g=load(memory).api;g.L.selected=1;g.solo();g.switchLanguage('en');
+ g.state.pad='FLYTTXASSENOMNATTA';assert.match(g.sheetBody('@pad'),/Check letter 6/);
+ g.dispatch({t:'correct',i:5,old:'X',v:'K'});assert.match(g.sheetBody('@pad'),/Move the crate at night/);
+ g.leave();g.L.selected=7;g.solo();g.L.books.buraA=true;g.state.su[0]=1;
+ assert.doesNotMatch(g.sheetBody('@lock'),/Incorrect sum/);g.state.su[6]=2;
+ assert.match(g.sheetBody('@lock'),/Incorrect sum in cage A/);
+ assert.match(g.sheetBody('@lock'),/>F \?</);g.state.su[6]=4;
+ assert.doesNotMatch(g.sheetBody('@lock'),/Incorrect sum/);
+}
+console.log('PASS · omstart, tidevann, morseblink, vertsskifte, notater, retting og bursummer');

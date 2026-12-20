@@ -1,4 +1,4 @@
-# Skrei
+# Skrei – Mysteriet i Henningsvær
 
 [Spill på norsk eller engelsk](https://andrelovaas.github.io/skreiet/index.html)
 
@@ -6,9 +6,9 @@ Et samarbeidsspill for 1–5 personer i Lofoten i mars 1962. Spillet har 10 dele
 
 - Velg språk på forsiden. Hver spiller kan velge sitt språk. Du kan bytte underveis via husknappen og deretter velge å bli i spillet.
 - Velg **Spill alene**, eller la én spiller velge **Lag et rom**. De andre skanner QR-koden eller skriver inn romkoden. Verten starter spillet. Hold vertens telefon våken og spillet åpent.
-- Alle kan undersøke sporene i bildet og på oppgavelinja. Laget deler låser, notater og hint.
+- Alle kan undersøke sporene i bildet og på oppgavelinja. Laget deler låser og hint. Hver spiller skriver i sitt eget felt. Alle kan lese hverandres notater.
 - Første gang starter du i Havna. Hver del du løser åpner den neste. En hake markerer deler du har fullført på enheten. Verten velger hvor laget starter.
-- Bruk **Fortsett alene** for å hente det lagrede spillet. Lagringen er lokal i nettleseren eller appen. Den flyttes ikke automatisk mellom enheter.
+- Bruk **Fortsett alene** for å hente det lagrede spillet. Ved omspill av en tidligere del beholder du den opprinnelige lagringen. Start på nytt i samme del krever bekreftelse. Lagringen er lokal i nettleseren eller appen. Den flyttes ikke automatisk mellom enheter.
 - Den gamle versjonen registrerte bare høyeste besøkte del. Den verdien gir ingen nye opplåsinger.
 
 ## Utvikling
