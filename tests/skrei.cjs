@@ -1,0 +1,106 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('index.html','utf8').match(/<script>\s*\{([\s\S]+?)<\/script>/)[1];
+const noop=()=>{},node={querySelector:()=>null,querySelectorAll:()=>[],addEventListener:noop,classList:{remove:noop},style:{setProperty:noop}};
+class Events{
+ on(k,f){this[k]=f}
+ emit(k,x){this[k]?.(k==='data'?structuredClone(x):x)}
+}
+function load(memory=new Map(),query='',native=false){
+ let peer;
+ const ui={},el={ui,game:node,sbx:{firstElementChild:{querySelector:()=>null}}};
+ const ctx={document:{...node,documentElement:node,getElementById:id=>el[id]||null},
+ window:{Capacitor:{isNativePlatform:()=>native},addEventListener:noop},URLSearchParams,performance,location:{search:query,origin:'https://example.org',pathname:'/test/'},history:{replaceState:noop},
+ localStorage:{getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)},
+ setTimeout:noop,clearTimeout:noop,setInterval:noop,clearInterval:noop,requestAnimationFrame:noop,
+ Peer:class extends Events{constructor(){super();peer=this}connect(){return this.channel}destroy(){}}};
+ // Exercise the actual rules and sheet generators without running canvas animations.
+ vm.runInNewContext(fs.readFileSync('skrei-en.js','utf8'),ctx);
+ vm.runInNewContext('{'+source.replace('function mountScene(key,part,dark,hs){','function mountScene(key,part,dark,hs){return {html:"",hs};')
+  .replace(/\}\s*$/, 'globalThis.api={get state(){return S},L,apply,dispatch,solo,leave,host,join,fromHtml,joinUrl,sheetBody,ITEMS,lobbyHtml,STORY,OUTRO,FLUKT,HINTS,PARTS,LOCKS,LOCKN,solved,canStart,resumeSolo,savedSolo,switchLanguage,tr,decodedWords};}'),ctx,{filename:'index.html'});
+ return {api:ctx.api,ui,el,getPeer:()=>peer};
+}
+const first=[6,2,5,1],route=[[0,4,4,1],[1,1,2],[2,2,0],[3,5,4],[5,3,4],[6,1,1],[7,0,4],[10,4,0],[0,4,2,1],[0,4,2,0],[0,5,2,1],[10,4,4],[0,4,3,0],[0,3,3,0],[2,3,0],[8,5,2],[6,3,1],[1,1,0],[9,3,2],[4,2,1],[0,0,3,0],[0,0,2,1],[0,0,0,1],[1,1,2],[0,0,0,0],[0,1,0,0],[4,2,2],[0,2,0,1]];
+function play(language){
+ const memory=new Map([['skreiet-max','10']]);
+ for(const query of ['','?play=1','?app=1','?play=0&from=10']){
+  const {api:g,ui}=load(memory,query);
+  assert.match(ui.innerHTML,/<h1>Skrei<\/h1>/);assert.doesNotMatch(ui.innerHTML,/<option/);
+  g.apply({t:'start',from:10},0);assert.equal(g.state.phase,'lobby');
+ }
+ let g=load(memory).api;
+ g.switchLanguage(language);
+ if(language==='en'){
+  for(const v of [g.STORY,g.OUTRO,g.HINTS,g.FLUKT].flat(4)){
+   if(!['Akershus','Vestfjorden','Bodø','CORONA'].includes(v))assert.notEqual(g.tr(v),v,v);
+  }
+  assert.match(g.decodedWords('FLYTTKASSEN'),/Move the crate/);
+  assert.doesNotMatch(g.decodedWords('FLYTT'),/crate/);
+ }
+ g.solo();g.dispatch({t:'try'});assert.equal(g.solved.size,0);assert.equal(g.state.wrong,1);
+ g.dispatch({t:'notes',v:'Min ledetråd'});g.leave();
+ g=load(memory).api;g.resumeSolo();assert.equal(g.state.notes,'Min ledetråd');
+ assert.equal(g.tr('Havna'),language==='en'?'The harbour':'Havna');
+ const act=(t,v,more)=>g.dispatch({t,v,...more});
+ let sheets=0;
+ for(let p=0;p<11;p++){
+  assert.equal(g.state.part,p);assert.equal(g.solved.size,p);assert.equal(g.canStart(p+1),false);
+  for(const id of [...g.ITEMS[p].map(x=>x.id),'@lock','@case','@hint','@pad']){
+   const body=g.sheetBody(id);assert.ok(body?.length>10,id);sheets++;
+  }
+  switch(p){
+   case 0:first.forEach(v=>act('l1',v));break;
+   case 1:['square','para_r','para_r','tri_f'].forEach(v=>act('l2',v));break;
+   case 2:[2,5,4,6].forEach((v,j)=>act('vd',v,{j}));break;
+   case 3:[1,6,5,2].forEach((v,j)=>{for(let i=0;i<v;i++)act('tu',null,{j,d:1})});break;
+   case 4:
+    for(const [k,x,y,v] of route)act(k===0&&g.state.bk[0][2]!==v?'bt':'bk',v,{k,x,y});
+    assert.equal(g.state.bkm,28);break;
+   case 5:act('lei',1);act('lfy','Flatøy');break;
+   case 6:act('kurs',50);act('dist',18);break;
+   case 7:[...'452163136254513426624315245631361542'].forEach((n,i)=>act('su',+n,{i}));break;
+   case 8:act('ku',7);[3,9,5,8].forEach(n=>act('kc',n));break;
+   case 9:[...'··· ––– ·–·· ·–'].forEach(n=>act('mo',n));break;
+   case 10:[4,2,1,2].forEach((v,j)=>act('ac',v,{j}));break;
+  }
+  act('try');assert.equal(g.solved.has(p),true,'Del '+(p+1));
+  if(p<10){
+   g.leave();g=load(memory).api;assert.equal(g.fromHtml().match(/<option/g).length,p+2);
+   if(p===1){g.L.selected=0;g.solo();assert.equal(g.state.part,0);g.leave();assert.equal(g.savedSolo().game.part,2)}
+   g.resumeSolo();
+  }
+ }
+ assert.equal(g.state.phase,'won');assert.equal(g.savedSolo(),null);
+ assert.equal(load(memory).api.solved.size,11);act('again');assert.equal(g.state.part,0);
+ console.log('PASS · '+language+' · 11 deler, '+sheets+' oppgavevisninger, alenelagring og delvalg');
+ g.leave();g.L.selected=4;g.solo();
+ for(const [k,x,y,v] of route.slice(0,23))act(k===0&&g.state.bk[0][2]!==v?'bt':'bk',v,{k,x,y});
+ act('try');assert.equal(g.state.bk[0][2],1);assert.equal(g.state.part,4);
+ return memory;
+}
+const memory=play('nb');play('en');
+function pair(hostMemory){
+ const a=load(hostMemory,'',true),b=load(),h=a.api,c=b.api;
+ c.switchLanguage('en');h.host('ABCD',false);c.join('ABCD');
+ const x=new Events(),y=new Events();
+ x.send=d=>y.emit('data',d);y.send=d=>x.emit('data',d);
+ a.getPeer().emit('connection',x);b.getPeer().channel=y;b.getPeer().emit('open');
+ y.emit('open');x.open=y.open=true;a.getPeer().emit('open');
+ assert.equal(h.state.players.length,2);assert.equal(c.state.players.length,2);
+ assert.equal(h.tr('Havna'),'Havna');assert.equal(c.tr('Havna'),'The harbour');
+ assert.equal(h.joinUrl(),'https://andrelovaas.github.io/skreiet/index.html?rom=ABCD');
+ c.dispatch({t:'start',from:0});assert.equal(h.state.phase,'lobby');
+ return {h,c};
+}
+{
+ const {h,c}=pair(new Map());h.dispatch({t:'start',from:10});assert.equal(h.state.phase,'lobby');
+ h.dispatch({t:'start',from:0});first.forEach(v=>c.dispatch({t:'l1',v}));c.dispatch({t:'try'});
+ for(const x of [h,c]){assert.equal(x.state.part,1);assert.equal(x.solved.size,1);assert.equal(x.canStart(2),false)}
+ c.dispatch({t:'again'});assert.equal(h.state.part,1);
+}
+{
+ const {h,c}=pair(memory);h.dispatch({t:'start',from:10});assert.equal(c.solved.size,0);
+ [4,2,1,2].forEach((v,j)=>h.dispatch({t:'ac',j,v}));h.dispatch({t:'try'});
+ assert.equal(c.solved.size,1);assert.equal(c.solved.has(10),true);assert.equal(c.canStart(9),false);
+ h.dispatch({t:'again'});assert.equal(c.L.intro,-1);
+}
+console.log('PASS · simulert vert og gjest på ulike språk, låst start, felles løsning, siste del og QR-lenke');

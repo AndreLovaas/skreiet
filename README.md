@@ -1,17 +1,20 @@
-# Skreiet
+# Skrei
 
-Et samarbeids-escape room for 1–5 spillere, hver på sin egen telefon. Lofoten, mars 1962. Omtrent 60 minutter.
+[Spill på norsk eller engelsk](https://andrelovaas.github.io/skreiet/index.html)
 
-## Slik spiller dere
+Et samarbeidsspill for 1–5 personer i Lofoten i mars 1962. Spillet har 11 deler på omtrent 20 minutter hver.
 
-1. Én person (verten) åpner spillet og trykker **Lag et rom**.
-2. De andre skanner QR-koden med kameraet, eller åpner spillet og skriver romkoden.
-3. Verten trykker **Start**. Gjenstandene deles ut på spillerne, så dere må snakke sammen.
+- Velg språk på forsiden. Hver spiller kan velge sitt språk. Du kan bytte underveis via husknappen og deretter velge å bli i spillet.
+- Velg **Spill alene**, eller la én spiller velge **Lag et rom**. De andre skanner QR-koden eller skriver inn romkoden. Verten starter spillet. Hold vertens telefon våken og spillet åpent.
+- Alle kan undersøke sporene i bildet og på oppgavelinja. Laget deler låser, notater og hint.
+- Første gang starter du i Havna. Hver løst del åpner den neste. En hake markerer deler du har fullført på enheten. Verten velger hvor laget starter.
+- Bruk **Fortsett alene** for å hente det lagrede spillet. Lagringen er lokal i nettleseren eller appen. Den flyttes ikke automatisk mellom enheter.
+- Den gamle versjonen registrerte bare høyeste besøkte del. Den verdien gir ingen nye opplåsinger.
 
-Verten sin telefon holder spillet, så den må ha skjermen på og spillet åpent til dere er ferdige. Fungerer best når alle er på samme wifi.
+## Utvikling
 
-## Teknisk
+Rotmappen inneholder Skrei. De andre spillene har egne mapper. Nettspillet bruker HTML og JavaScript uten byggesteg. Telefonene kobles sammen med WebRTC via PeerJS. Mappen vendor inneholder PeerJS og qrcodejs.
 
-- Ren HTML og JavaScript, ingen byggesteg.
-- Telefonene kobles direkte med WebRTC via [PeerJS](https://peerjs.com) (gratis offentlig meglingstjener, ingen konto).
-- `vendor/` har PeerJS 1.5.4 (MIT) og qrcodejs 1.0.0 (MIT).
+Kjør `node tests/skrei.cjs` fra rotmappen for å teste de 11 delene på norsk og engelsk, lagring og simulert flerspiller. Testfilen inneholder løsningene.
+
+[Android-utgaven](skrei-android/README.md)

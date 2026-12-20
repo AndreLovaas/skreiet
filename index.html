@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Skreien</title>
+<title>Skrei</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600;700&family=Special+Elite&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -213,7 +213,13 @@ textarea{width:100%;font:16px/1.4 Inter;border:1px solid #c9bb9f;border-radius:1
 @media(min-width:700px) and (min-height:700px){.game{height:min(900px,calc(100dvh - 40px));margin-top:20px;border-radius:36px;box-shadow:0 0 0 10px #05070f,0 0 0 12px #2a3358,0 40px 60px -30px #000}}
 .hud{padding-top:max(14px,env(safe-area-inset-top))}
 .inv{padding-bottom:max(10px,env(safe-area-inset-bottom));height:auto;min-height:104px}
-.lob{overflow-y:auto;justify-content:flex-end;background:linear-gradient(#05091400 0,#050914bb 40%,#050914f5 62%)}
+.lob>*{flex-shrink:0}.lob>:first-child{margin-top:auto}
+.lob .route{font-size:14px;color:var(--frost);margin:12px 0 3px}
+.lob .row>*{margin-top:0}
+.langs{display:flex;gap:3px;padding:3px;position:absolute;top:max(14px,env(safe-area-inset-top));left:16px;z-index:18;background:#0b1124e8;border-radius:24px;border:1px solid #ffffff45}
+.ask .langs{position:static;background:#192645;width:fit-content;margin:12px auto 0;color:#fff}.langs button{font:600 14px system-ui;border:0;padding:0 13px;height:38px;border-radius:20px;background:none;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--frost);color:#0b1124}
+.lob{overflow-y:auto;justify-content:flex-start;padding:72px 22px max(22px,env(safe-area-inset-bottom));background:linear-gradient(#05091400 0,#050914bb 40%,#050914f5 62%)}
 .lob input{width:100%;height:50px;border-radius:12px;border:1px solid var(--line);background:#121a33;color:var(--ink);font:16px Inter;padding:0 14px}
 .lob label{display:block;font-size:14px;color:var(--mute);margin:10px 0 6px}
 .row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1}
@@ -248,6 +254,7 @@ svg.drawn{filter:brightness(.62) saturate(.65) contrast(1.05)}
 <div class="game" id="game"></div>
 <script src="vendor/peerjs.min.js"></script>
 <script src="vendor/qrcode.min.js"></script>
+<script src="skrei-en.js"></script>
 <script>
 {
 
@@ -353,8 +360,8 @@ const realMorse=mi=>realGroups(mi).map(w=>w.join(' ')).join(' / ');
 const mrOk=mi=>heardN(mi)>=totalL(mi);
 const onCount=()=>S.players.filter(p=>p.on).length;
 const canWrite=(i,mi)=>onCount()<=1||(S.wr||{})[mi]===i;
-function mxHtml(mi,typed){const t=mxClean(typed),G=srcGroups(mi);if(!G.length)return `<span class="sub" style="font:13px Inter">Ingenting mottatt ennå. Spill av meldingen.</span>`;let g=0;return G.map(w=>`<span class="mxw">${w.map(code=>{const k=g++;return k<t.length?`<span class="mxs"><b>${t[k]}</b><i>${code}</i></span>`:`<span class="mxr">${code}</span>`}).join('')}</span>`).join('<span class="mxsep">/</span>')}
-function fillMx(){document.querySelectorAll('.mxd[data-mi]').forEach(d=>{const mi=+d.dataset.mi,inp=$('mxi'+mi),foc=document.activeElement===inp;const v=foc?inp.value:((S.mx||{})[mi]||'');if(inp&&!foc&&inp.value!==v)inp.value=v;const h=mxHtml(mi,v);if(d._h!==h){d.innerHTML=h;d._h=h}})}
+function mxHtml(mi,typed){const t=mxClean(typed),G=srcGroups(mi);if(!G.length)return `<span class="sub" style="font:13px Inter">${tr('Ingenting mottatt ennå. Spill av meldingen.')}</span>`;let g=0;return G.map(w=>`<span class="mxw">${w.map(code=>{const k=g++;return k<t.length?`<span class="mxs"><b>${t[k]}</b><i>${code}</i></span>`:`<span class="mxr">${code}</span>`}).join('')}</span>`).join('<span class="mxsep">/</span>')}
+function fillMx(){document.querySelectorAll('.mxd[data-mi]').forEach(d=>{const mi=+d.dataset.mi,inp=$('mxi'+mi),foc=document.activeElement===inp;const v=foc?inp.value:((S.mx||{})[mi]||'');if(inp&&!foc&&inp.value!==v)inp.value=v;const h=mxHtml(mi,v)+(lang==='en'?'<p class="sub">Norwegian radio terms · PEIL = take bearings, SNU = turn back, TIL = to.</p>':'');if(d._h!==h){d.innerHTML=h;d._h=h}})}
 let mxT={};document.addEventListener('input',e=>{const t=e.target;if(!t.classList||!t.classList.contains('mxi'))return;const mi=+t.dataset.mi,v=mxClean(t.value);if(t.value!==v)t.value=v;fillMx();clearTimeout(mxT[mi]);mxT[mi]=setTimeout(()=>dispatch({t:'mx',k:mi,v}),350)});
 /* local morse playback */
 const MP={mi:null,state:'stop',off:0,t0:0,nodes:[],dur:0,timer:0};
@@ -689,7 +696,7 @@ function view(id){
  case 'kart5':return `<p class="sub">Utsnitt av havnekartet · dybder ved laveste fjære</p><svg viewBox="0 0 300 220" style="width:100%;display:block;border-radius:8px;background:#e9e2cc"><path d="M0 0 H300 V40 Q260 60 230 50 L215 70 L190 52 Q150 40 120 58 L95 52 Q60 60 30 45 L0 55Z" fill="#cdbb8f" stroke="#8a7448"/><path d="M0 220 V150 Q40 160 70 140 L120 160 Q170 150 200 165 L240 145 Q270 150 300 140 V220Z" fill="#cdbb8f" stroke="#8a7448"/><path d="M100 150 L160 150" stroke="#555" stroke-width="7"/><text x="130" y="175" text-anchor="middle" font-size="9" fill="#5a4a32" font-family="Inter">Moloen</text>${[[40,100,'#f4f1e0','Vestløpet','1,2 m'],[150,100,'#e0322a','Mololøpet','4,5 m'],[255,100,'#2fbf6a','Østløpet','3,8 m']].map(([x,y,c,n,d])=>`<circle cx="${x}" cy="${y-28}" r="5" fill="${c}" stroke="#333"/><text x="${x}" y="${y}" text-anchor="middle" font-size="11" font-family="Oswald" fill="#24406b">${n}</text><text x="${x}" y="${y+15}" text-anchor="middle" font-size="12" font-family="Special Elite" fill="#9b2b22">${d}</text>`).join('')}</svg><p class="sub">Dybdene gjelder ved laveste fjære. Ved flo er det opptil 3 meter mer.</p>`;
  case 'kalle':return `<p>Gamle-Kalle står bøyd over motoren og banner lavt.</p><p class="ty">«Lyra stikker 1,6 meter, og hun er tung med alle tre om bord. Klokka er ti på ti. Om en time er det fjære, og da står det nesten ikke vann noe sted.»</p><p class="ty">«Styr dere. Jeg holder motoren i gang. Og hør ikke for mye på radioen.»</p>`;
  case 'radio':return `<p class="sub">Den gamle radioen knitrer. Noen snakker på kanalen fiskerne bruker.</p><p class="ty">«Havørn til land, over. Vi ligger i mololøpet med lyskasteren på. De slipper ikke forbi her. Over.»</p><p class="ty">«Land til Havørn. Oppfattet. Vi har folk på kaia.»</p>`;
- case 'lys6':return `<p class="sub">Kalle har slukket alle lys om bord. Dere stirrer ut i mørket. Lysene er merket A til D, så dere kan snakke om dem. Se på dem en stund.</p>${lysSvg()}<p style="font:600 15px Oswald;margin:12px 0 4px">Lys C, notert mens dere ser på det</p><div class="mxd" id="sgd">${sigHtml()}</div><p class="sub" style="margin-top:8px">Hver gang du åpner utsikten, begynner du å se på lys C fra starten.</p>`;
+ case 'lys6':return `<p class="sub">Kalle har slukket alle lys om bord. Dere stirrer ut i mørket. Lysene er merket A til D, så dere kan snakke om dem. Se på dem en stund.</p>${lysSvg()}<p style="font:600 15px Oswald;margin:12px 0 4px">Lys C, notert mens dere ser på det</p><div class="mxd" id="sgd">${sigHtml()}</div><p class="sub" style="margin-top:8px">Hver gang du åpner utsikten, begynner du å se på lys C fra starten.</p>${lang==='en'?'<p class="sub">Norwegian signal terms · NORD = north, SØR = south, MIDT = middle, VOKT = guard, FRI = clear.</p>':''}`;
  case 'fyrliste':return `<p class="sub">Fyrliste for Lofoten, 1961. Alle lysene er hvite. Fyrene kjennes igjen på hvordan de blinker.</p><table class="log"><thead><tr><th>Fyr</th><th>Kjennetegn</th></tr></thead><tbody>${[['Gåsvær','Ett blink hvert 5. sekund'],['Flatøy','Tre raske blink, så mørkt. Gjentas hvert 10. sekund'],['Kvalvika','Lyser, men slukker kort én gang hvert 8. sekund'],['Hellandsund','Like lenge lys som mørke, 2 sekunder av hvert']].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>`;
  case 'leier':return `<p class="sub">Kalles eget kart over leiene gjennom skjærene, tegnet med blyant på baksiden av en sjøkartbit.</p><svg viewBox="0 0 320 210" style="width:100%;display:block;border-radius:8px;background:#e9e2cc"><g fill="#6d6250" opacity=".85"><path d="M20 30q30-12 50 4t20 26-30 8-40-14z"/><path d="M120 90q24-14 46 0t10 26-36 6-20-32z"/><path d="M220 40q30-8 46 8t0 30-40 0-6-38z"/><path d="M230 140q30-10 48 6t-6 26-40-2-2-30z"/><path d="M40 140q24-8 40 8t-8 26-34-6 2-28z"/></g><g fill="none" stroke="#24406b" stroke-width="2" stroke-dasharray="6 4"><path d="M160 205 C150 160 110 110 90 60"/><path d="M160 205 C175 150 190 110 205 70"/><path d="M160 205 C190 175 220 140 255 115"/></g><g font-family="Caveat,cursive" font-size="17" fill="#23306b"><text x="72" y="140">Nordleia</text><text x="186" y="128">Midtleia</text><text x="226" y="172">Sørleia</text></g><g font-family="Inter" font-size="9" fill="#3a2f22"><circle cx="90" cy="48" r="4" fill="#c9a86a"/><text x="98" y="46">Gåsvær</text><circle cx="205" cy="58" r="4" fill="#c9a86a"/><text x="212" y="54">Flatøy</text><circle cx="268" cy="104" r="4" fill="#c9a86a"/><text x="276" y="100">Kvalvika</text></g><text x="150" y="200" font-family="Inter" font-size="9" fill="#3a2f22">Lyra</text></svg><p class="hw" style="font-size:19px;margin-top:8px">Hver lei har sitt fyr ved innløpet. Styr etter det. – K.</p>`;
  case 'kalle6b':return `<p>Kalle står ved rorkulten med lua trukket ned. Han snakker lavt, som om «Havørn» kunne høre ham.</p><p class="ty">«Vi finner bare inn i en lei der vi ser fyret ved innløpet. Uten fyr går vi rett på et skjær.»</p><p class="ty">«Et fyr står stille. Et lys som flytter seg, er en båt. Og et lys som blinker uten system, er noen som snakker.»</p>`;
@@ -724,7 +731,7 @@ const scopeSvg=()=>`<svg class="scope" id="scope" viewBox="0 0 300 300"><defs><c
 function scopeT(){const z=scopeCfg().z,c=L.scope[S.part]||(L.scope[S.part]={...scopeCfg().c});return `translate(${150-c.x*z} ${150-c.y*z}) scale(${z})`}
 function owns(id){const k=ITEMS[S.part].findIndex(x=>x.id===id);return k>=0&&owner(S.part,k)===L.me}
 const padMini=()=>`<p style="font:600 15px Oswald;margin:0 0 4px">Fra kodehjulet</p>${padBox(true)}<div style="height:12px"></div>`;
-function padBox(ctl){const t=S.pad||'';return `<div class="pad"><div class="pt2">${t?`<span style="white-space:pre-wrap">${esc(t)}</span>`:'<span class="sub">Tom. Bokstaver du trykker på hjulet havner her, hos alle.</span>'}</div>${ctl?`<div class="wb"><button data-a="pd" data-v=" ">Mellomrom</button><button data-a="pd" data-v="bs" aria-label="Slett siste bokstav">⌫</button><button data-a="pd" data-v="clr">Tøm</button></div>`:''}</div>`}
+function padBox(ctl){const t=S.pad||'';return `<div class="pad">${decodedWords(t)}<div class="pt2">${t?`<span translate="no" style="white-space:pre-wrap">${esc(t)}</span>`:'<span class="sub">Tom. Bokstaver du trykker på hjulet havner her, hos alle.</span>'}</div>${ctl?`<div class="wb"><button data-a="pd" data-v=" ">Mellomrom</button><button data-a="pd" data-v="bs" aria-label="Slett siste bokstav">⌫</button><button data-a="pd" data-v="clr">Tøm</button></div>`:''}</div>`}
 function wheelSvg(){const cx=150,cy=150;let s=`<circle cx="${cx}" cy="${cy}" r="146" fill="#f6efe0" stroke="#5a4a32" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="112" fill="none" stroke="#7a6a50"/>`;
  AL.split('').forEach((c,i)=>{const a=i*360/29,hit=S.hit===i;s+=`<g transform="rotate(${a} ${cx} ${cy})" data-a="wl" data-x="${i}" style="cursor:pointer"><circle cx="${cx}" cy="${cy-129}" r="13" fill="${hit?'#1d2a52':'#000'}" opacity="${hit?1:0}"/><text x="${cx}" y="${cy-124}" text-anchor="middle" font-family="Special Elite" font-size="15" fill="${hit?'#fff':'#2a2219'}">${c}</text></g>`});
  s+=`<g id="inner" transform="rotate(${S.wheel*360/29} ${cx} ${cy})"><circle cx="${cx}" cy="${cy}" r="108" fill="#ebe0c4" stroke="#5a4a32" stroke-width="1.5"/>`;
@@ -751,10 +758,117 @@ function hintView(){const p=S.part,h=S.hints[p];return `<p class="sub">Hint dele
 
 /* ---------- state ---------- */
 const fresh=()=>({players:[],n:1,phase:'lobby',part:0,t0:0,tEnd:0,pen:0,hints:PARTS.map(()=>0),wrong:0,feed:[],l1:[],l2:[],l3:[0,0,0,0],l4:[0,0,0,0],bk:bk0(),bkm:0,ch:null,kurs:null,dist:null,su:Array(36).fill(0),ku:null,kc:'',mo:'',ac:[null,null,null,null],from:0,wheel:0,pad:'',notes:'',hit:null,trial:{Skrei:1,Sei:1,Lange:1,Brosme:1}});
-let S=fresh();window.__t={get I(){return ITEMS},get S(){return S},get L(){return L},dispatch:a=>dispatch(a),render:()=>render()};
+let S=fresh();
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const L={me:0,sheet:null,intro:-1,seen:0,snd:0,scope:{},sound:store.get('skreiet-snd')!=='0',vol:.9,role:null,code:'',status:'',err:'',name:store.get('skreiet-name')||'',pid:store.get('skreiet-pid')||Math.random().toString(36).slice(2,10),skew:0,dragging:false,pending:false};
 store.set('skreiet-pid',L.pid);
+// Old skreiet-max recorded visits, even from the freely selectable menu.
+const progressKey='skrei-solved-v1',soloKey='skrei-solo-v1';
+const validPart=p=>Number.isInteger(p)&&p>=0&&p<=LAST;
+const solved=new Set([store.get(progressKey)].flat().filter(validPart));
+function credit(p){
+ if(!validPart(p)||solved.has(p))return;
+ for(const q of [store.get(progressKey)].flat().filter(validPart))solved.add(q);
+ solved.add(p);store.set(progressKey,[...solved]);
+}
+const canStart=p=>validPart(p)&&(p===0||solved.has(p)||solved.has(p-1));
+function selected(){return canStart(L.selected)?L.selected:Math.max(0,PARTS.findIndex((_,i)=>!solved.has(i)))}
+function resetView(){
+ mpStop();Object.assign(L,{intro:-1,hl:{},sgl:0,lt:false,fl:0,flS:0,out:0,sheet:null,twk:null,ask:null,
+  seen:0,snd:0,ctab:0,scope:{},suSel:null,sentLook:undefined,lastPart:null,dragging:false,pending:false});
+}
+function savedSolo(){
+ const x=store.get(soloKey),g=x&&x.game;
+ return g&&g.phase==='play'&&canStart(g.part)&&g.from<=g.part&&g.n===1&&g.players?.[0]?.pid===L.pid&&
+  Array.isArray(g.hints)&&g.hints.length===PARTS.length&&Number.isFinite(x.elapsed)?x:null;
+}
+function saveSolo(){
+ if(L.role!=='solo')return;
+ const old=savedSolo();
+ if(old&&old.game.part>S.part)return;
+ if(S.phase==='won'){store.del(soloKey);return}
+ if(S.phase!=='play')return;
+ store.set(soloKey,{game:S,elapsed:Math.max(0,Date.now()-S.t0),intro:L.intro,out:L.out,fl:L.fl});
+}
+function resumeSolo(){
+ const x=savedSolo();if(!x)return;
+ resetView();S=x.game;S.t0=Date.now()-x.elapsed;
+ Object.assign(L,{role:'solo',me:0,skew:0,intro:x.intro,out:x.out,fl:x.fl,snd:S.feed.length,seen:S.feed.length});
+ changed();
+}
+function savedRoom(){
+ const x=store.get('skreiet-host'),g=x&&x.S;
+ return x&&/^[A-Z]{4}$/.test(x.code)&&Date.now()-x.t<6*3600e3&&g&&g.phase!=='won'&&
+  g.players?.some(p=>p.pid===L.pid)&&canStart(g.part)?x:null;
+}
+
+// Translation is local to this display. Never translate room messages on the wire.
+let lang=store.get('skrei-language')==='en'&&window.SKREI_EN?'en':'nb';
+function switchLanguage(code){
+ if(code!=='nb'&&code!=='en')return;
+ const room=$('code')?.value;
+ lang=code;store.set('skrei-language',lang);document.documentElement.lang=lang;
+ L.twk=null;const old=game.querySelector('.sheet');if(old)old._html=null;
+ render();if(room&&$('code'))$('code').value=room;
+}
+function languages(){
+ return '<div class="langs" role="group" aria-label="Språk / Language">'+['nb','en'].map(k=>
+  '<button type="button" data-a="lang" data-v="'+k+'" lang="'+k+'" aria-pressed="'+(lang===k)+'">'+(k==='nb'?'Norsk':'English')+'</button>').join('')+'</div>';
+}
+function tr(value){
+ if(lang!=='en'||!value)return value;
+ const k=value.replaceAll('\u00ad','').trim(),en=window.SKREI_EN;
+ if(Object.prototype.hasOwnProperty.call(en,k))return en[k];
+ if(k.length<2)return value;
+ const chapter=k.match(/^Del (\d+) · (.+?)( ✓)?$/);
+ if(chapter)return 'Part '+chapter[1]+' · '+tr(chapter[2])+(chapter[3]||'');
+ if(k.startsWith('Hint · '))return 'Hints · '+tr(k.slice(7));
+ if(k.startsWith('Styr inn ')){const [route,light]=k.slice(9).split(' etter ');return 'Take the '+tr(route).toLowerCase()+' towards '+light}
+ return k.replace(/^\(vert\)/,'(host)').replace(/^· deg/,'· you').replace(/^Start fra · (\d+) av (\d+) fullført$/,'Start from · $1 of $2 complete')
+  .replace(/^Fortsett alene · Del /,'Resume solo · Part ').replace(/^Fortsett rommet /,'Resume room ')
+  .replace(/^Bli med i rom /,'Join room ').replace(/^Rom ([A-Z]{4})$/,'Room $1')
+  .replace(/^Start med (\d+) spillere?$/,(_,n)=>'Start with '+n+(n==='1'?' player':' players'))
+  .replace(/^Kobler til rom /,'Joining room ').replace(/^Fant ikke rommet (.+?)\. Sjekk koden, og at verten har spillet åpent\.$/,'Room $1 not found. Check the code and make sure the host has the game open.')
+  .replace(/^Nettverksfeil \((.+)\)\. Prøver igjen…$/,'Network error ($1). Retrying…').replace(/^Feil: /,'Error: ')
+  .replace(/^Verten er borte\. (.+) tar over…$/,'Host disconnected. $1 is taking over…')
+  .replace(/^Du er vert\. (.*) tar over som vert, og resten av laget spiller videre\.$/,'$1 will take over as host and the team can keep playing.')
+  .replace(/^Spiller (\d+)/,'Player $1').replace(' (vert)',' (host)').replace(' · deg',' · you').replace(' (deg)',' (you)').replace(' · rom ',' · room ').replace(/^· rom /,'· room ')
+  .replace(/^Spilletid /,'Time played ').replace(/^Hint brukt: (\d+)\. Feil forsøk: (\d+)\.$/,'Hints used: $1. Wrong attempts: $2.')
+  .replace(/^Vis hint /,'Show hint ').replace(/^Trekk: /,'Moves: ').replace(/^Kurs /,'Course ').replace(' nm mot Bodø',' nm to Bodø')
+  .replace(/^Avstand: (\d+) nautiske mil$/,'Distance: $1 nautical miles').replace(/^(\d+),(\d+) m$/,'$1.$2 m')
+  .replace(/^Kodelåsen på kupé /,'Lock on compartment ').replace(/^Åpne kupé /,'Open compartment ')
+  .replace(/^se[r] også$/,'also viewing').replace(/ skriver oversettelsen\.$/,' is transcribing.')
+  .replace(/ åpnet hint (\d+)\.$/,' revealed hint $1.').replace(/ åpnet .+\.$/,' solved the lock.')
+  .replace(/ la båtene tilbake\.$/,' reset the boats.').replace(/ har tatt over som vert\.$/,' is now hosting.')
+  .replace(/ prøvde låsen\. Feil, minus 1 minutt\.$/,' tried the lock. Incorrect. One minute lost.');
+}
+function translateUi(root){
+ if(lang!=='en'||!document.createTreeWalker)return;
+ const walker=document.createTreeWalker(root,4);
+ for(let n=walker.nextNode();n;n=walker.nextNode()){
+  const s=n.nodeValue.trim();if(!s||n.parentElement.closest('textarea,[translate="no"],.langs'))continue;
+  const t=tr(s);if(s!==t)n.nodeValue=n.nodeValue.replace(s,()=>t);
+ }
+ for(const el of root.querySelectorAll('[aria-label],[placeholder],[title],[data-n]')){
+  for(const a of ['aria-label','placeholder','title','data-n'])if(el.hasAttribute(a)){
+   const v=el.getAttribute(a);el.setAttribute(a,tr(v).replace(/^nr\. /,'No. '));
+  }
+ }
+}
+// Norwegian signals remain identical across phones. Supply English as the crew works.
+function decodedWords(input){
+ if(lang!=='en')return '';
+ const letters=input.replace(/\s/g,'');
+ const words={FLYTT:'Move',KASSEN:'the crate',OM:'at',NATTA:'night',FØRST:'first',TIL:'to',SALTET:'the salt',SÅ:'then',BÅTENE:'the boats',OPP:'up',PÅ:'to',GARNLOFTET:'the net loft',SIST:'finally',LOSJIET:'the lodgings'};
+ let i=0;const out=[];
+ for(const w of PLAIN.split(' ')){
+  if(letters.slice(i,i+w.length)!==w)break;
+  out.push(words[w]);i+=w.length;
+ }
+ return out.length?'<p class="sub" lang="en">'+out.join(' ')+'</p>':'';
+}
+document.documentElement.lang=lang;
+
 const owner=(p,k)=>(k+p)%S.n;
 const budget=()=>1200*(Math.max(S.part,2)+1-(S.from||0));
 function left(){if(!S.t0)return budget();const now=S.tEnd||(Date.now()+L.skew);return Math.max(0,budget()-Math.floor((now-S.t0)/1000)-S.pen)}
@@ -764,9 +878,13 @@ const nm=i=>(S.players[i]&&S.players[i].name)||('Spiller '+(i+1));
 
 /* ---------- game rules (run by the host) ---------- */
 function apply(a,by){
+ if(!a||typeof a.t!=='string')return;
+ if(a.t==='start'){if(S.phase!=='lobby'||by!==L.me||!canStart(a.from))return}
+ else if(a.t==='again'){if(S.phase!=='won'||by!==L.me)return}
+ else if(S.phase!=='play')return;
  const say=(t,k)=>S.feed.push({by,t,k:k||''});
  switch(a.t){
- case 'start':S.n=Math.max(1,S.players.length);S.phase='play';S.t0=Date.now();S.part=S.from=Math.max(0,Math.min(maxPart(),a.from|0));break;
+ case 'start':S.n=Math.max(1,S.players.length);S.phase='play';S.t0=Date.now();S.part=S.from=a.from;break;
  case 'hint':if(S.hints[S.part]<3){S.hints[S.part]++;S.pen+=120;say(`${nm(by)} åpnet hint ${S.hints[S.part]}.`)}break;
  case 'wh':S.wheel=((a.v%29)+29)%29;S.hit=null;break;
  case 'wl':S.hit=a.x;S.pad=(S.pad||'')+AL[((a.x-S.wheel)%29+29)%29];break;
@@ -785,7 +903,7 @@ function apply(a,by){
  case 'l1':{const j=[0,1,2,3].find(j=>S.l1[j]==null);if(j!=null)S.l1[j]=a.v;break}
  case 'l2':{const j=[0,1,2,3].find(j=>!S.l2[j]);if(j!=null)S.l2[j]=a.v;break}
  case 'lx':if(S.part===0)S.l1[a.j]=null;else S.l2[a.j]=null;break;
- case 'bk':{if(S.part===4&&bkPath(a.k,a.x,a.y)){S.bk[a.k]=a.k?[a.x,a.y]:[a.x,a.y,S.bk[0][2]];S.bkm++}break}
+ case 'bk':{if(S.part===4&&Number.isInteger(a.k)&&BK0[a.k]&&[a.x,a.y].every(v=>Number.isInteger(v)&&v>=0&&v<6)&&bkPath(a.k,a.x,a.y)){S.bk[a.k]=a.k?[a.x,a.y]:[a.x,a.y,S.bk[0][2]];S.bkm++}break}
  case 'bt':{if(S.part===4&&bkTurns().some(c=>c[0]===a.x&&c[1]===a.y&&c[2]===a.v)){S.bk[0]=[a.x,a.y,a.v];S.bkm++}break}
  case 'bkr':S.bk=bk0();S.bkm=0;say(`${nm(by)} la båtene tilbake.`);break;
  case 'kurs':S.kurs=((a.v|0)%360+360)%360;break;
@@ -797,8 +915,8 @@ function apply(a,by){
  case 'ac':S.ac[a.j]=a.v|0;break;
  case 'vd':S.l3[a.j]=Math.max(0,Math.min(9,a.v|0));break;
  case 'tu':{const T=S.part===3?S.l4:S.l3;T[a.j]=(T[a.j]+a.d+10)%10;break}
- case 'try':{const got=[S.l1,S.l2,S.l3,S.l4][S.part];const ok=S.part===4?(S.bk[0][0]===2&&S.bk[0][1]===0&&S.bk[0][2]===1):S.part===5?(S.lei===1&&S.lf==='Flatøy'):S.part===6?(S.kurs===50&&S.dist===18):S.part===7?S.su.every((v,i)=>v===KS.sol[i/6|0][i%6]):S.part===8?(S.ku===7&&S.kc==='3958'):S.part===9?S.mo.replace(/ +/g,' ').trim()===MO_ANS:S.part===10?[4,2,1,2].every((v,j)=>S.ac[j]===v):ANS[S.part].every((v,j)=>got[j]===v);if(S.part===4&&!ok&&S.bk[0][1]!==0)break;if(ok){say(`${nm(by)} åpnet ${LOCKS[S.part].t.toLowerCase()}.`,'open');if(S.part===LAST){S.phase='won';S.tEnd=Date.now()}else S.part++;store.set('skreiet-max',Math.max(store.get('skreiet-max')||0,S.part))}else{S.wrong++;S.pen+=60;say(S.part===5?(S.lei===2?'Lyskasteren til «Havørn» står rett inn i Sørleia. Kalle snur i siste liten. Minus 1 minutt.':S.lei===0?'Dere finner ikke fyret ved Nordleia. Lyra skraper mot et skjær, og Kalle bakker ut. Minus 1 minutt.':'Riktig lei, men feil fyr. Dere havner nesten på grunn. Minus 1 minutt.'):S.part===6?'Kalle rister på hodet: «Den kursen setter oss på skjæret.» Minus 1 minutt.':S.part===7?'Låsen sitter. Noen tall er feil. Minus 1 minutt.':S.part===8?(S.ku!==7?'Feil dør. Kupeen er tom, og konduktøren ser rart på dere. Minus 1 minutt.':'Døra er riktig, men koden er feil. Minus 1 minutt.'):S.part===9?'Telegrafen tier. Oslo svarer ikke. Minus 1 minutt.':S.part===10?'Etterretningsoffiseren rister på hodet. «Det holder ikke.» Minus 1 minutt.':S.part===4?(S.bk[0][0]===0?`Lyra tar nedi grunnen i vestløpet. Kalle bakker ut. Minus 1 minutt.`:`Lyskasteren til «Havørn» treffer dere i østløpet. Kalle snur. Minus 1 minutt.`):`${nm(by)} prøvde låsen. Feil, minus 1 minutt.`,'wrong');if(S.part===4){S.bk[0]=[S.bk[0][0],1];if(!bkFree(0,S.bk[0][0],1))S.bk=BK0.map(b=>[b[0],b[1]])}if(S.part<2)[S.l1,S.l2][S.part].length=0}break}
- case 'again':{const p=S.players,f=S.from;S=fresh();S.players=p;S.n=Math.max(1,p.length);S.phase='play';S.t0=Date.now();S.part=S.from=f||0;break}
+ case 'try':{const got=[S.l1,S.l2,S.l3,S.l4][S.part];const ok=S.part===4?(S.bk[0][0]===2&&S.bk[0][1]===0&&S.bk[0][2]===1):S.part===5?(S.lei===1&&S.lf==='Flatøy'):S.part===6?(S.kurs===50&&S.dist===18):S.part===7?S.su.every((v,i)=>v===KS.sol[i/6|0][i%6]):S.part===8?(S.ku===7&&S.kc==='3958'):S.part===9?S.mo.replace(/ +/g,' ').trim()===MO_ANS:S.part===10?[4,2,1,2].every((v,j)=>S.ac[j]===v):ANS[S.part].every((v,j)=>got[j]===v);if(S.part===4&&!ok&&S.bk[0][1]!==0)break;if(ok){credit(S.part);say(`${nm(by)} åpnet ${LOCKS[S.part].t.toLowerCase()}.`,'open');if(S.part===LAST){S.phase='won';S.tEnd=Date.now()}else S.part++}else{S.wrong++;S.pen+=60;say(S.part===5?(S.lei===2?'Lyskasteren til «Havørn» står rett inn i Sørleia. Kalle snur i siste liten. Minus 1 minutt.':S.lei===0?'Dere finner ikke fyret ved Nordleia. Lyra skraper mot et skjær, og Kalle bakker ut. Minus 1 minutt.':'Riktig lei, men feil fyr. Dere havner nesten på grunn. Minus 1 minutt.'):S.part===6?'Kalle rister på hodet: «Den kursen setter oss på skjæret.» Minus 1 minutt.':S.part===7?'Låsen sitter. Noen tall er feil. Minus 1 minutt.':S.part===8?(S.ku!==7?'Feil dør. Kupeen er tom, og konduktøren ser rart på dere. Minus 1 minutt.':'Døra er riktig, men koden er feil. Minus 1 minutt.'):S.part===9?'Telegrafen tier. Oslo svarer ikke. Minus 1 minutt.':S.part===10?'Etterretningsoffiseren rister på hodet. «Det holder ikke.» Minus 1 minutt.':S.part===4?(S.bk[0][0]===0?`Lyra tar nedi grunnen i vestløpet. Kalle bakker ut. Minus 1 minutt.`:`Lyskasteren til «Havørn» treffer dere i østløpet. Kalle snur. Minus 1 minutt.`):`${nm(by)} prøvde låsen. Feil, minus 1 minutt.`,'wrong');if(S.part===4){S.bk[0]=[S.bk[0][0],1,1];if(!bkFree(0,S.bk[0][0],1))S.bk=bk0()}if(S.part<2)[S.l1,S.l2][S.part].length=0}break}
+ case 'again':{const p=S.players,f=canStart(S.from)?S.from:0,h=S.host;resetView();S=fresh();S.host=h;S.players=p;S.n=Math.max(1,p.length);S.phase='play';S.t0=Date.now();S.part=S.from=f||0;break}
  }
  if(S.feed.length>40)S.feed=S.feed.slice(-40);
 }
@@ -808,11 +926,12 @@ let peer=null,conn=null;const conns=new Set();
 const PREFIX='skreiet-v1-';const PO=window.PEER_OPTS||{debug:0};
 const newCode=()=>Array.from({length:4},()=>'ABCDEFGHJKLMNPRSTUVWXYZ'[Math.floor(Math.random()*23)]).join('');
 function dispatch(a){
- if(L.role==='client'){if(conn&&conn.open)conn.send({type:'act',a});else{L.err='Ikke koblet til verten ennå.';render()}return}
- apply(a,L.me);if(a.t==='mx'&&!L.dragging){broadcast();return}changed();broadcast();
+ if(L.role==='client'){if(conn&&conn.open)conn.send({type:'act',a,part:S.part});else{L.err='Ikke koblet til verten ennå.';render()}return}
+ apply(a,L.me);if(a.t==='mx'&&!L.dragging){saveSolo();broadcast();return}changed();broadcast();
 }
 function broadcast(){if(L.role!=='host')return;const msg={type:'state',S,now:Date.now()};conns.forEach(c=>{if(c.open)try{c.send(msg)}catch(e){}});store.set('skreiet-host',{code:L.code,S,t:Date.now()})}
 function changed(){
+ saveSolo();
  for(let k=L.snd;k<S.feed.length;k++){if(S.feed[k].k==='open')sfxOpen();if(S.feed[k].k==='wrong')sfxWrong()}
  L.snd=S.feed.length;mood();
  if(L.dragging){L.pending=true;return}render();
@@ -820,27 +939,28 @@ function changed(){
 const hostPid=()=>S.host||(S.players[0]&&S.players[0].pid);
 function host(code,resume,tries){
  L.role='host';L.code=code;L.status=L.takeover?'Du tar over som vert…':'Oppretter rommet…';L.err='';
- if(!resume){S=fresh();S.players=[{pid:L.pid,name:L.name||'Spiller 1',on:true}]}
+ if(!resume){resetView();L.skew=0;S=fresh();S.players=[{pid:L.pid,name:L.name||tr('Spiller 1'),on:true}]}
  S.host=L.pid;L.me=Math.max(0,S.players.findIndex(p=>p.pid===L.pid));render();
  if(peer)try{peer.destroy()}catch(e){}
  peer=new Peer(PREFIX+code.toLowerCase(),PO);
- peer.on('open',()=>{L.status='';if(L.takeover){L.takeover=false;if(S.phase!=='lobby')S.feed.push({by:L.me,t:`${nm(L.me)} har tatt over som vert.`,k:''})}broadcast();changed()});
+ peer.on('open',()=>{if(pk!==peer||L.role!=='host')return;L.status='';if(L.takeover){L.takeover=false;if(S.phase!=='lobby')S.feed.push({by:L.me,t:`${nm(L.me)} har tatt over som vert.`,k:''})}broadcast();changed()});
  peer.on('connection',c=>{
   c.on('data',d=>{
-   if(!d||typeof d!=='object')return;
+   if(pk!==peer||L.role!=='host'||!d||typeof d!=='object')return;
    if(d.type==='hello'){
     let i=S.players.findIndex(p=>p.pid===d.pid);
     if(i<0){if(S.phase!=='lobby'){c.send({type:'refuse',why:'Spillet har allerede startet.'});return}if(S.players.length>=5){c.send({type:'refuse',why:'Rommet er fullt (5 spillere).'});return}S.players.push({pid:String(d.pid).slice(0,20),name:String(d.name||'').slice(0,18)||('Spiller '+(S.players.length+1)),on:true});i=S.players.length-1}
     else{S.players[i].on=true;if(d.name)S.players[i].name=String(d.name).slice(0,18)}
     c.pid=S.players[i].pid;conns.add(c);changed();broadcast();return}
-   if(d.type==='act'&&c.pid){const i=S.players.findIndex(p=>p.pid===c.pid);if(i>=0){apply(d.a,i);changed();broadcast()}}
+   if(d.type==='act'&&c.pid&&d.a&&d.a.t!=='start'&&d.a.t!=='again'&&(d.part==null||d.part===S.part)){const i=S.players.findIndex(p=>p.pid===c.pid);if(i>=0){apply(d.a,i);changed();broadcast()}}
   });
-  c.on('close',()=>{conns.delete(c);const p=S.players.find(p=>p.pid===c.pid);if(p&&![...conns].some(x=>x.pid===c.pid)){p.on=false;changed();broadcast()}});
+  c.on('close',()=>{conns.delete(c);if(pk!==peer||L.role!=='host')return;const p=S.players.find(p=>p.pid===c.pid);if(p&&![...conns].some(x=>x.pid===c.pid)){p.on=false;changed();broadcast()}});
  });
  const pk=peer;peer.on('disconnected',()=>{if(pk!==peer||L.role!=='host'||L.takeover||L.status)return;L.status='Mistet kontakt med tjeneren. Prøver igjen…';render();setTimeout(()=>{if(pk===peer)try{peer.reconnect()}catch(e){}},1500)});
  peer.on('error',e=>{
-  if(e.type==='unavailable-id'){if(resume){if((tries||0)>=2&&(!L.takeover||L.takeRank>0)){L.takeover=false;join(code,true);return}L.status=L.takeover?'Du tar over som vert. Venter på at rommet blir ledig…':'Rommet frigjøres. Prøver igjen om litt…';render();setTimeout(()=>{if(L.role==='host')host(code,true,(tries||0)+1)},3000)}else host(newCode(),false);return}
-  if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'){L.status='Får ikke kontakt med nettet. Prøver igjen…';render();setTimeout(()=>{try{peer.reconnect()}catch(x){host(code,true)}},3000);return}
+  if(pk!==peer||L.role!=='host')return;
+  if(e.type==='unavailable-id'){if(resume){if((tries||0)>=2&&(!L.takeover||L.takeRank>0)){L.takeover=false;join(code,true);return}L.status=L.takeover?'Du tar over som vert. Venter på at rommet blir ledig…':'Rommet frigjøres. Prøver igjen om litt…';render();setTimeout(()=>{if(pk===peer&&L.role==='host')host(code,true,(tries||0)+1)},3000)}else host(newCode(),false);return}
+  if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'){L.status='Får ikke kontakt med nettet. Prøver igjen…';render();setTimeout(()=>{if(pk!==peer||L.role!=='host')return;try{peer.reconnect()}catch(x){host(code,true)}},3000);return}
   if(e.type!=='peer-unavailable'){L.err='Feil: '+e.type;render()}
  });
 }
@@ -854,25 +974,31 @@ function lostHost(){
  if(Date.now()-L.lostT>=rank*40000){L.lostT=0;const old=S.players.find(p=>p.pid===hp);if(old)old.on=false;S.players.forEach(p=>{if(p.pid!==L.pid)p.on=false});clearTimeout(retryT);const oc=conn;conn=null;if(oc)try{oc.close()}catch(e){}L.takeover=true;L.takeRank=rank;host(L.code,true);return true}
  L.status=`Verten er borte. ${esc(cand[0].name)} tar over…`;render();return false}
 function join(code,keep){
- L.role='client';L.code=code.toUpperCase();L.status='Kobler til rom '+L.code+'…';L.err='';L.lostT=0;if(!keep)S=fresh();render();
+ L.role='client';L.code=code.toUpperCase();L.status='Kobler til rom '+L.code+'…';L.err='';L.lostT=0;if(!keep){resetView();S=fresh()}render();
  history.replaceState(null,'','?rom='+L.code);
  const go=()=>{
+  if(L.role!=='client'||pk!==peer)return;
   if(conn)try{conn.close()}catch(e){}
   conn=peer.connect(PREFIX+L.code.toLowerCase(),{reliable:true});
   const c0=conn,to=setTimeout(()=>{if(c0===conn&&!c0.open&&L.role==='client'){if(S.players.length){if(!lostHost()){clearTimeout(retryT);retryT=setTimeout(go,3000)}}else{L.status='';L.err='Fant ikke rommet '+L.code+'. Sjekk koden, og at verten har spillet åpent.';render()}}},8000);
-  conn.on('open',()=>{clearTimeout(to);L.status='';L.err='';L.lostT=0;conn.send({type:'hello',pid:L.pid,name:L.name})});
-  conn.on('data',d=>{if(!d)return;if(d.type==='state'){const first=!S.players.length;S=d.S;L.skew=d.now-Date.now();L.me=Math.max(0,S.players.findIndex(p=>p.pid===L.pid));if(first){L.snd=S.feed.length;L.seen=S.feed.length}changed()}if(d.type==='refuse'){L.err=d.why;L.status='';render()}if(d.type==='bye'){try{conn.close()}catch(e){}}});
+  conn.on('open',()=>{clearTimeout(to);if(c0!==conn||L.role!=='client')return;L.status='';L.err='';L.lostT=0;conn.send({type:'hello',pid:L.pid,name:L.name})});
+  conn.on('data',d=>{if(!d||c0!==conn||L.role!=='client')return;if(d.type==='state'){
+   const first=!S.players.length,g=d.S;
+   if(!first&&S.phase==='play'&&g.t0===S.t0&&
+     ((g.phase==='play'&&g.part===S.part+1)||(S.part===LAST&&g.phase==='won')))credit(S.part);
+   if(S.phase==='won'&&g.phase==='play')resetView();
+   S=g;L.skew=d.now-Date.now();L.me=Math.max(0,S.players.findIndex(p=>p.pid===L.pid));if(first){L.snd=S.feed.length;L.seen=S.feed.length}changed()}if(d.type==='refuse'){L.err=d.why;L.status='';render()}if(d.type==='bye'){try{conn.close()}catch(e){}}});
   conn.on('close',()=>{if(L.role!=='client'||c0!==conn)return;if(S.players.length&&lostHost())return;if(!L.lostT)L.status='Mistet kontakt med verten. Prøver igjen…';render();clearTimeout(retryT);retryT=setTimeout(go,S.players.length?1500:3000)});
  };
  if(peer)try{peer.destroy()}catch(e){}
- peer=new Peer(PO);
+ peer=new Peer(PO);const pk=peer;
  peer.on('open',go);
- peer.on('error',e=>{if(L.role!=='client')return;if(e.type==='peer-unavailable'){if(S.players.length){if(!lostHost()){clearTimeout(retryT);retryT=setTimeout(go,2000)}return}L.status='';L.err='Fant ikke rommet '+L.code+'. Sjekk koden, og at verten har spillet åpent.';render();clearTimeout(retryT);retryT=setTimeout(go,4000);return}L.status='Nettverksfeil ('+e.type+'). Prøver igjen…';render()});
- peer.on('disconnected',()=>{setTimeout(()=>{try{peer.reconnect()}catch(e){}},1500)});
+ peer.on('error',e=>{if(pk!==peer||L.role!=='client')return;if(e.type==='peer-unavailable'){if(S.players.length){if(!lostHost()){clearTimeout(retryT);retryT=setTimeout(go,2000)}return}L.status='';L.err='Fant ikke rommet '+L.code+'. Sjekk koden, og at verten har spillet åpent.';render();clearTimeout(retryT);retryT=setTimeout(go,4000);return}L.status='Nettverksfeil ('+e.type+'). Prøver igjen…';render()});
+ peer.on('disconnected',()=>{setTimeout(()=>{if(pk!==peer||L.role!=='client')return;try{peer.reconnect()}catch(e){}},1500)});
 }
-const fromSel=()=>{const e=$('from');return e?+e.value:0};
-function solo(){const fr=fromSel();L.role='solo';L.me=0;S=fresh();S.players=[{pid:L.pid,name:L.name||'Deg',on:true}];apply({t:'start',from:fr},0);L.intro=-1;L.out=0;L.fl=0;L.twk=null;changed()}
-function leave(){L.sentLook=undefined;L.ask=null;L.takeover=false;clearTimeout(retryT);if(L.role==='host')conns.forEach(c=>{try{c.send({type:'bye'})}catch(e){}});const pr=peer;peer=null;if(pr)setTimeout(()=>{try{pr.destroy()}catch(e){}},300);conn=null;conns.clear();if(L.role==='host')store.del('skreiet-host');L.role=null;L.code='';L.err='';L.status='';S=fresh();L.sheet=null;L.intro=-1;L.out=0;L.fl=0;L.twk=null;history.replaceState(null,'',location.pathname);render()}
+const fromSel=()=>{const e=$('from');return e?Number(e.value):selected()};
+function solo(){const fr=fromSel();if(!canStart(fr))return;resetView();L.skew=0;L.role='solo';L.me=0;S=fresh();S.players=[{pid:L.pid,name:L.name||tr('Deg'),on:true}];apply({t:'start',from:fr},0);L.intro=-1;L.out=0;L.fl=0;L.twk=null;changed()}
+function leave(){saveSolo();resetView();L.skew=0;L.selected=null;L.sentLook=undefined;L.ask=null;L.takeover=false;clearTimeout(retryT);if(L.role==='host')conns.forEach(c=>{try{c.send({type:'bye'})}catch(e){}});const pr=peer;peer=null;if(pr)setTimeout(()=>{try{pr.destroy()}catch(e){}},300);conn=null;conns.clear();if(L.role==='host')store.del('skreiet-host');L.role=null;L.code='';L.err='';L.status='';S=fresh();L.sheet=null;L.intro=-1;L.out=0;L.fl=0;L.twk=null;history.replaceState(null,'',location.pathname);render()}
 
 /* ---------- photo scenes + atmosphere ---------- */
 function sceneHtml(key,part,dark){
@@ -952,40 +1078,44 @@ function caseView(){const P=S.phase==='won'?PARTS.length:S.part,tb=L.ctab||0;
   <g font-family="Special Elite" font-size="12" fill="#2a2219">${CASEM.map((m,k)=>k>cur?`<circle cx="${m[1]}" cy="${m[2]}" r="3.5" fill="#6b5a40" opacity=".35"/>`:`<circle cx="${m[1]}" cy="${m[2]}" r="${k===cur?6:4}" fill="${k===cur?'#a3302a':'#6b5a40'}"/><text x="${m[1]+(m[1]>140?-8:8)}" y="${m[2]+(k?4:24)}" text-anchor="${m[1]>140?'end':'start'}">${m[0]}${k<cur?' ✓':''}</text>`).join('')}</g></svg></div><p class="cs-cap">Stedene dere har vært, står på kartet. Resten av ruten viser seg underveis.</p>`}
  return `<div class="cs">${tabs}${h}</div>`}
 function padView(){return `<p class="sub">Notatblokka er felles. Alle på laget ser det samme.</p>${S.part===1?`<p style="font:600 15px Oswald;margin:4px 0">Fra kodehjulet</p>${padBox(true)}`:''}<p style="font:600 15px Oswald;margin:14px 0 4px">Notater</p><textarea id="notes" rows="6" placeholder="Skriv det dere finner ut her">${esc(S.notes||'')}</textarea>${S.players.length>1?`<p style="font:600 15px Oswald;margin:14px 0 4px">Hvem ser på hva</p>${S.players.map((p,j)=>{const id=(S.look||{})[j],it=id&&ITEMS[S.part].find(x=>x.id===id),w=j===L.me?'Notatblokk':!p.on?'borte':id==='@lock'?'Låsen':id==='@pad'?'Notatblokk':id==='@case'?'Saksmappa':id==='@hint'?'Hint':it?it.t:'Scenen';return `<div class="chk"><span><span class="dot" style="background:${PC[j]}"></span> ${esc(nm(j))}${j===L.me?' (deg)':''}</span><span>${w}</span></div>`}).join('')}`:''}`}
-function render(){if(S.phase==='play'&&S.part>(store.get('skreiet-max')||0))store.set('skreiet-max',S.part);
+function render(){
  const ae0=document.activeElement,mf=ae0&&ae0.classList&&ae0.classList.contains('mxi')?{id:ae0.id,v:ae0.value,s:ae0.selectionStart,e:ae0.selectionEnd}:null;
  const na=document.activeElement&&document.activeElement.id==='notes'?document.activeElement:null,nv=na?{v:na.value,s:na.selectionStart,e:na.selectionEnd}:null;
  const sb0=game.querySelector('.sb'),keep=sb0?{id:L.sheet,y:sb0.scrollTop}:null,tt0=game.querySelector('.tt'),ttx=tt0?tt0.scrollLeft:0;
  renderInner();
  if(mf){const el=$(mf.id);if(el){if(document.activeElement!==el){el.value=mf.v;el.focus({preventScroll:true});try{el.setSelectionRange(mf.s,mf.e)}catch(e){}}fillMx()}}
  const sb1=game.querySelector('.sb');if(sb1&&keep&&keep.id===L.sheet)sb1.scrollTop=keep.y;hsRestore();const tt1=game.querySelector('.tt');if(tt1)tt1.scrollLeft=ttx;
- const nb=$('notes');if(nb){if(nv){nb.value=nv.v;nb.focus();try{nb.setSelectionRange(nv.s,nv.e)}catch(e){}}let nt=0;nb.oninput=e=>{clearTimeout(nt);const v=e.target.value;nt=setTimeout(()=>dispatch({t:'notes',v}),400)}}
+ const nb=$('notes');if(nb){if(nv){nb.value=nv.v;nb.focus();try{nb.setSelectionRange(nv.s,nv.e)}catch(e){}}let nt=0;nb.oninput=e=>{clearTimeout(nt);const v=e.target.value;if(L.role==='solo'){S.notes=v.slice(0,4000);saveSolo();return}const room=L.code;nt=setTimeout(()=>{if(room===L.code)dispatch({t:'notes',v})},400)}}
  const q=$('qr');if(q&&window.QRCode){q.innerHTML='';try{new QRCode(q,{text:joinUrl(),width:148,height:148,colorDark:'#0b1124',colorLight:'#ffffff'})}catch(e){}}
 }
-const joinUrl=()=>location.origin+location.pathname+'?rom='+L.code;
+const nativeApp=!!window.Capacitor?.isNativePlatform?.();
+const joinUrl=()=>(nativeApp?'https://andrelovaas.github.io/skreiet/index.html':location.origin+location.pathname)+'?rom='+L.code;
 function sndHtml(){return `<button class="ib lobsnd" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button>`}
-/* Google Play version: open it with ?play=1 once, then parts unlock only after they are solved on this phone */
-const PLAYMODE=(()=>{const q=/[?&]play=1/.test(location.search);if(q)store.set('skreiet-play',1);return q||store.get('skreiet-play')===1})();
-const maxPart=()=>PLAYMODE?Math.min(LAST,store.get('skreiet-max')||0):LAST;
-function fromHtml(){const mx=maxPart();return `<label for="from">Start fra</label><select id="from">${PARTS.slice(0,mx+1).map((t,i)=>`<option value="${i}">Del ${i+1} · ${t}</option>`).join('')}</select>`}
+function fromHtml(){
+ const open=PARTS.map((_,i)=>i).filter(canStart);
+ if(open.length===1)return '<p class="route">Del 1 av '+PARTS.length+' · Havna</p>';
+ return `<label for="from">Start fra · ${solved.size} av ${PARTS.length} fullført</label><select id="from">${open.map(i=>`<option value="${i}" ${i===selected()?'selected':''}>Del ${i+1} · ${PARTS[i]}${solved.has(i)?' ✓':''}</option>`).join('')}</select>`;
+}
 function lobbyHtml(){
- const bg=sndHtml();
+ const bg=sndHtml()+languages();
  const msg=`${L.status?`<p class="stat">${esc(L.status)}</p>`:''}${L.err?`<p class="err">${esc(L.err)}</p>`:''}`;
- const plist=()=>S.players.map((p,i)=>`<div class="pl"><span class="dot" style="background:${PC[i]}"></span>${esc(p.name)}${p.pid===hostPid()?' (vert)':''}${p.pid===L.pid?' · deg':''}<span class="on ${p.on?'':'off'}">${p.on?'tilkoblet':'borte'}</span></div>`).join('');
+ const plist=()=>S.players.map((p,i)=>`<div class="pl"><span class="dot" style="background:${PC[i]}"></span><span translate="no">${esc(p.name)}</span>${p.pid===hostPid()?' (vert)':''}${p.pid===L.pid?' · deg':''}<span class="on ${p.on?'':'off'}">${p.on?'tilkoblet':'borte'}</span></div>`).join('');
  if(!L.role){
   const urlCode=(new URLSearchParams(location.search).get('rom')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
-  const saved=store.get('skreiet-host');const canResume=saved&&saved.code&&Date.now()-saved.t<6*3600e3;
-  return bg+`<div class="story lob"><span class="k">Nøkkelhull · Lofoten 1962</span><h1>Skreien</h1><p>Et samarbeidsspill for 1–5 spillere, hver på sin telefon. Hver del tar omtrent 20 minutter. Ha lyden på.</p>
+  const saved=savedRoom(),single=savedSolo();
+  return bg+`<div class="story lob"><span class="k">Northern Lights Mysteries · Lofoten 1962</span><h1>Skrei</h1><p>Spill alene eller sammen på 1–5 telefoner. Hver del tar omtrent 20 minutter.</p>
   <label for="nm">Navnet ditt</label><input id="nm" maxlength="18" autocomplete="nickname" value="${esc(L.name)}" placeholder="For eksempel Kari">
   ${urlCode?`<button class="go" data-a="join" data-c="${urlCode}" style="margin-top:14px">Bli med i rom ${urlCode}</button>`:''}
+  ${single?`<button class="go alt2" data-a="continue">Fortsett alene · Del ${single.game.part+1}</button>`:''}
+  ${fromHtml()}
   <div class="row"><button class="go ${urlCode?'alt2':''}" data-a="host">Lag et rom</button><button class="go alt2" data-a="solo">Spill alene</button></div>
   <div class="row"><input id="code" maxlength="4" placeholder="Romkode" autocapitalize="characters" autocomplete="off" value=""><button class="go alt2" data-a="joincode">Bli med</button></div>
-  ${fromHtml()}${canResume?`<button class="go alt2" data-a="resume">Fortsett rommet ${esc(saved.code)}</button>`:''}${msg}</div>`}
+  ${saved?`<button class="go alt2" data-a="resume">Fortsett rommet ${esc(saved.code)}</button>`:''}${msg}</div>`}
  if(L.role==='host')return bg+`<div class="story lob"><span class="k">Du er verten</span><h1>Rom ${esc(L.code)}</h1><div class="qrw"><div id="qr" class="qrbox"></div><div><span>De andre skanner koden med kameraet, eller åpner lenken og skriver romkoden.</span><button class="go alt2" data-a="share" style="margin-top:8px">Del lenken</button></div></div>${plist()}${msg}${fromHtml()}<button class="go" data-a="start" style="margin-top:12px" ${L.status?'disabled':''}>Start med ${S.players.length} ${S.players.length===1?'spiller':'spillere'}</button><button class="go alt2" data-a="leave">Avbryt</button></div>`;
  return bg+`<div class="story lob"><span class="k">Rom ${esc(L.code)}</span><h1>Du er med</h1>${S.players.length?plist():''}${msg}<p class="note">Venter på at verten starter spillet. Hold skjermen på.</p><button class="go alt2" data-a="leave">Gå ut</button></div>`;
 }
 function renderInner(){
- if(S.phase==='lobby'||!L.role){mountScene('lobby',0,false,'');$('ui').innerHTML=lobbyHtml();return}
+ if(S.phase==='lobby'||!L.role){mountScene('lobby',0,false,'');$('ui').innerHTML=lobbyHtml();translateUi($('ui'));return}
  const i=L.me,l=left(),done=S.phase==='won';
  if(L.lastPart!==S.part){L.lastPart=S.part;L.sheet=null;game.classList.remove('peek')}
  const K=done||SCN[S.part]?1024/390:1;
@@ -1001,12 +1131,13 @@ function renderInner(){
  const oldSheet=game.querySelector('.sheet'),keepSheet=sheet&&oldSheet&&oldSheet._html===sheet?oldSheet:null;
  let toast='';const f=local||S.feed.slice(L.seen).filter(e=>e.by!==i).pop();if(f&&!story)toast=`<div class="toast${prevToast.trim()===String(f.t).trim()?' still':''}" role="status"><span class="dot" style="background:${PC[f.by]||'#8fe3ef'}"></span> ${esc(f.t)}</div>`;
  const net=L.role==='client'?`<span class="net ${L.status?'bad':''}" title="${L.status?'Frakoblet':'Tilkoblet'}"></span>`:'';
- $('ui').innerHTML=`<div class="hud"><span class="tm${l<600?' low':''}">${mmss(l)}</span><div class="pt"><b>${done?'Ferdig':'Del '+(S.part+1)+' · '+PARTS[S.part]}</b>${net}<span class="dot" style="background:${PC[i]}"></span> ${esc(nm(i))}${L.code?' · rom '+esc(L.code):''}</div><button class="ib" data-a="askleave" aria-label="Tilbake til start" style="margin-right:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></button><button class="ib" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button></div>${m.html}${done?`<div class="story" style="background:linear-gradient(#05091400 0,#050914dd 45%,#050914f7 70%)"><span class="k">Brukt tid ${mmss(budget()-l)}</span><h1>Saken er løst</h1><p>Hint brukt: ${S.hints.reduce((a,b)=>a+b,0)}. Feil forsøk: ${S.wrong}.</p><p>På forsiden kan dere velge hvilken del dere starter fra.</p><button class="go" data-a="again">Spill igjen</button><button class="go alt2" data-a="leave">Til forsiden</button></div>`:`<div class="inv">${inv}</div>`}${L.status&&!done?`<div class="toast" role="status">${esc(L.status)}</div>`:''}${keepSheet?'<div id="shph"></div>':sheet}${toast}${story}`;
+ $('ui').innerHTML=`<div class="hud"><span class="tm${l<600?' low':''}">${mmss(l)}</span><div class="pt"><b>${done?'Ferdig':'Del '+(S.part+1)+' · '+PARTS[S.part]}</b>${net}<span class="dot" style="background:${PC[i]}"></span> <span translate="no">${esc(nm(i))}</span>${L.code?' · rom '+esc(L.code):''}</div><button class="ib" data-a="askleave" aria-label="Tilbake til start" style="margin-right:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></button><button class="ib" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button></div>${m.html}${done?`<div class="story" style="background:linear-gradient(#05091400 0,#050914dd 45%,#050914f7 70%)"><span class="k">Spilletid ${mmss(Math.max(0,Math.floor((S.tEnd-S.t0)/1000)))}</span><h1>Saken er løst</h1><p>Hint brukt: ${S.hints.reduce((a,b)=>a+b,0)}. Feil forsøk: ${S.wrong}.</p><p>Dere kan spille fullførte deler på nytt fra forsiden.</p>${L.role==='client'?'':'<button class="go" data-a="again">Spill igjen</button>'}<button class="go alt2" data-a="leave">Til forsiden</button></div>`:`<div class="inv">${inv}</div>`}${L.status&&!done?`<div class="toast" role="status">${esc(L.status)}</div>`:''}${keepSheet?'<div id="shph"></div>':sheet}${toast}${story}`;
+ translateUi($('ui'));
  afterMount(m);
  if(!twRaf)typer();
  if(!lysRaf&&$('lys'))lysTick();
  fillMx();if(MP.state!=='stop'&&MP.mi!=null&&mrOk(MP.mi)){mpStop();render();return}if(!game.querySelector('.mpeek'))game.classList.remove('peek');
- if(L.ask==='leave'){const others=S.players.filter(p=>p.on&&p.pid!==L.pid);const d=document.createElement('div');d.className='ask';d.innerHTML=`<div role="dialog" aria-label="Tilbake til start"><h2>Tilbake til start?</h2><p>${L.role==='solo'?'Spillet avsluttes.':L.role==='host'&&others.length?`Du er vert. ${esc(others[0].name)} tar over som vert, og resten av laget spiller videre.`:L.role==='host'?'Rommet stenges.':'Du forlater laget. De andre spiller videre.'}</p><button class="go" data-a="leave">Ja, gå til start</button><button class="go alt2" data-a="noleave">Bli i spillet</button></div>`;$('ui').appendChild(d)}
+ if(L.ask==='leave'){const others=S.players.filter(p=>p.on&&p.pid!==L.pid);const d=document.createElement('div');d.className='ask';d.innerHTML=`<div role="dialog" aria-label="Tilbake til start"><h2>Tilbake til start?</h2><p>${L.role==='solo'?'Du kan fortsette fra forsiden på denne enheten.':L.role==='host'&&others.length?`Du er vert. ${esc(others[0].name)} tar over som vert, og resten av laget spiller videre.`:L.role==='host'?'Rommet stenges.':'Du forlater laget. De andre spiller videre.'}</p><button class="go" data-a="leave">Ja, gå til start</button><button class="go alt2" data-a="noleave">Bli i spillet</button></div>`;d.firstElementChild.insertAdjacentHTML('beforeend',languages());translateUi(d);$('ui').appendChild(d)}
  if(L.role&&L.role!=='solo'&&S.phase==='play'){const lk=L.intro<S.part?null:(L.sheet||null);if(L.sentLook!==lk){L.sentLook=lk;setTimeout(()=>dispatch({t:'look',id:lk}),0)}}
  if(keepSheet){const sc=keepSheet.querySelector('.sb'),y=sc?sc.scrollTop:0;$('shph').replaceWith(keepSheet);if(sc)sc.scrollTop=y}else{const ns=game.querySelector('.sheet');if(ns)ns._html=sheet}
  if(toast&&!local)setTimeout(()=>{if(L.seen!==S.feed.length){L.seen=S.feed.length;render()}},3000);
@@ -1051,24 +1182,29 @@ function bindDrag(){
    let ax=v?'y':'x';st.ax=ax;
    const d=Math.round(ax==='x'?dx:dy),dir=Math.sign(d);let best=[...st.p];for(let i=1;i<=Math.abs(d);i++){const c=ax==='x'?[st.p[0]+dir*i,st.p[1]]:[st.p[0],st.p[1]+dir*i];if(bkFree(st.k,c[0],c[1]))best=c;else break}
    st.to=best;st.g.setAttribute('transform',`translate(${best[0]*50+(v?4:3)} ${44+best[1]*50+(v?3:4)})`)};
-  bd.onpointerup=bd.onpointercancel=e=>{if(!st)return;const{k,to,p}=st;st=null;if(to[0]!==p[0]||to[1]!==p[1]){L.lt=false;S.bk[k]=k?to:[to[0],to[1],p[2]];dispatch({t:'bk',k,x:to[0],y:to[1]})}else if(k===0&&e.type==='pointerup'){L.lt=!L.lt;L.pending=true}endDrag()}}
+  bd.onpointerup=bd.onpointercancel=e=>{if(!st)return;const{k,to,p}=st;st=null;if(to[0]!==p[0]||to[1]!==p[1]){L.lt=false;dispatch({t:'bk',k,x:to[0],y:to[1]})}else if(k===0&&e.type==='pointerup'){L.lt=!L.lt;L.pending=true}endDrag()}}
  const sc=$('scope');if(sc){let st=null;sc.onpointerdown=e=>{scopeT();st={x:e.clientX,y:e.clientY,o:{...L.scope[S.part]}};L.dragging=true;try{sc.setPointerCapture(e.pointerId)}catch(_){}};sc.onpointermove=e=>{if(!st)return;const z=scopeCfg().z,k=300/sc.getBoundingClientRect().width/z,m=150/z;L.scope[S.part]={x:Math.max(m,Math.min(1024-m,st.o.x-(e.clientX-st.x)*k)),y:Math.max(m,Math.min(1536-m,st.o.y-(e.clientY-st.y)*k))};$('pano').setAttribute('transform',scopeT())};sc.onpointerup=sc.onpointercancel=()=>{st=null;endDrag()}}
 }
 
 /* ---------- input ---------- */
 game.addEventListener('pointerdown',()=>{audio();mood()},{once:true});
+game.addEventListener('change',e=>{if(e.target.id==='from'&&canStart(+e.target.value))L.selected=+e.target.value});
 game.addEventListener('input',e=>{if(e.target.id==='nm'){L.name=e.target.value.trim();store.set('skreiet-name',L.name)}if(e.target.id==='code')e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'')});
 game.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;audio();
- if(a==='host'){host(newCode(),false);return}
- if(a==='resume'){const s=store.get('skreiet-host');if(s){S=s.S;host(s.code,true)}return}
+ if(a==='lang'){switchLanguage(b.dataset.v);return}
+ if(a==='host'){L.selected=fromSel();host(newCode(),false);return}
+ if(a==='continue'){resumeSolo();return}
+ if(a==='resume'){const s=savedRoom();if(s){S=s.S;host(s.code,true)}return}
  if(a==='join'){join(b.dataset.c);return}
  if(a==='joincode'){const c=($('code').value||'').toUpperCase();if(c.length===4)join(c);else{L.err='Romkoden har fire bokstaver.';render()}return}
  if(a==='solo'){solo();return}
  if(a==='leave'){leave();return}
- if(a==='share'){const u=joinUrl();if(navigator.share)navigator.share({title:'Skreien',text:'Bli med i rom '+L.code,url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>{L.err='';L.status='';local=null;b.textContent='Lenken er kopiert'}).catch(()=>{});return}
+ if(a==='share'){const u=joinUrl();
+  if(nativeApp&&window.Capacitor.Plugins?.Share){window.Capacitor.Plugins.Share.share({title:'Skrei',text:tr('Bli med i rom '+L.code),url:u}).catch(()=>{});return}
+  if(navigator.share)navigator.share({title:'Skrei',text:tr('Bli med i rom '+L.code),url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>{L.err='';L.status='';local=null;b.textContent=tr('Lenken er kopiert')}).catch(()=>{});return}
  if(a==='start'){dispatch({t:'start',from:fromSel()});return}
- if(a==='intro'){L.sheet=null;L.intro=S.phase==='won'?PARTS.length:S.part;render();return}
+ if(a==='intro'){L.sheet=null;L.intro=S.phase==='won'?PARTS.length:S.part;saveSolo();render();return}
  if(a==='outro'){L.out=+b.dataset.p;render();return}
  if(a==='flukt2'){L.fl=2;render();return}
  if(a==='twskip'){L.twd=true;typer();return}
@@ -1113,6 +1249,22 @@ game.addEventListener('click',e=>{
  if(a==='bturn'){L.lt=false;dispatch({t:'bt',x:+b.dataset.x,y:+b.dataset.y,v:+b.dataset.v});return}
  if(a==='again'){L.intro=-1;L.out=0;L.fl=0;L.twk=null;L.sheet=null;dispatch({t:'again'});return}
 });
+if(nativeApp&&window.Capacitor.Plugins?.App){
+ const app=window.Capacitor.Plugins.App;
+ app.addListener('backButton',()=>{
+  if(L.ask){L.ask=null;render()}
+  else if(L.sheet&&S.phase==='play'){L.sheet=null;render()}
+  else if(S.phase==='play'){L.ask='leave';render()}
+  else if(L.role)leave();
+  else app.minimizeApp();
+ });
+ app.addListener('appStateChange',({isActive})=>{
+  if(!isActive){saveSolo();if(A)A.ctx.suspend()}
+  else if(A&&L.sound)A.ctx.resume();
+ });
+}
+window.addEventListener('pagehide',saveSolo);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSolo()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&A&&A.ctx.state==='suspended')A.ctx.resume()});
 {const c=(new URLSearchParams(location.search).get('rom')||'').toUpperCase().replace(/[^A-Z]/g,'');if(c.length===4&&L.name&&sessionStorage.getItem('skreiet-joined')===c)join(c);}
 window.addEventListener('beforeunload',()=>{if(L.role==='client')try{sessionStorage.setItem('skreiet-joined',L.code)}catch(e){}});
@@ -1120,6 +1272,6 @@ render();
 
 }
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script>
+<script>if(!window.Capacitor?.isNativePlatform?.()&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script>
 </body>
 </html>
