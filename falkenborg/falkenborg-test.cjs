@@ -95,9 +95,9 @@ function checks(){
  one(9,5,perms(['Sperr gangen','Åpne hoveddøren']).filter(r=>r[0]==='Sperr gangen'));
 
  console.log('Independent clue checks passed.');
- function start(n){
+ function start(n,from=0){
   S=fresh();S.players=range(n).map(i=>({name:'Test '+i,pid:'id'+i,on:true}));L.me=0;L.role=n===1?'solo':'host';
-  apply({t:'start',from:0},0);
+  apply({t:'start',from},0);
  }
  const choice=v=>{const a={t:'eg',v,k:stepKey()};return {...a,guard:actionGuard(a)}};
  const submit=()=>({t:'try',key:stepKey(),guard:actionVersion(),confirm:!!S.confirm});
@@ -112,8 +112,14 @@ function checks(){
  apply(choice('clear'),0);apply(choice('B'),1);apply(submit(),0);assert(!S.confirm&&S.bad);
  S.tEnd=S.t0+15000000;S.pen=120;assert.equal(scoreTime(),15120);
  console.log('Concurrent input, cancelled confirmations and overtime passed.');
- for(const [n,end] of [...range(8).map(i=>[i+1,'win']),[1,'smoke'],[4,'cost'],[8,'escape']]){
-  start(n);let steps=0;
+ assert.equal((fromHtml().match(/<option /g)||[]).length,10);
+ for(const [n,end,from=0] of [...range(8).map(i=>[i+1,'win']),[1,'smoke'],[4,'cost'],[8,'escape'],...range(LAST).map(i=>[1,'win',i+1])]){
+  start(n,from);let steps=0;
+  assert.equal(S.part,from);
+  assert.equal(S.from,from);
+  assert(storyHtml(from).includes(PARTS[from]));
+  const archive=caseFile();
+  for(const doc of ITEMS.slice(0,from).flat())assert(archive.includes('/'+doc.id+'"'));
   while(S.phase==='play'&&steps++<32){
    let key=stepKey(),actor=steps%n;
    const act=v=>apply(choice(v),actor);
@@ -147,7 +153,7 @@ function checks(){
    if(S.confirm){assert(falkLock().includes('data-confirm="1"'));apply(submit(),0)}
   }
   assert.equal(S.ending,end);
-  if(end==='win'){assert.equal(steps,30);assert.equal(S.pen,10800)}
+  if(end==='win'){assert.equal(steps,rooms.slice(from).reduce((sum,r)=>sum+r[5].length,0));assert.equal(S.pen,steps*360)}
   console.log(n,'players',steps,'steps',S.ending);
  }
 }
@@ -185,7 +191,7 @@ class Peer extends Endpoint{
 const pages=Array.from({length:9},(_,i)=>{
  const page={...env,Peer,history:{replaceState(){}},clearTimeout(){},URLSearchParams};
  vm.runInNewContext(code.slice(0,code.lastIndexOf('render();'))+
- 'L.name="Tester '+i+'";L.pid="dev'+i+'";globalThis.sim={host,join,dispatch,get state(){return S},get local(){return L},setStage(){S.part=4;S.sub=0;S.pick=[];broadcast()},tap(v){dispatch({t:"eg",k:stepKey(),v})},submit(){dispatch({t:"try",key:stepKey(),guard:actionVersion(),confirm:!!S.confirm})}};}',page);
+ 'L.name="Tester '+i+'";L.pid="dev'+i+'";globalThis.sim={host,join,dispatch,get state(){return S},get local(){return L},tap(v){dispatch({t:"eg",k:stepKey(),v})},submit(){dispatch({t:"try",key:stepKey(),guard:actionVersion(),confirm:!!S.confirm})}};}',page);
  return page.sim
 });
 const master=pages[0];
@@ -194,8 +200,8 @@ for(const page of pages.slice(1))page.join('TEST');
 flush();
 assert.equal(master.state.players.length,8);
 assert.match(pages[8].local.err,/fullt/);
-master.dispatch({t:'start',from:0});flush();
-master.setStage();flush();
+master.dispatch({t:'start',from:4});flush();
+for(const page of pages.slice(0,8))assert.equal(page.state.part,4);
 pages[1].tap('next:0');pages[2].tap('next:0');pages[3].tap('next:1');
 flush();
 assert.equal(master.state.pick.join(','),'Opp,Opp');
