@@ -479,6 +479,23 @@ body{background:radial-gradient(ellipse at top,#183831,#06110f 80%)}
 .game .sheet.th-sand .sb{padding-inline:clamp(9px,3vw,20px)}
 .game .sheet.th-sand .sb>.sub{color:#f6e7bb}
 @media(max-height:470px){.game .sheet{top:2px}.game .sheet.th-sand .tt{padding-block:3px}.game .sheet .sh{padding-block:5px}.game .inv{min-height:78px;padding-block:5px}.game .inv button{min-height:68px}}
+</style><style>.fdoc .duo{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
+.fdoc .duo .eButton{padding:6px;font-size:13px}
+.fdoc .review{margin:8px 0 12px;padding:10px;background:#663c1610;border:1px solid #ad8865;border-radius:6px}
+.fdoc .review .fk{margin:3px 0;padding:8px}
+.fdoc .witness{font-size:15px}
+.fdoc .witness>div{overflow-wrap:anywhere}
+.fdoc .tally,.game .story .tally{font-variant-numeric:tabular-nums}
+.fdoc .warn{padding:10px;border-left:4px solid #8f1f2f;background:#8f1f2f12}
+.game .tm{font-variant-numeric:tabular-nums!important;font-size:clamp(15px,4.8vw,21px)}
+.game .inv button .il{hyphens:auto}
+.game .sheet .sf .go:disabled{opacity:.52;cursor:default}
+.game .sheet .sf .go[data-confirm="1"]{color:#fff6df;background:#752732}
+.game .sheet .sf .go[data-confirm="1"]::before{content:"⚠ ";font-size:15px}
+.game .sheet .sf .go:focus-visible{outline-offset:-4px}
+.fdoc .mini{overflow:hidden}
+.game .roomPoint span{pointer-events:auto}
+@media(max-height:400px){.game .sheet .sh h2{font-size:18px}.game .sheet .sf{padding-block:4px}.game .sheet.th-sand .tt button{min-height:34px}}
 </style></head>
 <body>
 <div class="game" id="game"></div>
@@ -492,10 +509,11 @@ const PC=['#8fe3ef','#ff9f8a','#c6a7ff','#f2cf5b','#9fe39a','#ffb35c','#f59ac8',
 const AL='ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ',SH=10;
 const PLAIN='FLYTT KASSEN OM NATTA FØRST TIL SALTET SÅ TIL BÅTENE SÅ OPP PÅ GARNLOFTET SIST TIL LOSJIET';
 const CT=(()=>{const l=PLAIN.replace(/ /g,'').split('').map(c=>AL[(AL.indexOf(c)+SH)%29]).join('');return l.match(/.{1,5}/g)})();
-const rooms=[["Musikksalongen","Lille julaften 1938. «Klokken kvart over ti skal dere få vite hva som skjedde med min første kone», sa Wilhelm under middagen. Nå ligger lommeuret hans knust på gulvet. Han er død. Snøen har stengt veien, og morderen er i huset.","Etuiet","I etuiet ligger en bordplan med ni plasser. Ingrid teller glassene på brettet. Så begynner hun forfra.",{"Fotografiet":"Kl. 21.45. Fra vinduet mot peisen står en vase, en lysestake, en sølvbjelle og en bordklokke. Arthur har en sølvfalk på hver mansjett. Til høyre for pianoet er teppet helt glatt.","Graveringer":"Gjenstandene har flyttet på seg. Snu dem én etter én og se hva som er gravert inn i bunnen.","Stolen":"Ingrid peker på teppet. «Jeg glattet det ut før middag.» Det er to dype merker i teppet, foran stolbeina. Skyv stolen tilbake til merkene.","Lommeuret":"Uret stanset da glasset sprakk. Det var kveld. Hvert lite hakk langs kanten er ett minutt."},[["Fra vinterens kulde til ildens varme. Slik det var før mørket falt. Still de fire hjulene fra venstre.","Krone|Fugl|Måne|Stjerne","Måne|Stjerne|Fugl|Krone","Bruk fotografiet før du leser graveringene."],["Hvilket funn under stolen passer til Ingrids notat på baksiden av fotografiet?","Nøkkel|Sølvfalk|Glasskår|Ring","Sølvfalk","Åpne Stolen og skyv den tilbake."]]],["Spisestuen","Ni stoler. Ti glass. Bordkortene er stukket inn under duken.","Bordplanen","Ingrid lukker døren. «Spør dem hver for seg. Ellers får dere bare den historien familien blir enig om.»",{"Bordkort":"Sett fra Wilhelm satt Victoria nærmest til høyre. Henrik satt rett overfor Victoria. Elisabeth satt ved siden av Henrik på samme langside.","Servering":"Arthur satt ytterst på Victorias side, lengst fra Wilhelm. Ingrid satt rett overfor Arthur. Alexander satt mellom Ingrid og Elisabeth.","Erik":"«Jeg satt ved siden av Victoria. Olav satt mellom meg og Arthur.»","Glass":"Verten har plass 1. Resten av plassene er nummerert fra 2 til 9. Snu hvert glass på brettet for å lese nummeret under foten."},[["Plasser alle åtte. V og H regnes fra vertens plass. 1 er nærmest Wilhelm, 4 er lengst unna.","Arthur|Erik|Henrik|Ingrid|Olav|Elisabeth|Victoria|Alexander","Henrik|Elisabeth|Alexander|Ingrid|Victoria|Erik|Olav|Arthur","Start med plassene nærmest verten."],["Hvem fikk nytt glass?","Henrik|Arthur|Wilhelm|Ingrid","Wilhelm","Finn nummeret som går igjen."]]],["Biblioteket","Fra veggen bak gjestene høres et kort knepp. Alle åtte har noe å fortelle.","Avhøret","Bak bøkene ligger en nøkkel med et emaljert lam. «Den døren har vært låst i tolv år», sier Ingrid.",{"Kamera":"Ved vinduet står Wilhelm oppreist på bildet fra 22.05. Klokken 22.08 ligger han på gulvet. Ingrid hørte glass knuse mellom de to bildene. Tre andre kameraer med selvutløser tok bilder hvert tiende sekund med egen blitz.","Avhør":"Henrik hørte vestibyleuret slå kvart over ti. Arthur sier han var i kjelleren fra 22 til 22.15. Elisabeth sier hun spilte, Victoria var alene på rommet, Erik alene i garasjen.","Bilder":"Alexander i hallen, Ingrid på kjøkkenet og Olav i drivhuset er alle synlige gjennom hele tidsrommet. Ingen så hvem som spilte. Alexander, Ingrid og Olav sier alle at de ble i hvert sitt rom.","Urmakeren":"Slagverket i vestibylen er til reparasjon til 27. desember.","Kjellerlogg":"21.58. Kontrollert tom. Døren plombert. 22.16. Plomben hel."},[["Når knuste glasset mest sannsynlig?","22.05|22.07|22.08|22.15","22.07","Sjekk lommeuret i saksmappa."],["Hvilke to forklaringer blir direkte motbevist av dokumentene?","Victoria|Henrik|Alexander|Olav|Arthur|Elisabeth|Ingrid|Erik","Arthur|Henrik","Klokkens slagverk og kjellerens plombe kan kontrolleres."],["Velg de tre personene som verken har fått forklaringen bekreftet eller motbevist.","Alexander|Arthur|Elisabeth|Erik|Henrik|Ingrid|Olav|Victoria","Elisabeth|Erik|Victoria","Bildene bekrefter tre personer. To forklaringer er motbevist."]]],["Barneværelset","Midt på gulvet står hele Falkenborg i miniatyr. I den lille salongen ligger en stol på siden.","Dukkehuset","Bak veggen der det før var en dør, finner dere en smal passasje fra tjenergangen til musikksalongen. «Sofie pleide å gjemme seg der», sier Elisabeth. Lyset slukner igjen.",{"Bunnplate":"Nord er øverst, øst til høyre. I et speil bytter øst og vest plass. Bytt mellom årene på tegningen. Kjenn etter hvilken dør som er murt igjen.","Fotografier":"Bokhyllen står til venstre. Pianoet øverst. Skjenken til venstre på et speilvendt bilde.","Album":"Sengen nederst. Vuggen til høyre på et speilvendt bilde. Skrivebordet øverst.","Dukkene":"Fire initialer under dukkene. H · E · A · S. Tre attester tilhører Henrik, Elisabeth og Alexander.","Julekort":"«Til min kjære Sofie på din åttende jul. Fra mor.»"},[["Flytt møblene til veggene dere ser på bildene. Pass på speilvendte rom.","Nord|Øst|Sør|Vest","Vest|Nord|Øst|Sør|Vest|Nord","Speilet påvirker bare øst og vest."],["Hvilken dør forsvant da huset ble bygget om? Sammenlign tegningene på bunnplaten.","A1|B1|C1|A2|B2|C2","B2","Se etter ruten som har en dør i 1926 og mur i 1938."],["Hvem er det fjerde barnet?","Marie|Sofie|Victoria|Elisabeth","Sofie","Sammenlign kortet og initialene."]]],["Fyrrommet","En batterilampe lyser over skapet. Én kan lese skjemaet mens en annen stiller bryterne. Alle kan bytte fane.","Sikringsskapet","Det var ingen tilfeldig feil. Uret ble trukket opp 21.45. Ved bakdøren ligger en stripe våt snø.",{"Skjema":"A og D er motsatt. B og E er like. Lik betyr begge opp eller begge ned.","Brytertavle":"C og F er motsatt. A og C er like. B og C er motsatt. E står opp. Vipp bryterne her eller i Låsen. Bekreft i Låsen.","Koblinger":"Sett inn sikringene for måne, fugl, krone og stjerne. Følg hver ledning fra venstre. De krysser hverandre uten å bytte spor.","Tidsur":"Strømmen gikk 22.03. Uret ventet 18 minutter fra opptrekk til strømbrudd."},[["Still bryterne A til F.","Opp|Ned","Ned|Opp|Ned|Opp|Opp|Opp","E står opp. B er lik E, mens C er motsatt av B."],["Hvilke fire sikringer skal inn? Trykk på dem i skapet.","1|2|3|4|5|6|7|8","2|3|5|8","Følg forbindelsen fra hvert av de fire symbolene helt til høyre. Kryssene er ikke forgreninger."],["Når ble uret trukket opp?","21.35|21.45|21.55|22.21","21.45","Trekk forsinkelsen fra 22.03."]]],["Vinterhagen","Tre spor krysser hverandre utenfor glassdøren. Nysnøen legger seg over dem.","Avtrykkene","Det lyder pianomusikk ovenfra. Elisabeth står rett ved siden av dere.",{"Avtrykk":"Sikksakk, fire nagler, rund hæl og hakk på venstre kant.","Garderobe":"Alle disse skoene har sikksakk og rund hæl. Henrik har fire nagler og hakk til høyre. Arthur har fire og hakk til venstre. Erik har fire uten hakk. Elisabeth har tre med hakk til venstre.","Krysset":"Avtrykket med fire nagler og venstre hakk skjærer gjennom Eriks spor. Under Eriks hæl fortsetter Olavs avtrykk. De eldste kantene blir kuttet av de nye.","Værjournal":"21.30. Første snøfall slutter med helt hvit gangvei. 21.55. Snø igjen. Sporene ligger mellom lagene. Gartneren sier at sporene må ha kommet etter oppholdet begynte."},[["Hvem eier den ukjente skoen?","Erik|Henrik|Elisabeth|Arthur","Arthur","Se hvilken side skaden sitter på."],["Hvem gikk først, deretter og sist?","Arthur|Erik|Olav","Olav|Erik|Arthur","Begynn med sporet som ligger underst."],["Når ble sporene satt?","Før 21.30|21.30–21.55|Etter 21.55","21.30–21.55","Avtrykkene ligger over det første snølaget og under det neste."]]],["Musikkrommet","En tangent synker av seg selv. Krakken er skjøvet helt inn.","Pianolaet","«Jeg startet rullen klokken ti», sier Elisabeth. «Jeg trengte et kvarter alene ved fars skrivebord.» Hun viser dere et bilag med en dobbel utbetaling.",{"Remser":"Hver skjøt har samme merke på begge sider. 1 er ring → rose. 2 er kors → slutt. 3 er pil → sol. Pilene angir leseretningen.","Flere":"4 er start → ring. 5 er sol → kors. 6 er rose → pil.","Vitne":"«Fra dørsprekken så jeg disse tegnene, i denne rekkefølgen.»\n★ ◆ ● ★ ▲ ◆","Ruller":"A · ★ ◆ ● ★ ◆ ▲\\nB · ★ ◆ ● ★ ▲ ◆\\nC · ★ ● ◆ ★ ▲ ◆\\nD · ◆ ★ ● ★ ▲ ◆"},[["Sett remsene sammen fra start til slutt.","1|2|3|4|5|6","4|1|6|3|5|2","Finn først remsen med start, og følg merkene."],["Hvilken rull stemmer med vitnet?","A|B|C|D","B","Sammenlign de to siste tegnene. Sjekk deretter de tre første for å utelukke en nesten lik rull."]]],["Arbeidsværelset","Bak portrettet av Wilhelms første kone, Marie, kjenner dere kaldt stål. Fire forgylte merker ligger løst i en skål. På døren mangler familiens segl.","Safen","Wilhelms stemme knitrer fra voksrullen. «Marie hadde en kopi. Let der Sofie pleide å gjemme seg.» En smal dør går opp.",{"Bilag":"Falk + rose = 43. Rose + hjort = 50. Falk + hjort = 61. Hvert merke har samme verdi på alle bilag.","Skive":"Tallene er hele. Når du legger sammen alle tre bilagene, har du telt hvert merke to ganger.","Stifter":"Stiftene har høyde 2, 5, 1, 3 og 4. Hver tann løfter sin stift. Alle skal nå 6. En stift på 4 trenger altså tann 2.","Segl":"Over døren står det «Begynn øverst og les med klokken». Falken troner øverst. Rosen er rett overfor falken. Hjorten står mellom falken og rosen på høyre side. Nøkkelen er sist."},[["Gjenreis seglet fra toppen, med klokken.","Rose|Nøkkel|Hjort|Falk","Falk|Hjort|Rose|Nøkkel","Rosen er nederst."],["Velg falk, rose og hjort i den rekkefølgen.","16|23|27|31|34|38","27|16|34","Alle tre merkene til sammen er 77. Trekk fra et bilag for å finne det siste merket."],["Juster de fem tennene. Alle stiftene skal nå samme høyde.","1|2|3|4|5","4|1|5|3|2","Trekk hver stifthøyde fra 6."]]],["Bak veggen","Døren faller i lås. Det lukter svidd ull. To rapporter ligger ved siden av en blodig brevåpner.","Nødutgangen","Den siste bolten slipper. Arthur står i hallen med frakken over venstre arm. I den revne mansjetten henger en sølvtråd.",{"Original":"Rundt vannmerke · 1926 · 21.40 · Tjenergangen · Arthur Berg. Vitnet så den navngitte mannen skyve Marie og Sofie ned trappen. Vedlagt ligger en signert kvittering for en overføring fra familien til Arthurs private konto.","Avskrift":"Ovalt vannmerke · 1926 · 22.40 · Vinterhagen · Ukjent person. Vitnet så den navngitte mannen skyve Marie og Sofie ned trappen.","Beslag":"Et stykke uniform med en sølvtråd sitter fast i Wilhelms brevåpner. Bladet passer nøyaktig i avtrykket på Wilhelms blodige vest.","Kanaler":"A går fra rommet til kanal 1. B går fra 1 til brannen. C går fra 1 til 2. D går fra 2 til friluft. E går fra 2 til brannen. F går direkte til brannen.","Bolter":"B etter C. A før C. D før A."},[["Finn de tre endrede feltene i rapporten i leseretning. Se bort fra vannmerkene.","År|Tid|Sted|Person|Hendelse","Tid|Sted|Person","Året og selve hendelsen er de samme."],["Still spjeldene slik at rommet har forbindelse til friluft uten en åpen vei til brannen. To feilaktiveringer er dødelige.","A|B|C|D|E|F","A|C|D","Unngå alle forbindelser til brannen."],["Trekk de fire boltene ut i riktig rekkefølge. Husk rapporten.","A|B|C|D","D|A|C|B","Bygg kjeden baklengs fra B."]]],["Storhallen","Snøen ligger mot rutene. Åtte ansikter venter på et navn. Bla i saksmappa før dere anklager noen.","Anklagen","Lensmannen tar Arthur med seg. Ingrid blir stående ved juleboken.",{"Hendelser":"I marginen på serveringslisten står det «Nytt glass 21.52». Elisabeth startet pianolaet klokken 22. Strømmen gikk 22.03. Finn de to andre tidspunktene i fyrrommet og musikksalongen.","Mansjett":"På brevåpneren sitter en stoffbit med sølvtråd. Den passer nøyaktig i riften på butlerens venstre mansjett. En tråd av samme type henger fast ved den skjulte døren.","Forklaring":"Butleren sier «Jeg mistet den ene mansjettknappen i oktober.» Kan noen ha sett begge knappene i kveld?","Motiv":"Wilhelm skulle avsløre hvem som hadde tatt penger fra familien og hva som skjedde i 1926."},[["Ordne hendelsene fra tidligst til senest. Tidsur betyr øyeblikket det ble trukket opp.","Strømbrudd|Knust ur|Tidsur|Nytt glass|Pianola","Tidsur|Nytt glass|Pianola|Strømbrudd|Knust ur","Finn opptrekkstidspunktet i fyrrommet."],["Velg morder, våpen og motiv. Feil endelig anklage lar morderen slippe unna.","Henrik|Arthur|Elisabeth|Victoria|Alexander|Erik|Olav|Ingrid|Gift|Brevåpner|Pistol|Arv|Skjule underslag og drap|Sjalusi","Arthur|Brevåpner|Skjule underslag og drap","Sammenlign riften med stoffet fra beslaget. Les originalrapporten."],["Arthur sier «Skoene er like for alle i tjeneste.» Hva skiller hans venstre sko fra de andres?","Størrelsen|Et hakk|Rød såle","Et hakk","Les garderoben i vinterhagen."],["«Jeg mistet den knappen i oktober.» På hvilken rekvisitt står Ingrids notat som motbeviser dette?","Fotografiet|Avskriften|Lommeuret","Fotografiet","Se i musikksalongen."],["«Jeg førte bare tallene Wilhelm ga meg.» Hvilket dokument viser hvem som fikk pengene?","Kjellerloggen|Kvitteringen|Bordplanen","Kvitteringen","Se vedlegget til originalen."],["Arthur løper mot panelet. Den skjulte gangen åpnes automatisk når hoveddøren åpnes, med mindre sperren er satt på. Sikre huset og slipp lensmannen inn.","Åpne hoveddøren|Sperr gangen","Sperr gangen|Åpne hoveddøren","Sperr den skjulte passasjen først."]]]];
+const rooms=[["Musikksalongen","Falkenborg, lille julaften 1938. Under middagen lovet Wilhelm å fortelle hva som skjedde med hans første kone. «Møt meg i salongen kvart over ti.» Nå ligger lommeuret hans knust på gulvet. Wilhelm er død. Snøen har stengt veien. Morderen er fortsatt i huset.","Etuiet","I etuiet ligger en bordplan med ni plasser. Ingrid teller glassene på brettet. Så begynner hun forfra.",{"Fotografiet":"Kl. 21.45. Fra vinduet mot peisen står en vase, en lysestake, en sølvbjelle og en bordklokke. Arthur har en sølvfalk på hver mansjett. Til høyre for pianoet er teppet helt glatt.","Graveringer":"Gjenstandene har flyttet på seg. Snu dem én etter én og se hva som er gravert inn i bunnen.","Stolen":"En stripe i teppet går fra Wilhelms føtter til to dype merker. «Jeg glattet det ut rett før middagen», sier Ingrid. Stolen må ha blitt flyttet.","Lommeuret":"Wilhelm trakk opp uret ved middagsbordet. Et ferskt glasskår sitter mellom viserne. Hvert lite hakk er ett minutt. Det er kveld."},[["Fra vinterens kulde til ildens varme. Slik det var før mørket falt. Still de fire hjulene fra venstre.","Krone|Fugl|Måne|Stjerne","Måne|Stjerne|Fugl|Krone","Bruk fotografiet før du leser graveringene."],["Hvilken gjenstand lå skjult under stolen?","Nøkkel|Sølvfalk|Glasskår|Ring","Sølvfalk","Åpne Stolen og skyv den tilbake."]]],["Spisestuen","Ni stoler. Ti glass. Hver lille julaften spiser familien og de ansatte sammen. Alle åtte gjestene har sine egne sølvfalker på mansjettene. De fikk dem av Wilhelm i 1926.","Bordplanen","Ingrid bretter sammen serveringslisten. «Det var et hakk i det gamle glasset. Jeg byttet det selv.» I biblioteket venter de åtte med hver sin historie.",{"Bordkort":"Sett fra Wilhelm satt Victoria nærmest til høyre. Henrik satt rett overfor Victoria. Elisabeth satt ved siden av Henrik på samme langside.","Servering":"Arthur satt ytterst på Victorias side, lengst fra Wilhelm. Ingrid satt rett overfor Arthur. Alexander satt mellom Ingrid og Elisabeth.","Erik":"«Jeg satt ved siden av Victoria. Olav satt mellom meg og Arthur.»","Glass":"Det ble servert ett glass til hver. Ett av dem ble skiftet ut. Vertens plass er 1, de andre er nummerert fra 2 til 9. Snu glassene for å se plassnummeret."},[["Plasser alle åtte. V og H regnes fra vertens plass. 1 er nærmest Wilhelm, 4 er lengst unna.","Arthur|Erik|Henrik|Ingrid|Olav|Elisabeth|Victoria|Alexander","Henrik|Elisabeth|Alexander|Ingrid|Victoria|Erik|Olav|Arthur","Start med plassene nærmest verten."],["Hvem fikk nytt glass?","Henrik|Arthur|Wilhelm|Ingrid","Wilhelm","Finn nummeret som går igjen."]]],["Biblioteket","Wilhelm ville ha en bildeserie av selskapet. Fotografen har fremkalt de første filmene. På det ene bildet skimtes noe i speilet bak lenestolen.","Avhøret","Henrik drar en gjeldsveksel ut fra en bok. «Det var denne jeg lette etter. Jeg trodde ingen ville sjekke klokken.» Bak boken ligger en nøkkel med et emaljert lam.",{"Kamera":"Kl. 22.05 står Wilhelm ved vinduet. Kl. 22.08 ligger han på gulvet. Mellom de to bildene slo noen til. Ingrid hørte et glass knuse og et tungt fall samtidig. Tre kameraer med egen blitz tok bilder hvert tiende sekund gjennom hele tidsrommet.","Avhør":"Henrik hørte vestibyleuret slå kvart over ti. Arthur sier han var i kjelleren fra 22 til 22.15. Elisabeth sier hun spilte, Victoria var alene på rommet, Erik alene i garasjen.","Bilder":"Alexander i hallen, Ingrid på kjøkkenet og Olav i drivhuset er alle synlige gjennom hele tidsrommet. Ingen så hvem som spilte. Alexander, Ingrid og Olav sier alle at de ble i hvert sitt rom.","Urmakeren":"19. desember · Slagverket fra vestibyleuret ligger nå på verkstedet mitt. Viserne går, men uret kan ikke slå før jeg setter verket inn igjen 27. desember.","Kjellerlogg":"21.58. Vi har kontrollert at kjelleren er tom og satt segl på den eneste døren.\n22.16. Begge seglene er hele.\nIngrid Dahl og Alexander Falkenborg"},[["Når skjedde fallet mest sannsynlig? Sammenlign kameraet og uret i saksmappa.","22.05|22.07|22.08|22.15","22.07","Sjekk lommeuret i saksmappa."],["Hvilke to forklaringer blir direkte motbevist av dokumentene?","Victoria|Henrik|Alexander|Olav|Arthur|Elisabeth|Ingrid|Erik","Arthur|Henrik","Klokkens slagverk og kjellerens plombe kan kontrolleres."],["Hvilke tre forklaringer kan dere foreløpig verken bekrefte eller avkrefte?","Alexander|Arthur|Elisabeth|Erik|Henrik|Ingrid|Olav|Victoria","Elisabeth|Erik|Victoria","Bildene bekrefter tre personer. To forklaringer er motbevist."]]],["Barneværelset","Midt på gulvet står hele Falkenborg i miniatyr. I den lille salongen ligger en stol på siden.","Dukkehuset","Elisabeth legger fingeren på den gamle tegningen. «Søsteren min, Sofie, gjemte seg bak veggen der.» Bak panelet går en passasje mellom tjenergangen og salongen. Lyset slukner igjen.",{"Bunnplate":"Nord er øverst, øst til høyre. I et speil bytter øst og vest plass. Bytt mellom årene på tegningen. Kjenn etter hvilken dør som er murt igjen.","Fotografier":"Bokhyllen står til venstre. Pianoet øverst. Skjenken til venstre på et speilvendt bilde.","Album":"Sengen nederst. Vuggen til høyre på et speilvendt bilde. Skrivebordet øverst.","Dukkene":"Under dukkene står H, E, A og S. Tre fødselsattester ligger i skuffen, for Henrik, Elisabeth og Alexander. Alle fire barna var Wilhelms og Maries.","Julekort":"«Til min kjære Sofie på din åttende jul. Fra mor.»"},[["Flytt møblene til veggene dere ser på bildene. Pass på speilvendte rom.","Nord|Øst|Sør|Vest","Vest|Nord|Øst|Sør|Vest|Nord","Speilet påvirker bare øst og vest."],["Hvilken dør forsvant da huset ble bygget om? Sammenlign tegningene på bunnplaten.","A1|B1|C1|A2|B2|C2","B2","Se etter ruten som har en dør i 1926 og mur i 1938."],["Hvem er det fjerde barnet?","Marie|Sofie|Victoria|Elisabeth","Sofie","Sammenlign kortet og initialene."]]],["Fyrrommet","Lyset kom tilbake kl. 22.12 etter det første strømbruddet. Nå har generatoren stanset. Ved batterilampen kan én lese skjemaet mens en annen stiller bryterne. Alle kan bytte fane.","Sikringsskapet","Noen trakk opp tidsuret allerede 21.45. Det første strømbruddet var planlagt. Det går våte spor fra bakdøren inn til generatoren.",{"Skjema":"A og D er motsatt. B og E er like. Lik betyr begge opp eller begge ned.","Brytertavle":"C og F er motsatt. A og C er like. B og C er motsatt. E står opp. Vipp bryterne her eller i Låsen. Bekreft i Låsen.","Koblinger":"Sett inn sikringene for måne, fugl, krone og stjerne. Følg hver ledning fra venstre. De krysser hverandre uten å bytte spor.","Tidsur":"Første brudd registrert 22.03. Innkobling 22.12. Fra opptrekk til brudd går det alltid 18 minutter. Uret må trekkes opp for hånd i fyrrommet."},[["Still bryterne A til F.","Opp|Ned","Ned|Opp|Ned|Opp|Opp|Opp","E står opp. B er lik E, mens C er motsatt av B."],["Hvilke fire sikringer skal inn? Trykk på dem i skapet.","1|2|3|4|5|6|7|8","2|3|5|8","Følg forbindelsen fra hvert av de fire symbolene helt til høyre. Kryssene er ikke forgreninger."],["Når ble uret trukket opp?","21.35|21.45|21.55|22.21","21.45","Trekk forsinkelsen fra 22.03."]]],["Vinterhagen","Tre spor krysser hverandre utenfor vinterhagen. Bare fire par utesko har sikksakkmønster. Alle som gikk ut i kveld, brukte sine egne sko.","Avtrykkene","Sporene viser hvem som gikk forbi før mordet, men sier ingenting om hvor vedkommende var klokken 22.07. Ovenfra høres pianoet igjen. Elisabeth står ved siden av dere.",{"Avtrykk":"Sikksakk, fire nagler, rund hæl og hakk på venstre kant.","Garderobe":"Alle disse skoene har sikksakk og rund hæl. Henrik har fire nagler og hakk til høyre. Arthur har fire og hakk til venstre. Erik har fire uten hakk. Elisabeth har tre med hakk til venstre.","Krysset":"Det ukjente avtrykket ved fyrromsdøren skjærer gjennom Eriks spor. Under Eriks hæl fortsetter Olavs avtrykk. Den som kommer sist, bryter kantene på det eldre sporet.","Værjournal":"21.30. Første snøfall slutter med helt hvit gangvei. 21.55. Snø igjen. Sporene ligger mellom lagene. Gartneren sier at sporene må ha kommet etter oppholdet begynte."},[["Hvem eier den ukjente skoen?","Erik|Henrik|Elisabeth|Arthur","Arthur","Se hvilken side skaden sitter på."],["Hvem gikk først, deretter og sist?","Arthur|Erik|Olav","Olav|Erik|Arthur","Begynn med sporet som ligger underst."],["Når ble sporene satt?","Før 21.30|21.30–21.55|Etter 21.55","21.30–21.55","Avtrykkene ligger over det første snølaget og under det neste."]]],["Musikkrommet","En tangent synker av seg selv. En papirrull løper rundt to valser. En annen rull er revet i seks remser. På benken ligger en lapp om hvordan de skjøtes.","Pianolaet","«Jeg startet rull B klokken ti», sier Elisabeth. «Den gjentar seg til noen stopper den. Mens dere trodde jeg spilte, lette jeg etter mors papirer på kontoret.»",{"Remser":"Hver skjøt har samme merke på begge sider. 1 er ring → rose. 2 er kors → slutt. 3 er pil → sol. Pilene angir leseretningen.","Flere":"4 er start → ring. 5 er sol → kors. 6 er rose → pil.","Vitne":"«Gjennom dørsprekken så jeg seks merker bevege seg da lyset gikk.»\n★ ◆ ● ★ ▲ ◆\n– Ingrid","Ruller":"A · ★ ◆ ● ★ ◆ ▲\\nB · ★ ◆ ● ★ ▲ ◆\\nC · ★ ● ◆ ★ ▲ ◆\\nD · ◆ ★ ● ★ ▲ ◆"},[["Sett remsene sammen fra start til slutt.","1|2|3|4|5|6","4|1|6|3|5|2","Finn først remsen med start, og følg merkene."],["Hvilken rull gjengir nøyaktig det Ingrid så? Alle seks tegn må stemme.","A|B|C|D","B","Sammenlign de to siste tegnene. Sjekk deretter de tre første for å utelukke en nesten lik rull."]]],["Arbeidsværelset","Bak portrettet av Marie kjenner dere kaldt stål. Fire forgylte merker ligger i en skål under safen. På døren mangler familiens segl.","Safen","På opptaket skjelver Wilhelms stemme. «Marie oppdaget underslaget. Hun og Sofie døde samme kveld. Noen endret rapporten, men jeg fant originalen bak veggen.»",{"Bilag":"Falk + rose = 43. Rose + hjort = 50. Falk + hjort = 61. Hvert merke har samme verdi på alle bilag.","Skive":"Tallene er hele. Når du legger sammen alle tre bilagene, har du telt hvert merke to ganger.","Stifter":"Stiftene har høyde 2, 5, 1, 3 og 4. Hver tann løfter sin stift. Alle skal nå 6. En stift på 4 trenger altså tann 2.","Segl":"Over døren står det «Begynn øverst og les med klokken». Falken troner øverst. Rosen er rett overfor falken. Hjorten står mellom falken og rosen på høyre side. Nøkkelen er sist."},[["Gjenreis seglet fra toppen, med klokken.","Rose|Nøkkel|Hjort|Falk","Falk|Hjort|Rose|Nøkkel","Rosen er nederst."],["Velg falk, rose og hjort i den rekkefølgen.","16|23|27|31|34|38","27|16|34","Alle tre merkene til sammen er 77. Trekk fra et bilag for å finne det siste merket."],["Juster de fem tennene. Alle stiftene skal nå samme høyde.","1|2|3|4|5","4|1|5|3|2","Trekk hver stifthøyde fra 6."]]],["Bak veggen","Døren smeller igjen. Røyk siver inn fra biblioteket. På gulvet ligger to rapporter fra 1926 og en blodig brevåpner. Finn endringene, få røyken ut og åpne nødutgangen.","Nødutgangen","Boltene glir til side. Lensmannen er på vei til hoveddøren. I hallen venter åtte mennesker. Alle har beholdt festantrekket på siden middagen.",{"Original":"Rundt vannmerke · 1926 · 21.40 · Tjenergangen · Kontohaver 17.\nVitnet så én person skyve Marie og Sofie ned trappen. Begge døde. Politiet noterte hvem som sto bak i feltet over.","Avskrift":"Ovalt vannmerke · 1926 · 22.40 · Vinterhagen · Ukjent person.\nVitnet så én person skyve Marie og Sofie ned trappen. Begge døde. Politiet noterte hvem som sto bak i feltet over.","Beslag":"Fotografen forstørret speilbildet fra angrepet. Den knekte spissen og falken på håndtaket er identiske med Wilhelms blodige brevåpner. Bildet viser at beslaget river løs et stykke av angriperens mansjett. Biten sitter fortsatt fast. Den har flettet sølvbånd.","Kanaler":"A går fra rommet til kanal 1. B går fra 1 til brannen. C går fra 1 til 2. D går fra 2 til friluft. E går fra 2 til brannen. F går direkte til brannen.","Bolter":"B etter C. A før C. D før A."},[["Finn de tre endrede feltene i rapporten i leseretning. Se bort fra vannmerkene.","År|Tid|Sted|Person|Hendelse","Tid|Sted|Person","Året og selve hendelsen er de samme."],["Still spjeldene slik at rommet har forbindelse til friluft uten en åpen vei til brannen. To feilaktiveringer er dødelige.","A|B|C|D|E|F","A|C|D","Unngå alle forbindelser til brannen."],["Trekk de fire boltene ut i riktig rekkefølge. Husk rapporten.","A|B|C|D","D|A|C|B","Bygg kjeden baklengs fra B."]]],["Storhallen","I hallen ligger skredderens register. På hvert kort har han ført inn antall punkter under sølvfalken, fargen på fôret og båndet langs mansjetten. Ingen har byttet antrekk eller knapper i kveld.","Anklagen","Lensmannen tar Arthur med seg. Ingrid blir stående ved juleboken.",{"Hendelser":"På serveringslisten står «Nytt glass 21.52». Elisabeth startet pianolaet klokken 22. Det første strømbruddet kom 22.03. Finn de to siste tidspunktene i fyrrommet og musikksalongen.","Register":"Ett kort per gjest. Marker det dere har observert. Registrene viser den samme ordren som ble levert i 1926.","Forklaring":"Fotografen så bare én angriper i speilet. Sølvfalken løsnet fra angriperens erme da Wilhelm grep etter armen. Kameraet fanget fôret. På brevåpneren sitter resten av mansjetten.","Motiv":"Wilhelms tale ligger i etuiet. «Jeg avdekker i kveld hvem som overførte stiftelsens penger til konto 17 og drepte Marie og Sofie.» På baksiden har han festet en trussel, levert samme kveld. «Leser du opp hva jeg gjorde i trappen, eller røper du kontoen min, blir det dine siste ord.»"},[["Ordne hendelsene fra tidligst til senest. Tidsur betyr øyeblikket det ble trukket opp.","Strømbrudd|Knust ur|Tidsur|Nytt glass|Pianola","Tidsur|Nytt glass|Pianola|Strømbrudd|Knust ur","Finn opptrekkstidspunktet i fyrrommet."],["Sammenlign sølvfalken, fôret og båndet i Register. Velg morder, våpen og motiv. Laget får én endelig anklage.","Henrik|Arthur|Elisabeth|Victoria|Alexander|Erik|Olav|Ingrid|Gift|Brevåpner|Pistol|Arv|Skjule underslag og drap|Sjalusi","Arthur|Brevåpner|Skjule underslag og drap","Sjekk Stolen i musikksalongen, Kamera i biblioteket og Beslag bak veggen. Bruk alle tre kjennetegn i Register."],["«Vi bruker alle de samme støvlene her på godset.» Hva kjennetegner venstre kant av sålen på Arthurs sko?","Størrelsen|Et hakk|Rød såle","Et hakk","Les garderoben i vinterhagen."],["«Jeg mistet den ene knappen i oktober.» Hvilket bevis har et notat på baksiden som motsier ham?","Fotografiet|Avskriften|Lommeuret","Fotografiet","Se i musikksalongen."],["«Jeg førte bare tallene Wilhelm ga meg.» Hvilket vedlegg viser hvem som mottok pengene?","Kjellerloggen|Kvitteringen|Bordplanen","Kvitteringen","Se vedlegget til originalen."],["Arthur løper mot panelet. Hoveddøren utløser samtidig låsen til tjenergangen hvis sperren er av. I hvilken rekkefølge må dere handle for å stenge fluktveien og slippe lensmannen inn?","Åpne hoveddøren|Sperr gangen","Sperr gangen|Åpne hoveddøren","Sperr den skjulte passasjen først."]]]];
+
 const PARTS=rooms.map(r=>r[0]);
 const LAST=PARTS.length-1;
-const DIFF=[2,3,4,3,4,3,3,4,4,4];
+const DIFF=[2,2,3,3,4,2,3,4,4,4];
 /* ---------- Skomvær data ---------- */
 const BLDS=[[1,'Fyrvokterboligen',78,92],[2,'Oljeboden',52,168],[3,'Naustet',222,248],[4,'Tårnet',150,52],[5,'Uthuset',140,246],[6,'Assistentboligen',224,92],[7,'Maskinhuset',250,168]];
 const INNH=[['Oljeboden','Parafin til fyret, 30 fat. Tjære.'],['Uthuset','Ved, høy, to sauer. Verktøy.'],['Naustet','Fyrbåten med påhengsmotor. Bensinkanner.'],['Maskinhuset','Kompressor og diafon. Smøreolje.'],['Vaktbua på kaia','Tauverk og fendere.'],['Fjøset (revet 1930)','Brukes ikke.']];
@@ -1368,8 +1386,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 const L={me:0,sheet:null,intro:-1,seen:0,snd:0,scope:{},sound:store.get('falkenborg-snd')!=='0',vol:.9,role:null,code:'',status:'',err:'',name:store.get('falkenborg-name')||'',pid:store.get('falkenborg-pid')||Math.random().toString(36).slice(2,10),skew:0,dragging:false,pending:false};
 store.set('falkenborg-pid',L.pid);
 const owner=(p,k)=>(k+p)%S.n;
-const budget=()=>1200*(Math.max(S.part,2)+1-(S.from||0));
-function left(){if(!S.t0)return budget();const now=S.tEnd||(Date.now()+L.skew);return Math.max(0,budget()-Math.floor((now-S.t0)/1000)-S.pen)}
+
 const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nm=i=>(S.players[i]&&S.players[i].name)||('Spiller '+(i+1));
@@ -1378,7 +1395,7 @@ const nm=i=>(S.players[i]&&S.players[i].name)||('Spiller '+(i+1));
 function apply(a,by){
  const say=(t,k)=>S.feed.push({by,t,k:k||''});
  switch(a.t){
- case 'start':S.n=Math.max(1,S.players.length);S.phase='play';S.t0=Date.now();S.part=S.from=Math.max(0,Math.min(maxPart(),a.from|0));break;
+ case 'start':if(S.phase!=='lobby'||(S.host&&S.players[by]?.pid!==S.host))break;S.round=Date.now();S.n=Math.max(1,S.players.length);S.phase='play';S.t0=Date.now();S.part=S.from=Math.max(0,Math.min(maxPart(),a.from|0));break;
  case 'examine':{
    if(S.phase!=='play'||typeof a.id!=='string')break;
    if(!ITEMS[S.part].some(d=>d.id===a.id)&&!(/^(reverse|metal[0-3]|glass[0-9])$/.test(a.id)))break;
@@ -1452,29 +1469,35 @@ function apply(a,by){
  case 'syr':S.syr=Math.max(0,Math.min(200,(S.syr||0)+(a.d|0)));break;
  case 'cnt':S.cnt=a.v|0;break;
  case 'card':{let v=S.card||'';if(a.v==='bs')v=v.slice(0,-1);else if(/^\d$/.test(a.v)&&v.length<4)v+=a.v;S.card=v;break}
- case 'eg':egApply(a,by);break;
- case 'try':falkTry(a,by,say);break;
- case 'again':{const p=S.players,f=S.from;S=fresh();S.players=p;S.n=Math.max(1,p.length);S.phase='play';S.t0=Date.now();S.part=S.from=f||0;break}
+ case 'eg':synchronizeChoice(a,by);break;
+ case 'try':synchronizeChoice(a,by);break;
+ case 'again':{if(S.phase!=='won'||(S.host&&S.players[by]?.pid!==S.host))break;const p=S.players,f=S.from,h=S.host,r=S.round;S=fresh();S.players=p;S.host=h;S.round=Math.max(Date.now(),(r||0)+1);S.n=Math.max(1,p.length);S.phase='play';S.t0=Date.now();S.part=S.from=f||0;break}
+
  }
  if(S.feed.length>40)S.feed=S.feed.slice(-40);
 }
 
 /* ---------- network: PeerJS, the host's phone holds the game ---------- */
 let peer=null,conn=null;const conns=new Set();
-const PREFIX='falkenborg-v3-';const PO=window.PEER_OPTS||{debug:0};
+const PREFIX='falkenborg-v4-';const PO=window.PEER_OPTS||{debug:0};
 const newCode=()=>Array.from({length:4},()=>'ABCDEFGHJKLMNPRSTUVWXYZ'[Math.floor(Math.random()*23)]).join('');
 function dispatch(a){
+ if(a.t==='eg')a.guard=actionGuard(a);
  if(L.role==='client'){if(conn&&conn.open)conn.send({type:'act',a});else{L.err='Ikke koblet til verten ennå.';render()}return}
  apply(a,L.me);if(a.t==='mx'&&!L.dragging){broadcast();return}changed();broadcast();
 }
-function broadcast(){if(L.role!=='host')return;const msg={type:'state',S,now:Date.now()};conns.forEach(c=>{if(c.open)try{c.send(msg)}catch(e){}});store.set('falkenborg-v3-host',{code:L.code,S,t:Date.now()})}
+function broadcast(){if(L.role!=='host')return;const msg={type:'state',S,now:Date.now()};conns.forEach(c=>{if(c.open)try{c.send(msg)}catch(e){}});store.set('falkenborg-v4-host',{code:L.code,S,t:Date.now()})}
 function changed(){
+ if(S.phase==='play'&&S.round!==L.round){
+  L.round=S.round;L.sheet=null;L.intro=-1;L.out=0;L.twk=null;L.seen=L.snd=0;L.lastPart=null;L.marks=[];L.returnToLock=false;
+ }
  for(let k=L.snd;k<S.feed.length;k++){if(S.feed[k].k==='open')sfxOpen();if(S.feed[k].k==='wrong')sfxWrong()}
  L.snd=S.feed.length;mood();
  if(L.dragging){L.pending=true;return}render();
 }
 const hostPid=()=>S.host||(S.players[0]&&S.players[0].pid);
 function host(code,resume,tries){
+ if(L.skew&&L.takeover&&S.t0){S.t0-=L.skew;if(S.tEnd)S.tEnd-=L.skew}L.skew=0;
  L.role='host';L.code=code;L.status=L.takeover?'Du tar over som vert…':'Oppretter rommet…';L.err='';
  if(!resume){S=fresh();S.players=[{pid:L.pid,name:L.name||'Spiller 1',on:true}]}
  S.host=L.pid;L.me=Math.max(0,S.players.findIndex(p=>p.pid===L.pid));render();
@@ -1527,8 +1550,8 @@ function join(code,keep){
  peer.on('disconnected',()=>{setTimeout(()=>{try{peer.reconnect()}catch(e){}},1500)});
 }
 const fromSel=()=>{const e=$('from');return e?+e.value:0};
-function solo(){const fr=fromSel();L.role='solo';L.me=0;S=fresh();S.players=[{pid:L.pid,name:L.name||'Deg',on:true}];apply({t:'start',from:fr},0);L.intro=-1;L.out=0;L.fl=0;L.twk=null;changed()}
-function leave(){L.sentLook=undefined;L.ask=null;L.takeover=false;clearTimeout(retryT);if(L.role==='host')conns.forEach(c=>{try{c.send({type:'bye'})}catch(e){}});const pr=peer;peer=null;if(pr)setTimeout(()=>{try{pr.destroy()}catch(e){}},300);conn=null;conns.clear();if(L.role==='host')store.del('falkenborg-v3-host');L.role=null;L.code='';L.err='';L.status='';S=fresh();L.sheet=null;L.intro=-1;L.out=0;L.fl=0;L.twk=null;history.replaceState(null,'',location.pathname);render()}
+function solo(){L.skew=0;const fr=fromSel();L.role='solo';L.me=0;S=fresh();S.players=[{pid:L.pid,name:L.name||'Deg',on:true}];apply({t:'start',from:fr},0);L.intro=-1;L.out=0;L.fl=0;L.twk=null;changed()}
+function leave(){L.sentLook=undefined;L.ask=null;L.takeover=false;clearTimeout(retryT);if(L.role==='host')conns.forEach(c=>{try{c.send({type:'bye'})}catch(e){}});const pr=peer;peer=null;if(pr)setTimeout(()=>{try{pr.destroy()}catch(e){}},300);conn=null;conns.clear();if(L.role==='host')store.del('falkenborg-v4-host');L.role=null;L.code='';L.err='';L.status='';S=fresh();L.sheet=null;L.intro=-1;L.out=0;L.fl=0;L.twk=null;history.replaceState(null,'',location.pathname);render()}
 
 /* ---------- photo scenes + atmosphere ---------- */
 
@@ -1661,8 +1684,8 @@ function lobbyHtml(){
  const plist=()=>S.players.map((p,i)=>`<div class="pl"><span class="dot" style="background:${PC[i]}"></span>${esc(p.name)}${p.pid===hostPid()?' (vert)':''}${p.pid===L.pid?' · deg':''}<span class="on ${p.on?'':'off'}">${p.on?'tilkoblet':'borte'}</span></div>`).join('');
  if(!L.role){
   const urlCode=(new URLSearchParams(location.search).get('rom')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
-  const saved=store.get('falkenborg-v3-host');const canResume=saved&&saved.code&&Date.now()-saved.t<6*3600e3;
-  return bg+`<div class="story lob"><span class="k">Nøkkelhull · Falkenborg · 1938</span><h1>Den siste julesangen</h1><p>Lille julaften blir Wilhelm funnet død. Snøen har stengt veien, og morderen er i huset. Et samarbeidsspill for 1–8 spillere, hver på sin telefon. Hver del tar omtrent 20 minutter. Ha lyden på.</p>
+  const saved=store.get('falkenborg-v4-host');const canResume=saved&&saved.code&&Date.now()-saved.t<6*3600e3;
+  return bg+`<div class="story lob"><span class="k">Nøkkelhull · Falkenborg · 1938</span><h1>Den siste julesangen</h1><p>Lille julaften blir Wilhelm funnet død. Snøen har stengt veien, og morderen er i huset. Et samarbeidsspill for 1–8 spillere, hver på sin telefon. Klokken teller opp. Et feilforsøk legger til ett minutt, et hint to. Bare varslede valg kan koste dere seieren. Lyd er valgfritt.</p>
   <label for="nm">Navnet ditt</label><input id="nm" maxlength="18" autocomplete="nickname" value="${esc(L.name)}" placeholder="For eksempel Kari">
   ${urlCode?`<button class="go" data-a="join" data-c="${urlCode}" style="margin-top:14px">Bli med i rom ${urlCode}</button>`:''}
   <div class="row"><button class="go ${urlCode?'alt2':''}" data-a="host">Lag et rom</button><button class="go alt2" data-a="solo">Spill alene</button></div>
@@ -1673,8 +1696,8 @@ function lobbyHtml(){
 }
 function renderInner(){
  if(S.phase==='lobby'||!L.role){mountScene('lobby',0,false,'');$('ui').innerHTML=lobbyHtml();return}
- const i=L.me,l=left(),done=S.phase==='won';
- if(L.lastPart!==S.part){L.guest=null;L.evidence=null;L.speaker=0;L.shoe=0;L.year=1926;L.lastPart=S.part;L.sheet=null;game.classList.remove('peek')}
+ const i=L.me,l=scoreTime(),done=S.phase==='won';
+ if(L.lastPart!==S.part){L.marks=[];L.returnToLock=false;L.guest=null;L.evidence=null;L.speaker=0;L.shoe=0;L.year=1926;L.lastPart=S.part;L.sheet=null;game.classList.remove('peek')}
  const K=done||SCN[S.part]?1024/390:1;
  const hs=done?'':sporOf(S.part).map(sp=>{const f=(S.spor||[]).includes(sp.id);return `<g class="hs" data-a="spor" data-id="${sp.id}" transform="translate(${sp.x} ${sp.y}) scale(${K})"><circle r="22" fill="#000" opacity="0"/><circle r="8" fill="${f?'#ffd27a33':'none'}" stroke="#ffd27a" stroke-width="1.2" stroke-dasharray="2 3" opacity="${f?.9:.45}"/>${f?'<circle r="2" fill="#ffd27a"/>':''}</g>`}).join('')+ITEMS[S.part].map(it=>`<g class="hs mine" data-a="open" data-id="${it.id}" transform="translate(${it.x} ${it.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/><circle class="ring" r="17"/><circle r="3" fill="#ffd27a"/>${vSvg(it.id)}</g>`).join('')+(()=>{const Lk=LOCKS[S.part];return `<g class="hs" data-a="lock" transform="translate(${Lk.x} ${Lk.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/><circle r="15" fill="#0b1124cc" stroke="#8fe3ef" stroke-width="2"/><path d="M0 -7 a3.5 3.5 0 1 1 0 7 l3 6 h-6 l3 -6" fill="#8fe3ef"/>${vSvg('@lock')}</g>`})();
  const m=mountScene(done?'end':'p'+S.part,done?0:S.part,done,hs);
@@ -1689,7 +1712,7 @@ function renderInner(){
  const oldSheet=game.querySelector('.sheet'),keepSheet=sheet&&oldSheet&&oldSheet._html===sheet?oldSheet:null;
  let toast='';const f=local||S.feed.slice(L.seen).filter(e=>e.by!==i).pop();if(f&&!story)toast=`<div class="toast${prevToast.trim()===String(f.t).trim()?' still':''}" role="status"><span class="dot" style="background:${PC[f.by]||'#8fe3ef'}"></span> ${esc(f.t)}</div>`;
  const net=L.role==='client'?`<span class="net ${L.status?'bad':''}" title="${L.status?'Frakoblet':'Tilkoblet'}"></span>`:'';
- $('ui').innerHTML=`<div class="hud"><span class="tm${l<600?' low':''}">${mmss(l)}</span><div class="pt"><b>${done?'Ferdig':PARTS[S.part]}</b>${done?'':'<span class="pdl">Del '+(S.part+1)+'</span> · '}${net}<span class="dot" style="background:${PC[i]}"></span> ${esc(nm(i))}${L.code?' · rom '+esc(L.code):''}</div>${done?'':`<button class="ib hb" data-a="hints" aria-label="Hint" style="margin-right:6px">${ico.hint}${S.hints[S.part]?`<i class="hbn">${S.hints[S.part]}</i>`:''}</button>`}<button class="ib" data-a="askleave" aria-label="Tilbake til start" style="margin-right:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></button><button class="ib" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button></div>${m.html}${done?`<div class="story" style="background:linear-gradient(#05091400 0,#050914dd 45%,#050914f7 70%)"><span class="k">Brukt tid ${mmss(budget()-l)}</span><h1>${endingData[S.ending]?.[0]||"Saken er løst"}</h1><p>Hint brukt: ${S.hints.reduce((a,b)=>a+b,0)}. Feil forsøk: ${S.wrong}.</p><p>På forsiden kan dere velge hvilken del dere starter fra.</p><button class="go" data-a="again">Spill igjen</button><button class="go alt2" data-a="leave">Til forsiden</button></div>`:`<div class="inv">${inv}</div>`}${L.status&&!done?`<div class="toast" role="status">${esc(L.status)}</div>`:''}${keepSheet?'<div id="shph"></div>':sheet}${toast}${story}`;
+ $('ui').innerHTML=`<div class="hud"><span class="tm" aria-label="Spilletid inkludert tillegg">${mmss(l)}</span><div class="pt"><b>${done?'Ferdig':PARTS[S.part]}</b>${done?'':'<span class="pdl">Del '+(S.part+1)+'</span> · '}${net}<span class="dot" style="background:${PC[i]}"></span> ${esc(nm(i))}${L.code?' · rom '+esc(L.code):''}</div>${done?'':`<button class="ib hb" data-a="hints" aria-label="Hint" style="margin-right:6px">${ico.hint}${S.hints[S.part]?`<i class="hbn">${S.hints[S.part]}</i>`:''}</button>`}<button class="ib" data-a="askleave" aria-label="Tilbake til start" style="margin-right:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></button><button class="ib" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button></div>${m.html}${done?`<div class="story" style="background:linear-gradient(#05091400 0,#050914dd 45%,#050914f7 70%)"><span class="k">Falkenborg gods</span>${finalTime()}<h1>${endingData[S.ending]?.[0]||"Saken er løst"}</h1><p>Hint brukt: ${S.hints.reduce((a,b)=>a+b,0)}. Feil forsøk: ${S.wrong}.</p><p>På forsiden kan dere velge hvilken del dere starter fra.</p>${L.role==="client"?"<p>Verten kan starte en ny runde.</p>":'<button class="go" data-a="again">Spill igjen</button>'}<button class="go alt2" data-a="leave">Til forsiden</button></div>`:`<div class="inv">${inv}</div>`}${L.status&&!done?`<div class="toast" role="status">${esc(L.status)}</div>`:''}${keepSheet?'<div id="shph"></div>':sheet}${toast}${story}`;
  afterMount(m);
  if(!twRaf)typer();
  if(!lysRaf&&$('lys'))lysTick();
@@ -1713,7 +1736,8 @@ function typer(){const st=game.querySelector('.story[data-tw]');if(!st){twRaf=0;
  const ps=[...st.querySelectorAll('p.tw')];let n=L.twd?1e9:Math.floor((performance.now()-L.twt)/1000*42),all=true;
  ps.forEach(p=>{const tv=p.firstChild,th=p.lastChild,full=p._f||(p._f=th.textContent);const k=Math.max(0,Math.min(full.length,n));n-=full.length+18;if(tv.textContent.length!==k){tv.textContent=full.slice(0,k);th.textContent=full.slice(k)}if(k<full.length)all=false});
  st.classList.toggle('done',all);if(all){twRaf=0;return}twRaf=requestAnimationFrame(typer)}
-setInterval(()=>{if(S.phase!=='play')return;const l=left();const e=game.querySelector('.tm');if(e){e.textContent=mmss(l);e.classList.toggle('low',l<600)}},1000);
+setInterval(()=>{if(S.phase!=='play')return;const e=game.querySelector('.tm');if(e)e.textContent=mmss(scoreTime())},1000);
+
 
 /* ---------- drag: wheel and telescope ---------- */
 function endDrag(){L.dragging=false;if(L.pending){L.pending=false;render()}}
@@ -1754,7 +1778,7 @@ game.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;audio();
  if(a==='playroll'){playRoll(b);return}if(a==='points'){const off=b.parentElement.classList.toggle('quiet');b.textContent=off?'Vis merker':'Skjul merker';b.setAttribute('aria-pressed',String(!off));return}
  if(a==='host'){host(newCode(),false);return}
- if(a==='resume'){const s=store.get('falkenborg-v3-host');if(s){S=s.S;host(s.code,true)}return}
+ if(a==='resume'){const s=store.get('falkenborg-v4-host');if(s){S=s.S;host(s.code,true)}return}
  if(a==='join'){join(b.dataset.c);return}
  if(a==='joincode'){const c=($('code').value||'').toUpperCase();if(c.length===4)join(c);else{L.err='Romkoden har fire bokstaver.';render()}return}
  if(a==='solo'){solo();return}
@@ -1768,11 +1792,20 @@ game.addEventListener('click',e=>{
  if(a==='askleave'){L.ask='leave';render();return}
  if(a==='noleave'){L.ask=null;render();return}
  if(a==='snd'){L.sound=!L.sound;store.set('falkenborg-snd',L.sound?'1':'0');audio();mood();render();return}
+ if(a==='review'){
+  const target=b.dataset.id;
+  L.evidence=target;L.returnToLock=true;L.sheet='@case';
+  if(target==='9/f9r1'&&!discovered('f9r1'))dispatch({t:'examine',id:'f9r1'});
+  render();return
+ }
  if(a==='fileopen'){L.evidence=b.dataset.id;render();const panel=game.querySelector('.sb');if(panel)panel.scrollTop=0;return}
- if(a==='fileback'){L.evidence=null;render();return}
+ if(a==='fileback'){closeFile();return}
+
  if(a==='inspect'){
   const id=b.dataset.id;
-  if(id.startsWith('guest'))L.guest=folk[+id.slice(5)];
+  if(id==='resetmarks')L.marks=[];
+  else if(id.startsWith('filter')){const j=+id[6],x=+id[7];L.marks||=[];L.marks[j]=L.marks[j]===x?null:x}
+  else if(id.startsWith('guest'))L.guest=folk[+id.slice(5)];
   else if(id.startsWith('year'))L.year=+id.slice(4);
   else if(id.startsWith('sole'))L.shoe=+id.slice(4);
   else if(id.startsWith('who'))L.speaker=+id.slice(3);
@@ -1781,10 +1814,10 @@ game.addEventListener('click',e=>{
  }
  if(a==='eg'&&b.dataset.v.startsWith('seat:')){
   const j=Number(b.dataset.v.slice(5));
-  if(!L.guest){if(chosen()[j]){L.guest=chosen()[j];render()}else{L.guest=folk.find(v=>!chosen().includes(v));render()}return}
+  if(!L.guest){if(chosen()[j]){L.guest=chosen()[j];render()}return}
   const n=folk.indexOf(L.guest);L.guest=null;dispatch({t:'eg',k:b.dataset.k,v:'place:'+j+':'+n});return
  }
- if(a==='case')L.evidence=null;
+ if(a==='case'||a==='tab'||a==='close'||a==='open'||a==='lock'){L.returnToLock=false;L.evidence=null}
 
  if(a==='open'||a==='tab'){L.sheet=b.dataset.id;if(L.sheet==='@case')L.evidence=null;if(L.sheet[0]!=='@'){markExamined(L.sheet);if(L.role==='client')render()}else render();return}
  if(a==='theirs'){local={by:+b.dataset.o,t:`Det ligger noe her, men ${nm(+b.dataset.o)} har det. Spør hva de ser.`};render();clearTimeout(lt);lt=setTimeout(()=>{local=null;render()},3000);return}
@@ -1860,10 +1893,11 @@ game.addEventListener('click',e=>{
  if(a==='txttry'){const v=($('txt7')||{}).value||'';dispatch({t:'txt',v});dispatch({t:'try'});return}
  if(a==='eg'){dispatch({t:'eg',k:b.dataset.k,v:b.dataset.v});return}
  if(a==='egl'){egLocal(b.dataset.k,b.dataset.v);render();return}
- if(a==='try'){dispatch({t:'try',key:b.dataset.id,confirm:b.dataset.confirm==='1'});return}
+ if(a==='try'){dispatch({t:'try',key:b.dataset.id,confirm:b.dataset.confirm==='1',guard:b.dataset.version});return}
  if(a==='bkr'){L.lt=false;dispatch({t:'bkr'});return}
  if(a==='bturn'){L.lt=false;dispatch({t:'bt',x:+b.dataset.x,y:+b.dataset.y,v:+b.dataset.v});return}
- if(a==='again'){L.intro=-1;L.out=0;L.fl=0;L.twk=null;L.sheet=null;dispatch({t:'again'});return}
+ if(a==='again'&&L.role!=='client'){dispatch({t:'again'});return}
+
 });
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&A&&A.ctx.state==='suspended')A.ctx.resume()});
 
@@ -1933,8 +1967,8 @@ function falkTry(a,by,say){
  if(S.confirm&&a.confirm!==true)return;
  S.confirm=false;
  if(!answerOK()){
-  S.wrong++;S.pen+=60;S.bad=true;
-  if(k==='8-1'){S.smoke=(S.smoke||0)+1;if(S.smoke>=2)return finish('smoke')}
+  S.wrong++;S.pen+=60;S.bad=chosen().join('|');
+  if(k==='8-1'){S.failedVents=chosen().join('|');S.smoke=(S.smoke||0)+1;if(S.smoke>=2)return finish('smoke')}
   if(k==='9-1')return finish('escape');
   say(nm(by)+' prøvde låsen. Endre svaret. +1 minutt.','wrong');return
  }
@@ -1958,7 +1992,7 @@ function falkLock(){
  const [prompt,list,ans]=question(),k=stepKey(),v=chosen(),n=ans.split('|').length;
  const selection='<div class="fanswer">'+(v.filter(Boolean).map(esc).join(' → ')||'Ingen valg ennå')+'</div>';
  let controls='';
- if(S.confirm)controls=selection+'<p role="alert"><b>'+riskText()+'</b></p>'+choose('Gå tilbake','cancel');
+ if(S.confirm)controls=selection+'<p role="alert" class="warn"><b>'+riskText()+'</b></p>'+choose('Gå tilbake','cancel');
  else{
  if(slots[k])controls=workshop(k,v);
 
@@ -1973,8 +2007,8 @@ function falkLock(){
  if(k==='8-2')controls+=S.savedReport?'<p>Originalrapporten er sikret.</p>':choose('Ta med originalrapporten','save');
  controls+='<div class="fkrow">'+(slots[k]||multi[k]?'':choose('Angre','undo'))+choose('Nullstill','clear')+'</div>';
  }
- const warning=S.bad?'<p role="alert"><b>'+(k==='8-1'?'Røyken stiger. Én feil igjen!':'Feil kombinasjon. +1 minutt.')+' Endre svaret.</b></p>':'';
- return '<div class="fdoc"><b>Oppgave '+((S.sub||0)+1)+' av '+rooms[S.part][5].length+'</b><p>'+prompt+'</p>'+warning+controls+'</div><button class="go" data-a="try" data-id="'+k+'" data-confirm="'+(S.confirm?'1':'0')+'" '+(!enough()||S.bad?'disabled':'')+'>'+(S.confirm?'Bekreft valget':k==='8-1'?'Aktiver spjeldene':k==='9-1'?'Legg fram anklagen':'Kontroller')+'</button>'
+ const warning=S.bad?'<p role="alert"><b>'+(k==='8-1'?'Denne kombinasjonen slapp inn røyk. Velg en annen. Én feil igjen!':'Feil kombinasjon. +1 minutt.')+' Endre svaret.</b></p>':'';
+ return '<div class="fdoc"><b>Oppgave '+((S.sub||0)+1)+' av '+rooms[S.part][5].length+'</b><p>'+prompt+'</p>'+warning+controls+'</div><button class="go" data-a="try" data-id="'+k+'" data-version="'+actionVersion()+'" data-confirm="'+(S.confirm?'1':'0')+'" '+(!enough()||S.bad?'disabled':'')+'>'+(S.confirm?'Bekreft valget':k==='8-1'?'Aktiver spjeldene':k==='9-1'?'Legg fram anklagen':'Kontroller')+'</button>'
 }
 // Local inspection, shared evidence. Only mark discoveries after deliberate interaction.
 const folk=['Henrik','Victoria','Elisabeth','Alexander','Arthur','Ingrid','Erik','Olav'];
@@ -2002,7 +2036,7 @@ function caseFile(){
  const old=S.part;
  if(L.evidence){
   const [r,id]=L.evidence.split('/'),i=+r,doc=ITEMS[i]?.find(it=>it.id===id);
-  if(doc&&i<=old&&(i<old||discovered(id)))return '<button class="fk" data-a="fileback">‹ Alle rom</button><div class="pcard fdoc"><h3>'+PARTS[i]+' · '+doc.t+'</h3>'+fkDoc(doc)+'</div>'
+  if(doc&&i<=old&&(i<old||discovered(id)||L.returnToLock))return '<button class="fk" data-a="fileback">‹ '+(L.returnToLock?'Til anklagen':'Alle rom')+'</button><div class="pcard fdoc"><h3>'+PARTS[i]+' · '+doc.t+'</h3>'+fkDoc(doc)+'</div>'
  }
  let opened=0;
  const html=rooms.slice(0,old+1).map((r,i)=>{
@@ -2031,19 +2065,81 @@ function wiring(){
  });
  return '<svg viewBox="0 0 245 250" style="width:100%;font:600 15px Georgia;fill:#362612" role="img" aria-label="Ledninger fra symboler til sikringer">'+s+'</svg><details><summary>Les koblingene som tekst</summary>'+symbols.map((v,i)=>v+' → '+(i+1)).join(' · ')+'</details>'
 }
+// Tailor's order book. Each clue halves the list. Players compare locally
+// so they can discuss alternatives without moving another player's filter.
+const traits=[['Ett punkt','To punkter'],['Blått fôr','Rødt fôr'],['Glatt bånd','Flettet bånd']];
+const tailoring=[[1,1,0],[0,0,1],[0,1,1],[1,0,0],[1,1,1],[0,1,0],[1,0,1],[0,0,0]];
+function roster(){
+ const marks=L.marks||[],matching=tailoring.map((row,i)=>({row,i})).filter(({row})=>row.every((v,j)=>marks[j]==null||marks[j]===v));
+ return '<p>Velg ett kjennetegn om gangen. Trykk igjen for å fjerne et valg. Bare din skjerm endres.</p>'+
+ traits.map((pair,j)=>'<div class="duo">'+pair.map((v,i)=>examine('filter'+j+i,v,marks[j]===i)).join('')+'</div>').join('')+
+ '<p role="status"><b>'+matching.length+' av 8 passer</b> · '+examine('resetmarks','Vis alle')+'</p>'+
+ matching.map(({row,i})=>'<div class="witness">'+face(i)+'<div><b>'+folk[i]+'</b><br>'+row.map((v,j)=>traits[j][v]).join(' · ')+'</div></div>').join('')+
+ '<p>Se Stolen, Kamera og Beslag i saksmappa. Gå til Låsen for å svare.</p>'
+}
+function moneyTrail(){
+ const solved=S.part===9&&S.sub>=2;
+ return field('Vedlegg · bankkvittering nr. 81','Utbetalt fra stiftelsen til privatkonto 17. Beløpet er bokført som vedlikehold, men verkstedet har ikke sendt noen faktura. Banken har skjult navnet på kontoeieren til lensmannen kommer.'+(solved?'<p><b>Bankens bekreftelse</b> · Konto 17 tilhører Arthur Berg.</p>':''))
+}
+function accusationReview(){
+ return '<div class="review"><b>Kontroller bevisene før dere velger</b><p>Hvor mange punkter har knappen? Hvilken farge har fôret? Hva slags bånd sitter på våpenet?</p>'+
+ [['0/f0r2','Stolen'],['2/f2r0','Kamera'],['8/f8r2','Beslag'],['9/f9r1','Register']].map(([id,t])=>'<button class="fk" data-a="review" data-id="'+id+'">'+t+'</button>').join(' ')+'</div>'
+}
+function elapsed(){return S.t0?Math.max(0,Math.floor(((S.tEnd||Date.now()+L.skew)-S.t0)/1000)):0}
+function scoreTime(){return elapsed()+S.pen}
+function finalTime(){
+ return '<p class="tally">Spilletid '+mmss(elapsed())+' · Tillegg '+mmss(S.pen)+'<br>Samlet tid '+mmss(scoreTime())+'</p>'
+}
+function actionVersion(){return [S.round||0,stepKey(),S.revision||0].join('/')}
+function visibleClue(id){return ITEMS[S.part].some(d=>d.id===id)}
+function annotate(docId){
+ if(!discovered(docId))markExamined(docId);else render()
+}
+function closeFile(){
+ L.evidence=null;
+ if(L.returnToLock){L.returnToLock=false;L.sheet='@lock'}
+ render()
+}
+
+// Compare only the control being touched, so teammates can still change different switches.
+function actionGuard(action){
+ if(action.t==='try')return actionVersion();
+ const k=stepKey(),v=String(action.v),p=chosen(),parts=v.split(':');
+ let field=actionVersion();
+ if(parts[0]==='place')field=[p[+parts[1]],p.indexOf(folk[+parts[2]])];
+ else if(['prev','next'].includes(parts[0]))field=p[+parts[1]]||'-';
+ else if(multi[k]&&question()[1].split('|').includes(v))field=p.includes(v);
+ return JSON.stringify([S.round||0,k,!!S.confirm,field]);
+}
+function synchronizeChoice(a,by){
+ if(a.guard!==undefined&&a.guard!==actionGuard(a))return false;
+ const mark=()=>JSON.stringify([S.phase,S.part,S.sub,chosen(),S.confirm,S.smoke,S.bad,S.savedReport,S.moved]);
+ const before=mark(),failed=S.bad;
+ if(a.t==='eg'){
+  falkAction(a);
+  if(failed&&failed===chosen().join('|'))S.bad=failed;
+  if(stepKey()==='8-1'&&S.failedVents===chosen().join('|'))S.bad=S.failedVents
+ }else falkTry(a,by,(t,k)=>S.feed.push({by,t,k:k||''}));
+ if(mark()!==before)S.revision=(S.revision||0)+1;
+ return true
+}
+
 function fkDoc(doc){
  const t=doc.t,txt=esc(doc.txt),desc='<p>'+txt+'</p>';
  let body=desc;
  switch(t){
- case 'Fotografiet': body='<figure class="print"><div class="still" role="img" aria-label="Fra vinduet mot peisen står vase, lysestake, bjelle og klokke."></div><figcaption>Salongen · 23. XII. 1938 · 21.45</figcaption></figure><details><summary>Les motivbeskrivelsen</summary>Fra vinduet mot peisen står en vase, en lysestake, en bjelle og en bordklokke.</details>'+examine('reverse','Snu fotografiet')+(discovered('reverse')?field('På baksiden','Ingrid skrev med blyant «Rett før dette bildet tok jeg begge sølvfalkene ut av esken. Jeg festet én på hver av Arthurs mansjetter mens han holdt lampen for fotografen.»'):'');break;
+ case 'Fotografiet':body='<figure class="print"><div class="still" role="img" aria-label="Fra vinduet mot peisen står vase, lysestake, bjelle og klokke."></div><figcaption>Salongen · 23. XII. 1938 · 21.45</figcaption></figure><details><summary>Les motivbeskrivelsen</summary>Fra vinduet mot peisen står en vase, en lysestake, en bjelle og en bordklokke.</details>'+examine('reverse','Snu fotografiet')+(discovered('reverse')?field('Ingrids notat på baksiden','«Klokken 21.20 gikk jeg over mansjettene til alle åtte. Hver og én bar begge sølvfalkene. Jeg festet dem med en sikkerhetstråd. Den må ryke hvis noen tar dem av.»'):'');break;
+
  case 'Graveringer':body=desc+'<div class="four">'+['Bjelle','Klokke','Lysestake','Vase'].map((v,i)=>examine('metal'+i,v+'<br><strong>'+(discovered('metal'+i)?['➶ Fugl','♛ Krone','★ Stjerne','☾ Måne'][i]:'Snu ↻')+'</strong>',discovered('metal'+i))).join('')+'</div>';break;
- case 'Stolen':body=S.moved?prop(0)+field('Under stolen','En mansjettknapp i sølv. En falk med spredte vinger.')+'<p>Stolbeina passer nå i merkene i teppet.</p>':desc+choose('Skyv stolen tilbake','chair');break;
+ case 'Stolen':body=S.moved||S.part>0?prop(0)+field('Under stolen','En mansjettknapp av sølv. På baksiden av falken er det slått inn <b>to punkter ··</b>. En bit av sikkerhetstråden henger fast i hempen.')+'<p>Stolbeina passer i fordypningene. Ved siden av ligger en avrevet tråd.</p>':desc+choose('Skyv stolen tilbake','chair');break;
+
  case 'Lommeuret':body=pocketWatch()+desc+'<details><summary>Hjelp til å lese viserne</summary>Den korte står like etter ti om kvelden. Tell minuttstrekene med klokken fra tolv. Den lange står på strek sju.</details>';break;
- case 'Glass':body=prop(1)+desc+'<div class="glassRack">'+[4,7,2,9,5,1,8,3,6,1].map((v,i)=>examine('glass'+i,discovered('glass'+i)?'<b>'+v+'</b>':'<svg viewBox="0 0 40 48" width="29" height="34" aria-label="Snu glass '+(i+1)+'"><path d="M8 4H32Q36 26 20 26Q4 26 8 4ZM20 26V43M10 43H30" stroke="currentColor" fill="none" stroke-width="2"/></svg>',discovered('glass'+i))).join('')+'</div><details><summary>Løft brettet</summary>21.52. Nytt glass til verten. A.B. hentet det gamle.</details>';break;
+ case 'Glass':body=prop(1)+desc+'<div class="glassRack">'+[4,7,2,9,5,1,8,3,6,1].map((v,i)=>examine('glass'+i,discovered('glass'+i)?'<b>'+v+'</b>':'<svg viewBox="0 0 40 48" width="29" height="34" aria-label="Snu glass '+(i+1)+'"><path d="M8 4H32Q36 26 20 26Q4 26 8 4ZM20 26V43M10 43H30" stroke="currentColor" fill="none" stroke-width="2"/></svg>',discovered('glass'+i))).join('')+'</div><details><summary>Løft brettet</summary>21.52. Ett glass skiftet ut på grunn av et hakk i kanten. Det nye fikk samme plassnummer. – Ingrid</details>';break;
  case 'Erik':body='<div class="witness">'+face(6)+desc+'</div>';break;
  case 'Avhør':{const i=L.speaker??0;body='<div class="witness">'+face(i)+'<div><b>'+folk[i]+'</b><br>'+titles[i]+'<p>«'+testimony[i]+'»</p></div></div><div class="people">'+folk.map((n,j)=>examine('who'+j,face(j)+n,j===i)).join('')+'</div>';break}
  case 'Bilder':body=field('Kontaktark · 22.05–22.08',[3,5,7].map((i,j)=>'<div class="witness">'+face(i)+'<p>'+folk[i]+' · '+['Storhallen','Kjøkkenet','Drivhuset'][j]+'<br>19 av 19 bilder</p></div>').join(''))+'<p>Ingen av kameraene dekket musikkrommet.</p>';break;
- case 'Kamera':body=prop(2)+desc;break;
+ case 'Kamera':body=prop(2)+desc+field('Forstørrelse · speilet i salen','På ett bilde ser vi en hånd med en spiss gjenstand. Wilhelm griper tak i ermet. Et fargebilde tatt med blitz viser <b>rødt fôr</b> på innsiden. Ansiktet er utenfor rammen. På neste bilde faller en sølvfalk ned ved stolen.');break;
+
  case 'Dukkene':body=prop(3)+desc;break;
  case 'Bunnplate':body=desc+'<div class="fkrow">'+[1926,1938].map(y=>examine('year'+y,y,(L.year||1926)===y)).join('')+'</div><div class="blueprint">'+['A1','B1','C1','A2','B2','C2'].map(cell=>'<div>'+cell+'<br>'+((L.year===1938&&cell==='B2')||cell==='C1'?'▰ Mur':'◰ Dør')+'</div>').join('')+'</div>';break;
  case 'Fotografier':case 'Album':{let furniture=t==='Album'?[['Seng',1,2],['Vugge',2,1,true],['Skrivebord',1,0]]:[['Bokhylle',0,1],['Piano',1,0],['Skjenk',0,1,true]];
@@ -2058,9 +2154,11 @@ function fkDoc(doc){
  case 'Bilag':body=['Falk + rose|43','Rose + hjort|50','Falk + hjort|61'].map((s,i)=>field('Bilag 00'+(i+1),s.replace('|','　=　'))).join('');break;
  case 'Skive':body=prop(7)+desc;break;
  case 'Beslag':body=prop(8)+desc;break;
- case 'Original':case 'Avskrift':body=field(t+' · lensmannskontoret',txt)+(t==='Original'&&S.part===8?(S.savedReport?'<div class="stamp">Sikret</div>':choose('Ta med originalrapporten','save')):'');break;
- case 'Mansjett':body=prop(0)+desc;break;
- case 'Forklaring':body='<div class="witness">'+face(4)+desc+'</div>';break;
+ case 'Original':case 'Avskrift':body=field(t+' · lensmannskontoret',txt)+(t==='Original'?moneyTrail():'')+(t==='Original'&&S.part===8?(S.savedReport?'<div class="stamp">Sikret</div>':choose('Ta med originalrapporten','save')):'');break;
+ case 'Register':body=desc+roster();break;
+
+ case 'Forklaring':body=field('Fotografens forklaring',txt);break;
+
  default:body=field('Falkenborg · '+t,txt);
  }
  return '<div class="fdoc">'+body+'</div>'
@@ -2073,7 +2171,7 @@ function detectiveHint(){
  ['Sammenlign fotografiet og undersidene av de fire gjenstandene.','Ingrid nevner en ujevnhet i teppet.'],
  ['De to nærmest verten sitter rett overfor hverandre.','Snu glassene på brettet og se om et tall dukker opp to ganger.'],
  ['Gå tilbake til lommeuret i saksmappa.','En reparasjon og en forseglet dør avslører to usannheter.','Skill mellom bevist, motbevist og uavklart.'],
- ['Navneskiltet viser hvilke bilder som er speilvendt.','Bytt mellom årstallene og følg én rute om gangen.','Hvilken bokstav mangler en attest?'],
+ ['Navneskiltet viser hvilke bilder som er speilvendt.','Bytt mellom årstallene og følg én rute om gangen.','Hvilken av initialene under dukkene har ingen fødselsattest?'],
  ['Finn den ene bryteren med kjent stilling.','Følg én ledning om gangen.','Forsinkelsen løp ut da det ble mørkt.'],
  ['Tell naglene og se på begge kantene.','Finn avtrykket som ble tråkket på først.','Les begge innføringene i værjournalen.'],
  ['Finn startkanten og let etter samme symbol i neste skjøt.','Se etter den første sekvensen som skiller rullene.'],
@@ -2112,7 +2210,7 @@ function enhanceLock(k,v,content){
  if(k==='4-1')return '<div class="panel38 fuses">'+Array.from({length:8},(_,i)=>choose('<i></i>'+(i+1)+' · '+(v.includes(String(i+1))?'Inn':'Ut'),String(i+1),v.includes(String(i+1))?'lit':'')).join('')+'</div>';
  if(k==='6-0')return '<div class="filmline">'+Array.from({length:6},(_,i)=>'<b>'+(v[i]||'·')+'</b>').join('')+'</div>'+content;
  if(k==='9-0')return '<ol class="time38">'+Array.from({length:5},(_,i)=>'<li>'+(v[i]||'…')+'</li>').join('')+'</ol>'+content;
- if(k==='9-1'&&v.length===0)return '<p>Hvem?</p><div class="people">'+folk.map((n,i)=>choose(face(i)+n,n)).join('')+'</div>';
+ if(k==='9-1'&&v.length===0)return accusationReview()+'<p>Hvem?</p><div class="people">'+folk.map((n,i)=>choose(face(i)+n,n)).join('')+'</div>';
  return content
 }
 
