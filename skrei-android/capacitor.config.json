@@ -1,0 +1,7 @@
+{
+  "appId":"com.northernlightsmysteries.skrei",
+  "appName":"Skrei",
+  "webDir":"www",
+  "backgroundColor":"#0b1124",
+  "android":{"allowMixedContent":false,"webContentsDebuggingEnabled":false}
+}

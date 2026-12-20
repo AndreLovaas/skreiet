@@ -1,0 +1,13 @@
+import {cpSync,rmSync,readFileSync,mkdirSync,existsSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+process.chdir(fileURLToPath(new URL('.',import.meta.url)));
+const html=readFileSync('../index.html','utf8');
+const files=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','vendor/peerjs.min.js','vendor/qrcode.min.js'];
+if(html.includes('src="skrei-en.js"'))files.push('skrei-en.js');
+const images=new Set([...html.matchAll(/img\/[a-z0-9_/-]+\.(?:jpg|png|webp)/gi)].map(m=>m[0]));
+for(const boat of ['lyra','b1','b2','b3','b4','lang'])images.add('img/'+boat+'.webp');
+for(const watch of ['armbandsur','lommeur'])images.add('img/rekv/'+watch+'.jpg');
+rmSync('www',{force:true,recursive:true});
+mkdirSync('www',{recursive:true});
+for(const name of [...files,...images])cpSync('../'+name,'www/'+name);
+console.log('Skrei · '+images.size+' bilder og '+files.length+' spillfiler klare');
