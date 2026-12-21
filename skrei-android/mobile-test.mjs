@@ -89,8 +89,17 @@ try{
     const key=page.locator('.bolt [data-j="'+j+'"]');
     for(let k=0;k<count;k++)await key.tap();
    }
-   assert.ok(await page.locator('.slideBolt').isEnabled());
-   await tap('close');
+   const bolt=page.locator('.slideBolt');
+   assert.ok(await bolt.isEnabled());
+   await bolt.scrollIntoViewIfNeeded();
+   const box=await bolt.boundingBox(),x=box.x+box.width/2,y=box.y+box.height/2;
+   await page.mouse.move(x,y);
+   await page.mouse.down();
+   await page.mouse.move(x+box.width*.2,y,{steps:6});
+   await page.mouse.up();
+   await page.waitForFunction(()=>document.querySelector('.pt b')?.textContent.includes('3 ·'));
+   await page.goto('http://localhost/index.html?test=1');
+   continue;
   }
   if(part===6||part===8||part===9){
    await page.locator('.inv [data-a=case]').tap();
