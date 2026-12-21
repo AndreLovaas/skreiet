@@ -16,10 +16,32 @@ function load(memory=new Map(),query='',native=false){
  // Exercise the actual rules and sheet generators without running canvas animations.
  vm.runInNewContext(fs.readFileSync('skrei-en.js','utf8'),ctx);
  vm.runInNewContext('{'+source.replace('function mountScene(key,part,dark,hs){','function mountScene(key,part,dark,hs){return {html:"",hs};')
-  .replace(/\}\s*$/, 'globalThis.api={get state(){return S},L,apply,dispatch,solo,leave,host,join,fromHtml,joinUrl,sheetBody,ITEMS,lobbyHtml,STORY,OUTRO,FLUKT,HINTS,PARTS,LOCKS,LOCKN,solved,canStart,resumeSolo,savedSolo,switchLanguage,tr,decodedWords,nextBoatMove,lightOn,tideHeight,savedRoom,hostPid};}'),ctx,{filename:'index.html'});
+  .replace(/\}\s*$/, 'globalThis.api={get state(){return S},L,apply,dispatch,solo,leave,host,join,fromHtml,joinUrl,sheetBody,ITEMS,lobbyHtml,STORY,OUTRO,FLUKT,HINTS,PARTS,LOCKS,LOCKN,solved,canStart,resumeSolo,savedSolo,switchLanguage,tr,decodedWords,afterCase,storyHtml,nextBoatMove,lightOn,tideHeight,savedRoom,hostPid};}'),ctx,{filename:'index.html'});
  return {api:ctx.api,ui,el,getPeer:()=>peer,win:ctx.window};
 }
 const first=[8,4,3,1],route=[[0,4,4,1],[1,1,2],[2,2,0],[3,5,4],[5,3,4],[6,1,1],[7,0,4],[10,4,0],[0,4,2,1],[0,4,2,0],[0,5,2,1],[10,4,4],[0,4,3,0],[0,3,3,0],[2,3,0],[8,5,2],[6,3,1],[1,1,0],[9,3,2],[4,2,1],[0,0,3,0],[0,0,2,1],[0,0,0,1],[1,1,2],[0,0,0,0],[0,1,0,0],[4,2,2],[0,2,0,1]];
+const verdict=[[2,5,3,0,4],[1,2,3],[1,0,2],[3,1,2,2,0]];
+function hearingStep(g,step,guest=g){
+ const pick=(v,j)=>(j%2?guest:g).dispatch({t:'pin10',step,v,j});
+ assert.match(g.sheetBody('@lock'),new RegExp('data-stage="'+step+'"'));
+ assert.equal(g.state.phase,'play');
+ const pen=g.state.pen;
+ const help={t:'help10',v:0,step};
+ guest.dispatch(help);g.dispatch(help);assert.equal(g.state.pen,pen+120);
+ assert.equal(g.state.hearing.help[step],1);assert.match(guest.sheetBody('@hint'),/Hint 1/);
+ const submit={t:'test10',step};
+ g.dispatch(submit);assert.equal(g.state.pen,pen+120);
+ const wrong=verdict[step].slice();wrong[0]=step===0?1:0;
+ wrong.forEach(pick);guest.dispatch(submit);assert.equal(g.state.pen,pen+180);
+ assert.match(g.sheetBody('@lock'),/role="alert"/);
+ g.dispatch(submit);assert.equal(g.state.pen,pen+180);
+ if(!step){g.dispatch({t:'clear10',step});verdict[step].forEach(pick)}
+ else pick(verdict[step][0],0);
+ guest.dispatch(submit);g.dispatch(submit);
+ if(step<3){assert.equal(g.state.hearing.step,step+1);assert.equal(guest.state.hearing.picks.length,0)}
+ else assert.equal(guest.state.phase,'won');
+}
+
 function play(language){
  const memory=new Map([['skreiet-max','10']]);
  for(const query of ['','?play=1','?app=1','?play=0&from=10']){
@@ -61,7 +83,19 @@ function play(language){
    case 6:act('kurs',60);act('dist',21);act('sender',1);act('try');assert.equal(g.state.part,6);act('sender',0);break;
    case 7:[...'452163136254513426624315245631361542'].forEach((n,i)=>act('su',+n,{i}));break;
    case 8:act('ku',7);[6,8,2,4].forEach(n=>act('kc',n));break;
-   case 9:[4,2,1,2].forEach((v,j)=>act('ac',v,{j}));break;
+   case 9:{
+    g.L.ctab=3;assert.equal(g.sheetBody('@case').match(/class="fNote"/g).length,9);g.L.ctab=0;
+    [4,2,1,2].forEach((v,j)=>act('ac',v,{j}));act('try');assert.equal(g.state.phase,'play');
+    for(let step=0;step<4;step++){
+     hearingStep(g,step);
+     if(step===1){g.leave();g=load(memory).api;g.resumeSolo();assert.equal(g.state.hearing.step,2)}
+    }
+    assert.equal(g.state.hints[9],4);
+    assert.match(g.afterCase(),language==='en'?/last print/:/siste avtrykket/);
+    g.L.epilogue=1;assert.match(g.afterCase(),/H. JOHANSEN/);
+    g.L.epilogue=2;assert.match(g.afterCase(),/8431/);
+    break;
+   }
   }
   act('try');assert.equal(g.solved.has(p),true,'Del '+(p+1));
   if(p<9){
@@ -100,7 +134,7 @@ function pair(hostMemory){
 }
 {
  const {h,c}=pair(memory);h.dispatch({t:'start',from:9});assert.equal(c.solved.size,0);
- [4,2,1,2].forEach((v,j)=>h.dispatch({t:'ac',j,v}));h.dispatch({t:'try'});
+ for(let k=0;k<4;k++)hearingStep(h,k,c);
  assert.equal(c.solved.size,1);assert.equal(c.solved.has(9),true);assert.equal(c.canStart(8),false);
  h.dispatch({t:'again'});assert.equal(c.L.intro,-1);
 }
@@ -133,9 +167,9 @@ console.log('PASS · simulert vert og gjest på ulike språk, låst start, felle
  const {h,c,b,y}=pair(memory);h.dispatch({t:'start',from:9});
  h.dispatch({t:'notes',v:'A'});c.dispatch({t:'notes',v:'B'});
  assert.equal(h.state.teamNotes.join(),'A,B');assert.equal(c.state.teamNotes.join(),'A,B');
- y.emit('close');assert.equal(c.L.role,'client');
+ hearingStep(h,0,c);y.emit('close');assert.equal(c.L.role,'client');
  b.getPeer().emit('error',{type:'peer-unavailable'});assert.equal(c.L.role,'host');
- b.getPeer().emit('open');assert.equal(c.savedRoom().S.part,9);assert.equal(c.canStart(9),false);
+ b.getPeer().emit('open');assert.equal(c.savedRoom().S.part,9);assert.equal(c.savedRoom().S.hearing.step,1);assert.equal(c.canStart(9),false);
 }
 {
  const {h,c,b,y}=pair(new Map());h.dispatch({t:'start',from:0});

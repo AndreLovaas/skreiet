@@ -91,6 +91,25 @@ try{
    await page.setViewportSize({width:360,height:640});
    await tap('close');
   }
+  if(part===9){
+   await page.locator('.inv [data-a="lock"]').tap();
+   for(const [step,row] of [[2,5,3,0,4],[1,2,3],[1,0,2],[3,1,2,2,0]].entries()){
+    const board=page.locator('.fBoard[data-stage="'+step+'"]');
+    await board.locator('summary').first().tap();
+    assert.ok(await board.locator('.fNote').first().isVisible());
+    await board.locator('summary').first().tap();
+    for(const [j,v] of row.entries()){
+     const key=board.locator('[data-a="pin10"][data-v="'+v+'"]'+(step?'[data-j="'+j+'"]':''));
+     await key.tap();
+     assert.equal(await key.getAttribute('aria-pressed'),'true');
+    }
+    await tap('test10');
+   }
+   await tap('twskip');await tap('reveal10');await tap('reveal10');await tap('twskip');await tap('intro');
+   await tap('replayEnd');
+   assert.ok(await page.locator('.verdict').isVisible());
+   break;
+  }
   await page.evaluate(()=>{document.querySelector('[data-a="askleave"]').click();document.querySelector('[data-a="leave"]').click()});
  }
  assert.deepEqual(errors,[]);

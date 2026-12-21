@@ -781,5 +781,14 @@ window.SKREI_EN = {
  "Flytt båten med gul ramme": "Move the boat outlined in yellow",
  "Snu Lyra til den gule rammen.": "Turn Lyra into the yellow outline.",
  "Kalle peker på kallesignalet. Sjekk hvem som sendte meldingen. Minus 1 minutt.": "Kalle points to the call sign. Check who sent the message. One minute lost.",
- "Meldingen stemmer. Sjekk kurs og avstand i seilingsboka. Minus 1 minutt.": "Right message. Check course and distance in the sailing guide. One minute lost."
+ "Meldingen stemmer. Sjekk kurs og avstand i seilingsboka. Minus 1 minutt.": "Right message. Check course and distance in the sailing guide. One minute lost.",
+ "«Filmen viser rakettbaser på Kola. Men før vi overleverer kapselen, må vi vite hvem som drepte Henrik. Flyet går ved midnatt.»": "“The film shows missile sites on the Kola Peninsula. Before we hand over the capsule, we need to know who killed Henrik. The plane leaves at midnight.”",
+ "Ingrid skyver saksmappa over bordet. «Start med de siste minuttene i naustet. En som lyver om jakten, trenger ikke være den som slo.»": "Ingrid slides the file across the table. “Start with the last minutes in the boathouse. Lying about the chase does not make someone the killer.”",
+ "Se de fire trinnene på bevisbordet.": "See the four steps on the evidence board.",
+ "Avhør": "Interviews",
+ "Reisespor": "Journey file",
+ "Såleavtrykk": "Sole prints",
+ "Naustet · bevis": "Boathouse evidence",
+ "Bevisene holder ikke. Minus 1 minutt.": "Evidence rejected. One minute lost.",
+ "Bevisene er godkjent.": "Evidence verified."
 };
