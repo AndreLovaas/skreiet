@@ -16,7 +16,7 @@ function load(memory=new Map(),query='',native=false){
  // Exercise the actual rules and sheet generators without running canvas animations.
  vm.runInNewContext(fs.readFileSync('skrei-en.js','utf8'),ctx);
  vm.runInNewContext('{'+source.replace('function mountScene(key,part,dark,hs){','function mountScene(key,part,dark,hs){return {html:"",hs};')
-  .replace(/\}\s*$/, 'globalThis.api={get state(){return S},L,apply,dispatch,solo,leave,host,join,fromHtml,joinUrl,sheetBody,ITEMS,lobbyHtml,STORY,OUTRO,FLUKT,HINTS,PARTS,LOCKS,LOCKN,solved,canStart,resumeSolo,savedSolo,switchLanguage,tr,decodedWords,afterCase,storyHtml,nextBoatMove,lightOn,tideHeight,savedRoom,hostPid};}'),ctx,{filename:'index.html'});
+  .replace(/\}\s*$/, 'globalThis.api={get state(){return S},L,apply,dispatch,solo,leave,host,join,fromHtml,joinUrl,sheetBody,ITEMS,lobbyHtml,STORY,OUTRO,FLUKT,HINTS,PARTS,LOCKS,LOCKN,solved,canStart,resumeSolo,savedSolo,switchLanguage,tr,decodedWords,afterCase,storyHtml,nextBoatMove,lightOn,tideHeight,savedRoom,hostPid,KS,BAL,boatKey,LIGHTS,LOG,HAV,ANS};}'),ctx,{filename:'index.html'});
  return {api:ctx.api,ui,el,getPeer:()=>peer,win:ctx.window};
 }
 const first=[8,4,3,1],route=[[0,4,4,1],[1,1,2],[2,2,0],[3,5,4],[5,3,4],[6,1,1],[7,0,4],[10,4,0],[0,4,2,1],[0,4,2,0],[0,5,2,1],[10,4,4],[0,4,3,0],[0,3,3,0],[2,3,0],[8,5,2],[6,3,1],[1,1,0],[9,3,2],[4,2,1],[0,0,3,0],[0,0,2,1],[0,0,0,1],[1,1,2],[0,0,0,0],[0,1,0,0],[4,2,2],[0,2,0,1]];
@@ -221,4 +221,62 @@ console.log('PASS · omstart, tidevann, morseblink, vertsskifte, notater, rettin
  const {h,c}=pair(mem,'?test=1');h.dispatch({t:'start',from:9});
  assert.equal(h.state.part,9);assert.equal(c.state.part,9);assert.ok(!load(mem).api.savedRoom());
  console.log('PASS · fritt kapittelvalg, separat lagring og testrom med QR-lenke');
+}
+
+// Reconstruct the solutions from the clues, independently of the lock checks.
+{
+ const g=load(new Map(),'?test=1').api;
+ const log=g.LOG.filter(([,boat,v])=>boat===g.HAV&&Number.isInteger(v)).sort(([a],[b])=>a.localeCompare(b));
+ assert.equal(log.map(x=>x[2]).join(''),'843');
+ const weights=[];
+ for(let s=1;s<=9;s++)for(let t=1;t<=9;t++)for(let l=1;l<=9;l++)for(let b=1;b<=9;b++){
+  const vals={Skrei:s,Sei:t,Lange:l,Brosme:b,1:1};
+  const total=side=>side.reduce((a,v)=>a+vals[v],0);
+  if(g.BAL.every(([left,right,tilt])=>Math.sign(total(left)-total(right))===tilt))weights.push([l,t,b,s].join(''));
+ }
+ assert.deepEqual(weights,[g.ANS[2].join('')]);
+ const [a,b]=g.LIGHTS;
+ const tan=d=>Math.tan(d*Math.PI/180);
+ const y=(a[1]-b[1]+a[2]*tan(220)-b[2]*tan(290))/(tan(220)-tan(290));
+ const x=a[1]-(y-a[2])*tan(220);
+ assert.deepEqual([x,y].map(v=>Math.floor((v-24)/25)),[7,7]);
+ const {cages,sol}=g.KS,cells=Array(36).fill(0),found=[];
+ function solve(i){
+  if(i===36){found.push(cells.join(''));return}
+  const r=Math.floor(i/6),c=i%6;
+  const [group,total]=cages.find(([members])=>members.some(([y,x])=>y===r&&x===c));
+  const used=group.map(([y,x])=>cells[6*y+x]).filter(Boolean);
+  const sum=used.reduce((a,v)=>a+v,0),last=used.length===group.length-1;
+  for(let d=1;d<=6;d++){
+   if(used.includes(d)||(last?sum+d!==total:sum+d>=total))continue;
+   if(cells.some((v,j)=>v===d&&(j%6===c||Math.floor(j/6)===r||
+      (Math.floor(j/12)===Math.floor(r/2)&&Math.floor(j%6/3)===Math.floor(c/3)))))continue;
+   cells[i]=d;solve(i+1);cells[i]=0;
+   if(found.length>1)return;
+  }
+ }
+ solve(0);
+ assert.deepEqual(found,[sol.flat().join('')]);
+ console.log('PASS · signalrekkefølge, én vektløsning, kryss i H8 og entydig koffert');
+}
+{
+ const part=p=>{const g=load(new Map(),'?test=1').api;g.L.selected=p;g.solo();assert.equal(g.state.part,p);return g};
+ const g=part(0);
+ for(const v of [8,9,3,1])g.dispatch({t:'l1',v});
+ g.dispatch({t:'lx',j:1});g.dispatch({t:'l1',v:4});
+ assert.equal(g.state.l1.join(''),'8431');
+ const clock=part(3);
+ for(let j=0;j<4;j++)for(const d of [-1,1])for(let n=0;n<15;n++){
+  clock.dispatch({t:'tu',j,d});
+  assert.match(clock.state.l4.join(''),/^(?:[01]\d|2[0-3])[0-5]\d$/);
+ }
+ const port=part(4),original=port.boatKey(port.state.bk);
+ port.dispatch({t:'bt',k:0,x:4,y:4,v:1});
+ const board=port.boatKey(port.state.bk);
+ assert.notEqual(board,original);port.dispatch({t:'undoBoat',board:original});
+ assert.equal(port.state.bkm,1);port.dispatch({t:'undoBoat',board});
+ assert.equal(port.boatKey(port.state.bk),original);assert.equal(port.state.bkm,0);
+ const train=part(8);train.dispatch({t:'ku',v:7});train.dispatch({t:'kc',v:'6'});train.dispatch({t:'ku',v:7});
+ assert.equal(train.state.kc,'6');train.dispatch({t:'ku',v:5});assert.equal(train.state.kc,'');
+ console.log('PASS · korrigering på rull, klokkeslett, angre båttrekk og kupékode');
 }

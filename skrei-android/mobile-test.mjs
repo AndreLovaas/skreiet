@@ -33,6 +33,11 @@ try{
  await tap('solo');await tap('twskip');await tap('intro');
  await page.locator('.inv [data-a="lock"]').tap();
  assert.equal(await page.locator('.sheet h2').textContent(),lang==='en'?'Vik’s office lock':'Kodelåsen på Viks kontor');
+ assert.equal(await page.locator('.vikStops button').count(),4);
+ assert.equal(await page.locator('.vikKeys button').count(),10);
+ await page.locator('.vikKeys [data-v="0"]').tap();
+ await page.locator('.vikStops [data-j="0"]').tap();
+ assert.equal(await page.locator('.vikStops .filled').count(),0);
  for(const v of [8,4,3,1])await page.locator('[data-a="l1"][data-v="'+v+'"]').tap();
  await tap('try');
  const expected=lang==='en'?'Part 2 · The office':'Del 2 · Kontoret';
@@ -85,6 +90,12 @@ try{
    for(const [a,id] of items){
     const b=[...document.querySelectorAll('.inv button')].find(x=>x.dataset.a===a&&x.dataset.id===id);
     b.click();
+    if(a==='lock'&&document.querySelector('.vikPlate')){
+     for(const btn of document.querySelectorAll('.vikPlate button')){
+      const rect=btn.getBoundingClientRect();
+      if(rect.width<43.9||rect.height<43.9||rect.right>innerWidth+1)throw Error('Signal key size '+JSON.stringify(rect));
+     }
+    }
     if(id==='radio6'){
      if(document.querySelectorAll('.mxd .mxr').length<35||document.querySelector('[data-a="mp"]'))throw Error('Radio transcript missing');
     }
@@ -123,6 +134,30 @@ try{
   assert.ok(result.length>=8);
   }
   await page.setViewportSize({width:360,height:640});
+  if(part===3){
+   assert.equal(await page.locator('.bgimg').getAttribute('href'),'img/naust-funn.webp');
+   await page.locator('.scene .hs[data-id=liket]').tap();
+   assert.equal(await page.locator('.sb image[href="img/naust-funn.webp"]').count(),1);
+   await tap('close');
+   await page.locator('.scene .hs[data-id=lommeur]').tap();
+   assert.equal(await page.locator('.sb image[href="img/rekv/lommeur.jpg"]').count(),1);
+   await tap('close');
+  }
+  if(part===5){
+   await page.locator('.inv [data-id=lys6]').tap();
+   await tap('observe');
+   await page.waitForFunction(()=>Number(document.querySelector('#seconds')?.textContent)>=0.2);
+   await tap('close');
+  }
+  if(part===6){
+   await page.locator('.inv [data-a=lock]').tap();
+   await page.selectOption('[data-plot="0"]','220');
+   await page.selectOption('[data-plot="1"]','290');
+   assert.equal(await page.locator('#pencilLines path').count(),2);
+   await page.locator('[data-a=sender]').first().tap();
+   assert.equal(await page.locator('#pencilLines path').count(),2);
+   await tap('close');
+  }
   if(part===1){
    await page.locator('.inv [data-a=lock]').tap();
    assert.equal(await page.locator('.bolt button[data-a=turn2]').count(),4);

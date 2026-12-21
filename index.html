@@ -360,10 +360,10 @@ svg.drawn{filter:brightness(.62) saturate(.65) contrast(1.05)}
 .routePaper .zoomBox{margin-top:0}
 .sb .routePaper .glassBtn{margin:8px 0}
 
-.halyard,.safe,.sleeper{padding:10px;background:linear-gradient(115deg,#5a351b,#eac376 23%,#977039 57%,#c7a059 83%,#624022);border:4px ridge #b78844;box-shadow:0 4px 7px #211b1180;border-radius:8px;margin:12px 0}
-.halyard.lockpad button{background:linear-gradient(#271c13,#604632);border:1px inset #bd9c63;color:#fbdf9e;position:relative;padding:11px 2px 0}
-.halyard button:before{content:'';position:absolute;top:5px;width:10px;height:13px;border-radius:0 0 10px 10px;border:3px solid #d1ab63;border-top:0;box-shadow:1px 2px 2px #0009}
-.halyard svg,.pal svg{max-width:100%;height:auto}
+.safe,.sleeper{padding:10px;background:linear-gradient(115deg,#5a351b,#eac376 23%,#977039 57%,#c7a059 83%,#624022);border:4px ridge #b78844;box-shadow:0 4px 7px #211b1180;border-radius:8px;margin:12px 0}
+
+
+.pal svg{max-width:100%;height:auto}
 .radioSlip{padding:14px;background:repeating-linear-gradient(#eee8d6,#eee8d6 24px,#c7c4ad 25px);color:#303827;border-top:3px double #643d31;box-shadow:1px 3px 5px #0004;font:15px 'Special Elite',monospace}
 .radioSlip .tum span{background:#fffaf0;border:1px solid #695038;border-radius:2px;font:30px 'Special Elite',monospace;color:#1c345c;height:48px}
 .radioSlip .tum button{height:44px;border-radius:3px;background:#37463d;color:white}
@@ -406,8 +406,8 @@ svg.drawn{filter:brightness(.62) saturate(.65) contrast(1.05)}
 .sb .fBoard .flight header{font-size:16px}
 .sb .lens>div>svg{height:auto}
 .sb .bolt button:focus-visible{outline:3px solid #ecfff8}
-.sb .halyard button svg{align-self:center}
-.sb .pcard:has(.bolt),.sb .pcard:has(.halyard),.sb .pcard:has(.radioSlip),.sb .pcard:has(.safe),.sb .pcard:has(.sleeper){padding:12px 9px}
+
+.sb .pcard:has(.bolt),.sb .pcard:has(.radioSlip),.sb .pcard:has(.safe),.sb .pcard:has(.sleeper){padding:12px 9px}
 
 /* Reading and navigation on narrow screens */
 .sheet .sh{padding:9px 14px 8px;gap:8px;flex-wrap:wrap}
@@ -487,6 +487,51 @@ svg.drawn{filter:brightness(.62) saturate(.65) contrast(1.05)}
 .story[data-tw]>.stb{flex:none;padding-top:6px}
 .story[data-tw] .skip{background:#192440;border-color:#dfbc77;color:#fff3d8}
 .story .difficulty{white-space:nowrap}
+/* The two openings in Vik's lock are measured against the square brass plate. */
+.vikLock{color:var(--ink);text-align:left;max-width:406px;margin:auto}
+.vikLock p{margin:0 0 12px;line-height:1.45}
+.vikPlate{position:relative;aspect-ratio:1;background:#654320 url(img/viks-laas.webp) center/cover;border-radius:10px;box-shadow:0 6px 14px #0009;isolation:isolate}
+.vikStops,.vikKeys{position:absolute;display:grid;left:9%;right:9.5%}
+.vikStops{top:20.65%;height:21.3%;grid-template-columns:repeat(4,1fr);border-radius:4px;background:#100f0c;gap:3px;padding:1.1% .8%;overflow:hidden}
+.vikKeys{top:49%;height:33.5%;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);gap:3px;padding:1.35% 1%}
+.vikPlate button{position:relative;display:grid;place-items:center;cursor:pointer;overflow:hidden;border:0;padding:0;touch-action:manipulation;color:#dac097}
+.vikPlate button:focus-visible{outline:3px solid #b1f2ff;outline-offset:-3px}
+.vikPlate svg{display:block;width:86%;height:auto;filter:drop-shadow(0 1px 1px #1b120da8)}
+.vikKeys button{border-radius:18%;background:linear-gradient(158deg,#e9d29d,#462814 32%,#b28749 62%,#f9d998 84%,#301c10);box-shadow:0 2px 2px #000}
+.vikKeys button:before{content:"";position:absolute;inset:2px;border-radius:16%;background:radial-gradient(ellipse at 34% 20%,#fffae8,#dfd3b8 69%,#ae9670);box-shadow:inset 0 0 3px #452c16}
+.vikKeys button:active:enabled{transform:translateY(2px);filter:brightness(.8)}
+.vikKeys button:disabled{cursor:default;filter:brightness(.73)}
+.vikStops button{background:linear-gradient(#130f09,#504737 13%,#282620 34%,#302c27 53%,#100e0d 85%,#665138 100%);border-radius:7%;box-shadow:inset 1px 0 1px #bdb1985e,inset -1px 0 2px #030302}
+.vikStops button:disabled{cursor:default}
+.vikStops button.next{box-shadow:inset 0 -3px 1px #fed995,inset 0 0 9px #e4c87c59}
+.vikStops button.filled{background:linear-gradient(#2a1e12,#b3986d 17%,#fffbe1 41%,#eddfc2 59%,#a08961 83%,#281a0d)}
+.vikStops button:after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,transparent 22%,#fff1 39%,transparent 55%,#0006);pointer-events:none}
+.vikStops i{width:32%;height:2px;border-radius:1px;background:#b99c6a;box-shadow:0 1px #000}
+.vikLock .go{margin-top:13px;background:#debb75;color:#19140d;border:1px solid #f3d9a4}
+.vikLock .go:disabled{background:#222939;color:#dbcba9;border-color:#866e48;opacity:1}
+.scene .watchLight{pointer-events:none;mix-blend-mode:screen;opacity:.18;animation:catchLight 6s ease-in-out infinite}
+@keyframes catchLight{0%,34%,48%,100%{opacity:.08}39%{opacity:.82}42%{opacity:.2}44%{opacity:.46}}
+.scene .drift{animation:drift 3.6s linear infinite;pointer-events:none}
+@keyframes drift{to{transform:translate(-28px,130px)}}
+.sb .radioSlip .tum{position:relative;gap:6px}
+.sb .radioSlip .tum div:nth-child(2){margin-right:8px}
+.sb .radioSlip .tum div:nth-child(3){margin-left:8px}
+.sb .radioSlip .tum:after{position:absolute;content:"∶";left:50%;top:72px;transform:translate(-50%,-50%);font:700 28px Georgia;color:#343627}
+.radioSlip .tum span{overflow:hidden}
+.radioSlip .tum b{font-weight:inherit}
+.sb .safe .suKey,.sb .trainCode{font-variant-numeric:tabular-nums}
+.sb .suKeys{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.sb .suKeys button{flex:1 0 44px;max-width:64px}
+.sb .suKeys .erase{max-width:none;flex-basis:100%;height:44px}
+.sb .trainCode{display:flex;justify-content:center;gap:6px;padding:10px;background:linear-gradient(#3c3022,#775534);border-radius:6px;box-shadow:inset 0 2px 6px #191310}
+.trainCode b{font:500 30px/1.45 Oswald,serif;display:block;background:linear-gradient(#7e7969,#fffbe7 40%,#e4ddc2 72%,#908469);min-width:18%;text-align:center;border-radius:3px;color:#231d14}
+.plotRows{margin:12px 0 6px;display:grid;gap:8px}
+.plotRows label{display:flex;align-items:center;gap:6px;justify-content:space-between;font-weight:600}
+.plotRows select{background:#fff9e9;color:#2a2219;border:1px solid #ad9873;padding:6px;border-radius:6px;font:500 16px Inter,sans-serif;min-height:44px;max-width:52%}
+@media(prefers-reduced-motion:reduce){.scene .watchLight,.scene .drift,.scene .flk{animation:none}}
+.lightTimer{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:6px;font-variant-numeric:tabular-nums}
+.lightTimer button{min-height:44px;padding:6px 12px;border-radius:7px;background:#233451;color:#fff;border:0;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){.trace{stroke-dasharray:1;animation:drawRay .52s ease-out}@keyframes drawRay{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
 </style>
 </head>
 <body>
@@ -723,13 +768,41 @@ function harbourChime(){
 }
 
 const LIGHTS=[['Landegode',307.9,96.6,'#f4f1e0',[200,210,220,230,240]],['Tennholmen',305.5,245.7,'#e0322a',[270,280,290,300,310]],['Skrova',129.8,70,'#2fbf6a',[120,130,140,150,160]]];
+// Each player can trace their own bearings while the helm is shared.
+function plotTools(){
+ return '<div class="plotRows"><strong>'+bi('Tegn peilelinjer fra fyrene','Draw bearings from the lights')+'</strong>'+
+  LIGHTS.map(([name,,,,angles],i)=>'<label>'+name+'<select data-plot="'+i+'"><option value="">'+bi('Ingen linje','No line')+'</option>'+
+   angles.map(d=>'<option value="'+d+'" '+(L.rays?.[i]===d?'selected':'')+'>'+d+'°</option>').join('')+'</select></label>').join('')+'</div>'
+}
+function pencilLines(){
+ return LIGHTS.map(([,x,y,,rays],i)=>{
+  const b=L.rays?.[i];
+  if(!rays.includes(b))return '';
+  const a=b*Math.PI/180;
+  return '<path d="M'+x+' '+y+'l'+Math.sin(a)*420+' '+(-Math.cos(a)*420)+'" fill="none" stroke="'+['#172f70','#a32617','#126345'][i]+'" stroke-width="2" class="trace" pathLength="1"/>'
+ }).join('')
+}
+function setPlot(el){
+ const i=+el.dataset.plot,d=+el.value;
+ if(S.part!==6||!LIGHTS[i])return;
+ L.rays??={};
+ if(LIGHTS[i][4].includes(d))L.rays[i]=d;
+ else delete L.rays[i];
+ const layer=game.querySelector('#pencilLines');
+ if(layer)layer.innerHTML=pencilLines()
+}
+function rememberBoat(k){
+ const moves=S.bkUndo??=[];
+ moves.push([k,S.bk[k].slice()]);
+ if(moves.length>80)moves.shift()
+}
 function roseSvg(){const k=S.kurs;let s=`<svg viewBox="0 0 220 220" style="width:70%;display:block;margin:0 auto"><circle cx="110" cy="110" r="104" fill="#1d2a52"/><circle cx="110" cy="110" r="80" fill="#f1ead8"/>`;
  for(let b=0;b<360;b+=10){const a=b*Math.PI/180,x=110+Math.sin(a)*92,y=110-Math.cos(a)*92,on=k===b;s+=`<g data-a="kurs" data-v="${b}" style="cursor:pointer"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="${on?'#e8c46a':'#000'}" opacity="${on?1:0}"/><text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="middle" font-size="${b%90?7:9}" font-family="Oswald" fill="${on?'#1d2a52':'#f1ead8'}">${b%90?String(b).padStart(3,'0'):['N','Ø','S','V'][b/90]}</text></g>`}
- if(k!=null)s+=`<g transform="rotate(${k} 110 110)" style="transition:transform .3s"><path d="M106 118 L110 36 L114 118Z" fill="#9b2b22"/></g>`;return s+`<circle cx="110" cy="110" r="5" fill="#1d2a52"/></svg>`}
+ s+=`<g transform="rotate(${k??0} 110 110)"><g data-motion="helm" data-mark="${k??0}" data-pivot="110px 110px"><path d="M106 118 L110 36 L114 118Z" fill="#9b2b22" opacity="${k==null?0:1}"/></g></g>`;return s+`<circle cx="110" cy="110" r="5" fill="#1d2a52"/></svg>`}
 function chartSvg(){const G=25,O=24,C='ABCDEFGHIJKL';let s=`<svg viewBox="0 0 330 330" style="width:100%;display:block;border-radius:8px;background:#e9e2cc"><defs><clipPath id="chc"><rect x="${O}" y="${O}" width="300" height="300"/></clipPath></defs><path d="M${O} ${O+40} Q90 70 120 ${O} L${O} ${O}Z" fill="#cdbb8f"/><path d="M260 ${O} Q300 60 ${O+300} 70 L${O+300} ${O}Z" fill="#cdbb8f"/>`;
  for(let k=0;k<=12;k++)s+=`<line x1="${O+k*G}" y1="${O}" x2="${O+k*G}" y2="${O+300}" stroke="#8a7448" stroke-width="${k%3?.35:.8}"/><line x1="${O}" y1="${O+k*G}" x2="${O+300}" y2="${O+k*G}" stroke="#8a7448" stroke-width="${k%3?.35:.8}"/>`;
  for(let c=0;c<12;c++)s+=`<text x="${O+c*G+12.5}" y="16" text-anchor="middle" font-size="9" font-family="Oswald" fill="#5a4a32">${C[c]}</text>`;for(let r=0;r<12;r++)s+=`<text x="11" y="${O+r*G+16}" text-anchor="middle" font-size="9" font-family="Oswald" fill="#5a4a32">${r+1}</text>`;
- s+=`<g clip-path="url(#chc)" pointer-events="none">`;for(const[n,x,y,col,rays]of LIGHTS)for(const b of rays){const a=b*Math.PI/180;s+=`<line x1="${x}" y1="${y}" x2="${(x+Math.sin(a)*420).toFixed(1)}" y2="${(y-Math.cos(a)*420).toFixed(1)}" stroke="${col==='#f4f1e0'?'#7a6a50':col}" stroke-width=".8" stroke-dasharray="${b%20?'3 3':'none'}"/><text x="${(x+Math.sin(a)*(b%20?52:34)).toFixed(1)}" y="${(y-Math.cos(a)*(b%20?52:34)+3).toFixed(1)}" font-size="9" text-anchor="middle" font-family="Inter" stroke="#f8f2dc" stroke-width="2.5" paint-order="stroke" fill="#3a2d1c">${b}°</text>`}s+='</g>';
+ s+=`<g clip-path="url(#chc)" pointer-events="none">`;for(const[n,x,y,col,rays]of LIGHTS)for(const b of rays){const a=b*Math.PI/180;s+=`<line x1="${x}" y1="${y}" x2="${(x+Math.sin(a)*420).toFixed(1)}" y2="${(y-Math.cos(a)*420).toFixed(1)}" stroke="${col==='#f4f1e0'?'#7a6a50':col}" stroke-width=".8" stroke-dasharray="${b%20?'3 3':'none'}"/><text x="${(x+Math.sin(a)*(b%20?52:34)).toFixed(1)}" y="${(y-Math.cos(a)*(b%20?52:34)+3).toFixed(1)}" font-size="9" text-anchor="middle" font-family="Inter" stroke="#f8f2dc" stroke-width="2.5" paint-order="stroke" fill="#3a2d1c">${b}°</text>`}s+='<g id="pencilLines">'+pencilLines()+'</g></g>';
  for(const[n,x,y,col]of LIGHTS)s+=`<g pointer-events="none"><circle cx="${x}" cy="${y}" r="6" fill="${col}" stroke="#222"/><text x="${x}" y="${y-10}" text-anchor="middle" font-size="9" font-family="Oswald" fill="#24406b">${n}</text></g>`;
  return s+`<g transform="translate(300 300)" pointer-events="none"><path d="M0 -14 L4 0 L0 14 L-4 0Z" fill="#24406b"/><text y="-17" text-anchor="middle" font-size="8" font-family="Oswald" fill="#24406b">N</text></g></svg>`}
 const SU_ROWS=6;function suOf(r,c){return KS.cages.findIndex(cg=>cg[0].some(([a,b])=>a===r&&b===c))}
@@ -784,8 +857,10 @@ function lightOn(k,t){if(k===2)return lightPattern[Math.floor(t/.22)%lightPatter
 const LP=[[50,60,'A'],[267,68,'B'],[160,85,'C'],[330,84,'D']];
 function lysSvg(){return `<svg id="lys" viewBox="0 0 360 240" style="width:100%;display:block;border-radius:12px;background:#050a16"><image href="img/utsikt6.jpg" width="360" height="240"/><defs><radialGradient id="glow"><stop offset="0" stop-color="#fff8e0"/><stop offset=".35" stop-color="#ffe7a8" stop-opacity=".7"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient></defs>${LP.map(([x,y,l],k)=>`<g class="lyp" data-k="${k}" transform="translate(${x} ${y})"><circle r="13" fill="url(#glow)"/><circle r="2.2" fill="#fffbe8"/></g><text x="${x}" y="${y-12}" text-anchor="middle" font-size="11" font-family="Oswald" fill="#c9d3ec" stroke="#050a16" stroke-width="2.5" paint-order="stroke">${l}</text>`).join('')}</svg>`}
 function sigHtml(){return SIG.split(' ').map(w=>[...w].map(c=>`<span class="mxr">${MORSE[c]}</span>`).join('')).join('<span class="mxsep">/</span>')}
-let lysRaf=0;function lysTick(){const el=$('lys');if(!el){lysRaf=0;L.lysT=null;return}if(!L.lysT)L.lysT=performance.now();const now=performance.now()/1000,t=(performance.now()-L.lysT)/1000;
- el.querySelectorAll('.lyp').forEach(g=>{const k=+g.dataset.k,on=lightOn(k,k===2?t:now);g.style.opacity=on?1:.04;if(k===3)g.setAttribute('transform',`translate(${330+5*Math.sin(now/7)} 84)`)});
+let lysRaf=0;function lysTick(){const el=$('lys');if(!el){lysRaf=0;L.lysT=null;return}if(!L.lysT)L.lysT=performance.now();const t=(performance.now()-L.lysT)/1000;
+ const timer=$('seconds'),stamp=t.toFixed(1);
+ if(timer&&timer.textContent!==stamp)timer.textContent=stamp;
+ el.querySelectorAll('.lyp').forEach(g=>{const k=+g.dataset.k,on=lightOn(k,t);g.style.opacity=on?1:.04;if(k===3)g.setAttribute('transform',`translate(${330+13*Math.sin(t/4)} 84)`)});
 
  lysRaf=requestAnimationFrame(lysTick)}
 
@@ -900,7 +975,7 @@ const ITEMS=[
  [{id:'brev',t:'Brev fra Ingrid',i:'doc',x:340,y:1185},{id:'dagbok',t:'Havnefogdens dagbok',i:'book',x:815,y:690},{id:'register',t:'Fartøyregister',i:'book',x:945,y:730},{id:'signal',t:'Signalbok',i:'flag',x:515,y:1060},{id:'kikkert',t:'Kikkert',i:'eye',x:720,y:880}],
  [{id:'kunder',t:'Viks kundebok',i:'book',x:280,y:1035},{id:'kodebrev',t:'Kodebrevet',i:'doc',x:440,y:1150},{id:'hjul',t:'Kodehjulet',i:'wheel',x:728,y:1160},{id:'plan',t:'Bruksplan',i:'map',x:425,y:380},{id:'bruk',t:'Husliste',i:'book',x:550,y:700}],
  [{id:'lapp',t:'Vekterens lapp',i:'doc',x:898,y:615},{id:'vektA',t:'Vektboka, s. 1',i:'book',x:690,y:610},{id:'vektB',t:'Vektboka, s. 2',i:'book',x:510,y:1360},{id:'prove',t:'Prøvevekta',i:'scale',x:290,y:470},{id:'frakt',t:'Fraktbrev',i:'doc',x:440,y:832}],
- [{id:'liket',t:'Under presenningen',i:'eye',x:520,y:610},{id:'lommeur',t:'Lommeuret',i:'eye',x:745,y:1290},{id:'tide',t:'Tidevannstabell',i:'doc',x:700,y:440},{id:'spor',t:'Sporene på golvet',i:'eye',x:905,y:1010},{id:'notat',t:'Johansens notatbok',i:'book',x:640,y:840},{id:'kirke',t:'Kalles forklaring',i:'doc',x:860,y:790}],
+ [{id:'liket',t:'Under presenningen',i:'eye',x:592,y:738},{id:'lommeur',t:'Lommeuret',i:'eye',x:752,y:1300},{id:'tide',t:'Tidevannstabell',i:'doc',x:571,y:482},{id:'spor',t:'Sporene på golvet',i:'eye',x:905,y:1010},{id:'notat',t:'Johansens notatbok',i:'book',x:602,y:888},{id:'kirke',t:'Kalles forklaring',i:'doc',x:889,y:702}],
  [{id:'lykter',t:'Lyktesignaler',i:'doc',x:670,y:1050},{id:'kik5',t:'Kikkert',i:'eye',x:250,y:930},{id:'kart5',t:'Havnekart',i:'map',x:480,y:1250},{id:'kalle',t:'Kalle',i:'eye',x:330,y:1420},{id:'radio',t:'Radioen',i:'doc',x:790,y:300}],
  [{id:'lys6',t:'Utsikten fra Lyra',i:'eye',x:540,y:470},{id:'fyrliste',t:'Fyrlista for Lofoten',i:'book',x:770,y:1010},{id:'leier',t:'Kalles leiekart',i:'map',x:560,y:1250},{id:'kalle6b',t:'Kalle',i:'eye',x:210,y:760},{id:'morse6b',t:'Morsekortet',i:'doc',x:870,y:1190}],
  [{id:'radio6',t:'Radioen',i:'doc',x:1116,y:684},{id:'morse6',t:'Morsekortet',i:'doc',x:812,y:815},{id:'kalle6',t:'Kalles lapp',i:'doc',x:608,y:1156},{id:'peil',t:'Peilingene',i:'eye',x:1004,y:259},{id:'fyr',t:'Fyrlista',i:'book',x:912,y:1338}],
@@ -908,14 +983,14 @@ const ITEMS=[
  [{id:'pass',t:'Passasjerlista',i:'book',x:447,y:1133},{id:'konduktor',t:'Konduktørens notater',i:'book',x:895,y:984},{id:'bagasje',t:'Bagasjelappene',i:'doc',x:790,y:1282},{id:'ingrid8',t:'Ingrids lapp',i:'doc',x:447,y:388},{id:'billett',t:'Billettkontrollen',i:'doc',x:895,y:358}],
 
  [{id:'stovler',t:'Såleavtrykk',i:'eye',x:250,y:870},{id:'flylogg',t:'Flyloggen',i:'book',x:240,y:1040},{id:'avhor',t:'Avhør',i:'doc',x:590,y:1270},{id:'vik10',t:'Reisespor',i:'doc',x:810,y:780},{id:'tidslinje',t:'Naustet · bevis',i:'map',x:365,y:1190}]];
-const LOCKN=['Vimpelheisen','Emaljelåsen','Vektskivene','Klokkerullene','Havneløpet','Leia','Peilingen','Kofferten','Kupéplanen','Anklagen'];
+const LOCKN=['Signallåsen','Emaljelåsen','Vektskivene','Klokkerullene','Havneløpet','Leia','Peilingen','Kofferten','Kupéplanen','Anklagen'];
 const LOCKS=[{t:'Kodelåsen på Viks kontor',x:640,y:625},{t:'Døra inn til bruket',x:962,y:630},{t:'Lasteluka',x:775,y:1110},{t:'Dødstidspunktet',x:895,y:560},{t:'Roret',x:495,y:600},{t:'Leia gjennom skjærene',x:420,y:1110},{t:'Sjøkartet',x:760,y:1004},{t:'Hales koffert',x:388,y:984},{t:'Sovevogna',x:1104,y:895},{t:'Anklagen',x:560,y:930}];
-const SCN=[{img:'img/havna_scene.jpg',al:'xMaxYMid',snow:1,lamps:[[895,290,190],[815,700,120]]},{img:'img/kontoret.jpg',al:'xMaxYMid',lamps:[[290,665,260]]},{img:'img/ishuset.jpg',al:'xMaxYMid',lamps:[[455,185,230]]},{img:'img/naust.jpg',al:'xMaxYMid',lamps:[[420,1075,250],[700,420,90]]},{img:'img/lyra.jpg',al:'xMidYMid',lamps:[[915,880,240],[407,385,40],[495,393,40],[583,400,40]]},{img:'img/skjaergarden.jpg',al:'xMidYMid',glint:[[195,520,90],[378,510,60],[695,505,110],[888,505,80]],lamps:[[760,1080,130]]},{img:'img/vestfjorden.jpg',w:1539,al:'xMidYMid',lamps:[[1110, 640, 200]]},{img:'img/bodo.jpg',w:1527,al:'xMidYMid',rain:[[772,22],[1385,22],[1385,345],[1300,345],[1252,520],[772,520]],lamps:[[1390, 560, 260]]},{img:'img/nattoget.jpg',w:1509,al:'xMidYMid',win:[777,117,228,478,34],lamps:[[570, 250, 150], [570, 600, 130]]},{img:'img/akershus.jpg',al:'xMidYMid',lamps:[[340,545,230]]}];
+const SCN=[{img:'img/havna_scene.jpg',al:'xMaxYMid',glint:[[301,985,95],[384,980,104],[538,782,135],[583,781,58],[700,780,48]],snow:1,lamps:[[895,290,190],[815,700,120]]},{img:'img/kontoret.jpg',al:'xMaxYMid',lamps:[[290,665,260]]},{img:'img/ishuset.jpg',al:'xMaxYMid',lamps:[[455,185,230]]},{img:'img/naust-funn.webp',al:'xMaxYMid',lamps:[[420,1075,240],[672,755,145]]},{img:'img/lyra.jpg',al:'xMidYMid',lamps:[[915,880,240],[407,385,40],[495,393,40],[583,400,40]]},{img:'img/skjaergarden.jpg',al:'xMidYMid',glint:[[195,520,90],[378,510,60],[695,505,110],[888,505,80]],lamps:[[760,1080,130]]},{img:'img/vestfjorden.jpg',w:1539,al:'xMidYMid',lamps:[[1110, 640, 200]]},{img:'img/bodo.jpg',w:1527,al:'xMidYMid',rain:[[772,22],[1385,22],[1385,345],[1300,345],[1252,520],[772,520]],lamps:[[1390, 560, 260]]},{img:'img/nattoget.jpg',w:1509,al:'xMidYMid',win:[777,117,228,478,34],lamps:[[570, 250, 150], [570, 600, 130]]},{img:'img/akershus.jpg',al:'xMidYMid',lamps:[[340,545,230]]}];
 const STORY=[["Del 1 · Henningsvær, lørdag 3. mars 1962", "Havna", ["Det er skreisesong. Havna er så full av båter at det nesten går an å gå tørrskodd fra den ene kaia til den andre. Det lukter tran, diesel og nysnø.", "Dere jobber for Seksjon Nord, en liten avdeling som ikke står i noen telefonkatalog. I fjor høst var dere på Svalbard og så noe falle fra himmelen over Kvitskarvfjorden: en glødende stripe og en liten fallskjerm som forsvant i mørket. Etterpå lå tråleren «Havørn» i fjorden natt etter natt, med lysene slukket.", "Oppdraget er kort: «Noe falt ned over Svalbard. Amerikanerne vil ha det tilbake i all stillhet. Finn ut hva Havørn driver med.» Mer får dere ikke vite.", "Nå ligger «Havørn» her, midt i Lofoten, og fisker ikke. Havnefogd Henrik Johansen har fulgt med på den for seksjonen. Han skulle møte dere på kaia klokka seks, men kom aldri. Seksjonens kontakt her nord, telegrafist Ingrid Moe, har lagt igjen et brev og dagboka hans ved havnekontoret. Selv sitter hun på telegrafen oppe i bygda og holder kontakt med dere over en liten radio.", "I morges satte to mann fra «Havørn» en ny kodelås på døra til fiskekjøper Konrad Viks kontor. Siden har tråleren snakket med noen på land, og det har skjedd med flagg. Henrik har ført alt i dagboka."]], ["Del 2 · Viks kontor, samme kveld", "Kontoret", ["Kontoret lukter tran og sigarrøyk. Ovnen er fortsatt varm, så Vik kan ikke ha gått for lenge siden.", "Telefonrøret henger og dingler på veggen. Noen ringte, og han gikk i full fart.", "På pulten ligger et brev skrevet i bokstavgrupper på fem, og en papirskive med to ringer av bokstaver. Vik har ikke rukket å brenne brevet.", "Gjennom vinduet ser dere to menn bære en lang trekasse mellom husene på bruket. Den skal flyttes i kveld, men hvor? Døra inn til bruket har fire dreiehjul under et emaljeskilt."]], ["Del 3 · Bruket, kl. 19.40", "Ishuset", ["Sporene i snøen går ikke til rorbua. De går til ishuset nede ved kaia, der fisken ligger på is og venter på Hurtigruten.", "Fire fiskekasser står stablet ved lasteluka, merket for Bergen. Én av dem er tyngre enn den burde være.", "Ved døra ligger en lue med havnevesenets merke. Den er våt. Ingrid blir stille på radioen. «Det er Henriks lue.»", "Lasteluka er låst med fire vektskiver. Koden står ikke noe sted, men vekteren har tegnet hver veiing i vektboka."]], ["Del 4 · Naustet, kl. 20.30", "Naustet", ["Naustet er mørkt og rått. Sjøen slår mot slippen, og et sted drypper det.", "Under en presenning ved vannkanten ligger noen. Det er havnefogd Henrik Johansen. Han er død.", "Noen vil at det skal se ut som en drukningsulykke sent i kveld. Lensmannen vil tro på det, med mindre dere kan bevise når Henrik faktisk døde.", "Ute på kaia hører dere stemmer. Dere har ikke lang tid."]], ["Del 5 · Henningsvær havn, kl. 21.50", "Ut av havna", ["Gamle-Kalle venter i den lille motorbåten Lyra. Han sier ingenting, bare tar imot kapselen og surrer den fast under tofta.", "Ute på havna starter «Havørn» motoren. Lyskasteren tennes.", "Havna er stappfull av skreibåter som ligger i flere lag. Tre lys markerer innløpet, ett for hvert løp ut. Bare ett av dem er trygt i kveld, og dere må skyve dere gjennom båtene for å komme dit."]], ["Del 6 · Utenfor Henningsvær, kl. 22.10", "Skjærgården", ["Lyra er ute av havna, men lyskasteren til «Havørn» har snudd. Den tunge tråleren kommer etter, og den er raskere enn dere.", "Kalle slukker lanternene. «Vi går inn mellom skjærene. Der tør ikke Havørn følge etter i mørket.»", "Rundt dere er alt svart. Det eneste dere ser, er lys som blinker ute i natta. Ikke alle lysene er fyr."]], ["Del 7 · Vestfjorden, natt til søndag", "Vestfjorden", ["Midt på Vestfjorden slår stormen inn. Snøen kommer vannrett, og bølgene er høyere enn masta.", "En brottsjø kaster Kalle mot rorkulten. Han blir liggende med blod i panna og klarer ikke å snakke.", "Radioen knitrer. To meldinger kommer inn i morse, rett etter hverandre. Den ene er fra Ingrid. Den andre er fra noen som vil at dere skal snu.", "Dere må finne ut hvem dere kan stole på, hvor dere er, og hvilken kurs som fører til Bodø."]], ["Del 8 · Bodø, søndag morgen", "Bodø", ["Kalle blir båret i land og kjørt til sykehuset. «Ta den med dere,» hvisker han, og nikker mot kapselen.", "På kaia venter en høy mann i amerikansk frakk. «Mr. Hale, flystasjonen. Dere har noe som tilhører USA. Takk for at dere har passet på det.»", "Han tar dere med til Grand Hotell og ber dere vente på rommet hans mens han henter en bil. Kapselen holder dere fast på. Kofferten hans blir stående på senga. Den har en tallås.", "Det banker på døra. Det er resepsjonisten med et telegram. Ingrid har spurt Washington om Mr. Hale, og svaret er sendt videre hit."]], ["Del 9 · Nattoget sørover, natt til mandag", "Nattoget", ["Nattoget dunker sørover gjennom snøen. Dere låser kupé 1 og sovner med kapselen under køya.", "Klokka to våkner dere av at det trekker kaldt. Døra står på gløtt. Kapselen er borte.", "I gangen står Mr. Hale i silkekåpe og røyker. «For et sammentreff,» sier han. «Jeg skal også sørover.»", "Toget har bare stoppet én gang siden dere sovnet. Tyven er fortsatt om bord, og en av kupédørene skjuler kapselen."]], ["Del 10 · Akershus festning, tirsdag", "Akershus", ["Kvelden etter sitter dere i et hvelvet rom på Akershus festning. Ingrid er der også. Seksjonen fløy henne sørover fra Lofoten samme morgen. Kapselen står på bordet mellom dere.", "Sjefen for Seksjon Nord forteller endelig hva dere har jaktet på. «Discoverer er et dekknavn. Det egentlige programmet heter CORONA. Satellittene fotograferer Sovjetunionen fra verdensrommet, og filmen slippes ned i slike kapsler. Et fly skal fange dem i lufta over Stillehavet. Denne bommet og havnet i Kvitskarvfjorden.»", "«Filmen viser rakettbaser på Kola. Men før vi overleverer kapselen, må vi vite hvem som drepte Henrik. Flyet går ved midnatt.»", "Ingrid skyver saksmappa over bordet. «Start med de siste minuttene i naustet. En som lyver om jakten, trenger ikke være den som slo.»"]], ["Saken er løst", "CORONA", []]];
 const OUTRO=[["Del 1 · løst", "Åtte, fire, tre, en", ["Kodelåsen gir etter med et tørt klikk. Det var tallene «Havørn» heiste i løpet av dagen, én vimpel om gangen. Skipperen låste Viks kontor med sin egen lås og ga ham koden bit for bit. De to stoler tydeligvis ikke på hverandre.", "Fra vinduet på Viks kontor ser man rett ut på masta til «Havørn». Fiskekjøperen har sittet her og fulgt med.", "Ingrid på radioen, lavt: «Konrad Vik har kjøpt fisk i Henningsvær i tretti år. Hva har han å snakke med en tråler som ikke fisker, om?»"]], ["Del 2 · løst", "Kassens vei", ["Den siste emaljeformen glir inn, og døra inn til bruket går opp.", "Brevet var en rute. Kassen skulle flyttes om natta: først til salteriet, så til båtene, opp på garnloftet og sist til losjiet. Hele tiden til et nytt sted, så ingen kunne følge den.", "Men dere er for sent ute. I salteriet er saltet skjøvet til side. På garnloftet henger et avrevet tau. Og i rorbua står bare en tom krakk og et askebeger med amerikanske sigaretter."]], ["Del 3 · løst", "Kapselen", ["Luka går opp. I den andre kassen, under sei og knust is, ligger en blank metallsylinder med fallskjermfester og et svidd varmeskjold.", "Skiltet er på engelsk: «PROPERTY OF U.S. GOVERNMENT. PROJECT DISCOVERER. DO NOT OPEN. REWARD FOR RETURN.»", "Ingrid puster tungt på radioen. «Discoverer. Det står i avisene at det er amerikanske forskningssatellitter som måler stråling. Hvorfor skulle noen gjemme en forskningsboks under fisk?»", "Det står en dusør på skiltet for den som leverer den tilbake. Likevel har noen gjemt den under fisk og vil frakte den bort i hemmelighet. Noen regner med å få mer for den enn dusøren."]], ["Del 4 · løst", "Klokka 16.52", ["Ingrid er stille lenge på radioen. «Klokka 16.52. Da sto vannet inne i naustet. Lommeuret har noen stilt etterpå.»", "«Noen ville at vi skulle tro han druknet sent i kveld. Men den høye mannen gikk ut før fem.»", "I innerlomma til Henrik ligger en nøkkel med en skinnhempe merket LYRA. Fire røde sting holder hempa sammen. Han skulle hjelpe dere ut av Henningsvær i kveld. Nå må dere klare det selv."]], ["Del 5 · løst", "Gjennom mololøpet", ["Lyra glir ut under det røde lyset, så tett inntil moloen at Kalle kunne tatt på steinene.", "Bak dere sveiper lyskasteren til «Havørn» over østløpet. Den leter på feil sted. Radioen løy, akkurat som Kalle sa.", "Men lyskasteren snur. Kalle banner. «Havørn har sett oss.»"]], ["Del 6 · løst", "Midtleia", ["Lyra glir inn i Midtleia med Flatøy-fyret rett forut. Skjærene står som svarte vegger på begge sider, så nær at dere hører sjøen suge i tangen.", "Ute ved Sørleia tennes lyskasteren til «Havørn». Den venter på en båt som aldri kommer.", "På den andre siden ligger Vestfjorden åpen foran dere. Kalle peker sørøst. «Bodø. Der har de flystasjon og amerikanere. Der blir vi kvitt den.»"]], ["Del 7 · løst", "Landkjenning", ["Kursen holder. Etter tre timer i mørket glir fyret på Landegode forbi om babord.", "Kalle våkner og tar over roret med skjelvende hender. «Godt styrt,» sier han. «Bedre enn jeg hadde gjort.»", "I grålysningen kommer Bodø til syne: lave hus, kraner og den store flystasjonen bak byen."]], ["Del 8 · løst", "Kofferten", ["Låsen spretter opp. Øverst i kofferten ligger en billett til nattoget sørover og en konvolutt med russiske frimerker.", "Under ligger et kart over Henningsvær med naustet krysset av, og en kvittering fra Widerøe datert lørdag.", "Dere hører skritt i gangen. Dere tar kapselen og går ut bakveien, rett til jernbanestasjonen. Hale skal ikke få den."]], ["Del 9 · løst", "Kupé 7", ["Døra til kupé 7 glir opp. Sven Lindqvist ligger på køya med ryggen til og puster for jevnt til at han sover. Skipskofferten står under vinduet.", "Kapselen ligger i den, pakket inn i et ullteppe.", "Dere tar den tilbake og låser dere inne hos konduktøren. Lindqvist sier ikke et ord. Men initialene på kofferten hans er S.L.", "Over Dovrefjell setter toget seg fast i snøen. Stasjonsmesteren får sendt en kort beskjed til Oslo før linja brytes. Ved daggry kommer snøplogen. Sjefen for Seksjon Nord stiger ned på perrongen."]]];
 const FLUKT=["«Dere må ut. Nå.» Det er Ingrid, på den lille radioen i lomma.", "«Det står en lastebil ved bruket. Jeg ser den herfra, og Vik er med. De er på vei mot ishuset.»", "Lyskjegler sveiper over veggen. Noen rister i døra foran.", "«Ta bakdøra. Kalle venter med Lyra, men nøkkelen har Henrik. Han skulle vente på dere i naustet.»", "Dere løper over kaia med kapselen mellom dere. Døra til naustet står åpen og slår i vinden."];
 const HINTS=[
- ['Dagboka bruker bare registreringsnummer. Finn «Havørn» i fartøyregisteret. Flere nummer ligner.','Bare tallvimpler teller, ikke bokstavflagg. Vimplene er spisse, flaggene firkantede. Én vimpel mangler i dagboka: «Havørn» har den fortsatt oppe. Se på masta med kikkerten.','Linja nederst ble ført i etterkant. Sorter etter klokkeslett: 09.40, 12.05, 13.30, 15.20. Heis vimpel 8, 4, 3, 1.'],
+ ['Dagboka bruker bare registreringsnummer. Finn «Havørn» i fartøyregisteret. Flere nummer ligner.','Bare tallvimpler teller, ikke bokstavflagg. Vimplene er spisse, flaggene firkantede. Én vimpel mangler i dagboka: «Havørn» har den fortsatt oppe. Se på masta med kikkerten.','Linja nederst ble ført i etterkant. Sorter etter klokkeslett: 09.40, 12.05, 13.30, 15.20. Trykk på vimplene 8, 4, 3, 1.'],
  ['Fisken på den lille skiva skal stå under én bokstav på den store. Hvem skrev Vik til?','Viks kundebok sier at skipperen på «Havørn» er Johan Kvalvik. Drei fisken under K. Les brevet høyt, og la den med hjulet trykke på bokstavene i den ytre ringen. Klarteksten skrives i notatblokka.','Kassen går til salt, båter, garnloft, losji. Garnloftet er i Naustet. Merkene: kvadrat, parallellogram mot høyre to ganger, trekant med rett vinkel nede til venstre.'],
  ['Hver skål i balanse betyr at begge sider veier like mye. Loddet veier 1 våg.','Skål 1 sier at sei = 2 skrei + 1. Prøv skrei = 1, 2, 3 og se hva resten da må være.','Skrei 2, sei 5, lange 4, brosme 6. Fraktbrevet: lange, sei, brosme, skrei. Sett vektskivene på 4, 5, 6, 2.'],
  ['To ur viser to forskjellige tider. Frakken hans er våt og full av tang, så han lå i vannet. Tidevannstabellen sier når det står vann inne i naustet. Kunne det skje klokka 19.40?','Lommeuret er tørt og stilt inn, så det er lagt der for å lure dere. Armbåndsuret er det ekte, men det viser bare minuttene: 52. Notatboka sier når han gikk inn i naustet, og Kalle sier når mannen gikk ut. Hvilken time passer?','Han gikk inn 16.40, og drapsmannen gikk ut litt før klokka fem. Uret stoppet 16.52. Still 1-6-5-2.'],
@@ -1119,7 +1194,7 @@ function epilogue(){return harbour()+'<rect y="-140" width="390" height="700" fi
 /* ---------- item views ---------- */
 const PAP={dagbok:'ark',register:'ark',kunder:'ark',bruk:'ark',lykter:'ark',fyrliste:'ark',fyr:'ark',pass:'ark',billett:'ark',lapp:'lapp',ingrid7:'phone',ingrid8:'lapp',stasjon:'lapp',kalle6:'lapp',brev:'brev',kodebrev:'brev',tlg1:'telegram',tlg2:'telegram',peil:'sjokart',frakt:'frakt',skjemaA:'skjema',skjemaB:'skjema',skjemaC:'skjema',tide:'tre',morse6:'mkort',morse6b:'mkort',morse9:'mkort'};
 function splitSub(h){const m=h.match(/^(<p class="sub"[^>]*>.*?<\/p>)/s);return m?[m[1],h.slice(m[1].length)]:['',h]}
-function sheetBody(sh){const h=sh==='@lock'?lockView():sh==='@hint'?hintView():sh==='@pad'?padView():sh==='@case'?caseView():view(sh);if(['bagasje','flylogg'].includes(sh))return h;if(sh==='kodebrev')return paper(sh,h)+padMini();if(sh==='@case'||S.part===LAST&&['@lock','@hint','avhor','vik10','tidslinje','stovler'].includes(sh))return h;if(PAP[sh])return paper(sh,h);if(sh==='vektA'||sh==='vektB'){const [pre,rest]=splitSub(h);return `${pre}<div class="vside">${rest}</div>`}const [pre,rest]=splitSub(h);return `${pre}<div class="pcard">${rest}</div>`}
+function sheetBody(sh){const h=sh==='@lock'?lockView():sh==='@hint'?hintView():sh==='@pad'?padView():sh==='@case'?caseView():view(sh);if(sh==='@lock'&&S.part===0||['bagasje','flylogg'].includes(sh))return h;if(sh==='kodebrev')return paper(sh,h)+padMini();if(sh==='@case'||S.part===LAST&&['@lock','@hint','avhor','vik10','tidslinje','stovler'].includes(sh))return h;if(PAP[sh])return paper(sh,h);if(sh==='vektA'||sh==='vektB'){const [pre,rest]=splitSub(h);return `${pre}<div class="vside">${rest}</div>`}const [pre,rest]=splitSub(h);return `${pre}<div class="pcard">${rest}</div>`}
 /* the sheet takes the colour of the place: night blue outdoors, wood indoors, green in the train and at Akershus */
 const THEME=['natt','tre','is','tre','tre','natt','natt','tre','gronn','gronn'];
 function paper(id,h){const k=PAP[id];if(!k)return h;const m=h.match(/^(<p class="sub"[^>]*>.*?<\/p>)/s),pre=m?m[1]:'';return `${pre}<div class="pp pp-${k}">${h.slice(pre.length).replace('<!--leaf-->','</div><div class="pp pp-ark">')}</div>`}
@@ -1141,8 +1216,8 @@ function view(id){
  case 'vektB':return `<p class="sub">En løs side fra vektboka</p>${legend()}${BAL.slice(2).map((b,i)=>`<div style="margin:12px 0">${bal(...b)}<p class="sub" style="text-align:center">Skål ${i+3}${b[2]?' · tippet':''}</p></div>`).join('')}`;
  case 'prove':return `<p class="sub">Still inn det dere tror hver fisk veier. Vekta viser om forslaget stemmer med hver skål i vektboka, men ikke hvorfor.</p>${FISH.map(f=>`<div class="tri"><button data-a="tr" data-f="${f}" data-d="-1" aria-label="Mindre">−</button><span style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 22 9" width="44" height="18">${fish(f,0,.5)}</svg>${f}</span><span style="display:flex;gap:8px;align-items:center"><b>${S.trial[f]}</b><button data-a="tr" data-f="${f}" data-d="1" aria-label="Mer">+</button></span></div>`).join('')}<div style="margin-top:10px">${BAL.map((b,i)=>{const v=x=>x==='1'?1:S.trial[x],l=b[0].reduce((a,x)=>a+v(x),0),r=b[1].reduce((a,x)=>a+v(x),0),ok=b[2]?l>r:l===r;return `<div class="chk"><span>Skål ${i+1}</span><span class="${ok?'ok':'no'}">${ok?'stemmer':'stemmer ikke'}</span></div>`}).join('')}</div>`;
  case 'frakt':return `<p class="sub">Det Bergenske Dampskibsselskab · Hurtigruten · nr. 1962-0731 · Henningsvær → Bergen</p><table class="log"><thead><tr><th>Kasse</th><th>Innhold</th><th>Mottaker</th></tr></thead><tbody>${[FISH[2],FISH[1],FISH[3],FISH[0]].map((f,i)=>`<tr><td class="c">${i+1}</td><td>${f}, ferskfisk på is</td><td>Bergen Fiskesentral, Bryggen</td></tr>`).join('')}</tbody></table><p class="hw" style="margin-top:14px">Videre med nattoget fra Bergen. – K.</p>`;
- case 'liket':return `<p>Under presenningen ligger havnefogd Johansen på siden. Frakken er våt helt opp til brystet, og det henger tang i den. Bak det høyre øret har han et slag som ikke kommer av et fall.</p><p>Rundt det venstre håndleddet sitter et armbåndsur. Glasset er dugget innvendig, og det står vann under det.</p><div style="display:flex;justify-content:center;margin:10px 0">${dial(16,52,{wet:1,loose:1,size:210})}</div><p class="sub">Uret har stoppet. Den lille timeviseren har løsnet i slaget og ligger løs nede i glasset. Bare minuttviseren sitter fast.</p>`;
- case 'lommeur':return `<p>Et lommeur med avrevet kjede ligger midt på golvet, langt fra vannkanten. Glasset er knust.</p><div style="display:flex;justify-content:center;margin:10px 0">${dial(19,40,{crack:1,size:210,pocket:1})}</div><p>Du åpner baklokket. Uret er knusktørt innvendig, og det har stoppet. Noen har stilt det inn før det ble knust.</p>`;
+ case 'liket':return `<svg viewBox="417 595 416 241" width="100%" style="display:block;margin-bottom:14px;border-radius:5px" role="img" aria-label="${bi('Johansen ved tønna, med uret på håndleddet','Johansen by the barrel, watch on his wrist')}"><image width="1024" height="1536" href="img/naust-funn.webp"/></svg><p>Under presenningen ligger havnefogd Johansen på siden. Frakken er våt helt opp til brystet, og det henger tang i den. Bak det høyre øret har han et slag som ikke kommer av et fall.</p><p>Rundt det venstre håndleddet sitter et armbåndsur. Glasset er dugget innvendig, og det står vann under det.</p><div style="display:flex;justify-content:center;margin:10px 0">${dial(16,52,{wet:1,loose:1,size:210})}</div><p class="sub">Uret har stoppet. Den lille timeviseren har løsnet i slaget og ligger løs nede i glasset. Bare minuttviseren sitter fast.</p>`;
+ case 'lommeur':return `<p>Et lommeur med avrevet kjede ligger midt på golvet, langt fra vannkanten. Glasset er knust.</p><div style="display:flex;justify-content:center;margin:10px 0">${dial(19,40,{crack:1,size:210,pocket:1})}</div><p>Du åpner baklokket. Uret er knusktørt innvendig, og det har stoppet. Kronen står trukket ut, slik den gjør når du stiller viserne.</p>`;
  case 'tide':return `<p class="sub">Tidevannstabell for Henningsvær · lørdag 3. mars 1962 · spikret opp på stolpen ved slippen</p><table class="log"><thead><tr><th>Kl.</th><th>${bi('Tidevann','Tide')}</th><th>Høyde</th></tr></thead><tbody>${TIDE.map(([t,k,h])=>`<tr><td class="c">${t}</td><td>${k}</td><td class="c">${h.toFixed(1).replace('.',',')} m</td></tr>`).join('')}</tbody></table>${tideSvg()}<p class="hw" style="font-size:19px">Over 2,6 m står det vann inne på naustgolvet! – H.J.</p>`;
  case 'spor':return `<p>Våte fotspor går fra døra og inn mot presenningen.</p><p><b>To sett går inn.</b> Det ene er fra sjøstøvler i størrelse 41, samme som Johansen bruker. Det andre er større, omtrent 45, med et sikksakkmønster du ikke har sett på kaia.</p><p><b>Bare ett sett går ut</b>, og det er de store. De går fort, med lange skritt, ut mot snøen.</p><p class="sub">Sporene er tråkket i sagflis som har ligget tørt. Sagflisen nærmest slippen er gjennomvåt og har en tydelig vannkant.</p>`;
  case 'kirke':return `<p class="sub">Gamle-Kalle kommer inn døra med lua i hånda. Han har sett noe.</p><p class="ty">«Jeg sto og bøtte garn borte ved slippen hele ettermiddagen. Ingen gikk inn eller ut av naustet etter at fogden gikk inn, bortsett fra én: en høy kar i store støvler. Han kom ut og gikk fort mot bruket.»</p><p class="ty">«Like etterpå slo kirkeklokka fem. Det husker jeg, for da gikk jeg hjem og spiste.»</p>`;
@@ -1152,7 +1227,7 @@ function view(id){
  case 'kart5':return `<p class="sub">Utsnitt av havnekartet · dybder ved laveste fjære</p>${magnify(harborPlan())}<p class="sub">Dybdene gjelder ved laveste fjære. Ved flo er det opptil 3 meter mer.</p><p class="ty">Målt dybde i vestløpet kl. 21.50 er 1,2 meter. Vannet synker fortsatt.</p>`;
  case 'kalle':return `<p>Gamle-Kalle står bøyd over motoren og banner lavt.</p><p class="ty">«Lyra stikker 1,6 meter, og hun er tung med oss og lasten om bord. Klokka er ti på ti. Om litt over en time er det fjære, og da står det nesten ikke vann noe sted.»</p><p class="ty">«Styr dere. Jeg holder motoren i gang. Og hør ikke for mye på radioen.»</p>`;
  case 'radio':return `<p class="sub">Den gamle radioen knitrer. Noen snakker på kanalen fiskerne bruker.</p><p class="ty">«Havørn til land, over. Vi ligger i mololøpet med lyskasteren på. De slipper ikke forbi her. Over.»</p><p class="ty">«Land til Havørn. Oppfattet. Vi har folk på kaia.»</p>`;
- case 'lys6':return `<p class="sub">Kalle har slukket alle lys om bord. Dere stirrer ut i mørket. Lysene er merket A til D, så dere kan snakke om dem. Se på dem en stund.</p>${lysSvg()}<p style="font:600 15px Oswald;margin:12px 0 4px">Kalles avskrift av lys C</p><div class="mxd" id="sgd">${sigHtml()}</div><p class="sub" style="margin-top:8px">Hver gruppe er én bokstav. Skråstreken skiller ordene.</p>${lang==='en'?'<p class="sub">Norwegian signal terms · NORD = north, SØR = south, MIDT = middle, VOKT = guard, FRI = clear.</p>':''}`;
+ case 'lys6':return `<p class="sub">Kalle har slukket alle lys om bord. Dere stirrer ut i mørket. Lysene er merket A til D, så dere kan snakke om dem. Se på dem en stund.</p>${lysSvg()}<div class="lightTimer"><span>${bi('Tid','Time')} <b id="seconds">0.0</b> s</span><button data-a="observe">${bi('Se fra start','Replay lights')}</button></div><p style="font:600 15px Oswald;margin:12px 0 4px">Kalles avskrift av lys C</p><div class="mxd" id="sgd">${sigHtml()}</div><p class="sub" style="margin-top:8px">Hver gruppe er én bokstav. Skråstreken skiller ordene.</p>${lang==='en'?'<p class="sub">Norwegian signal terms · NORD = north, SØR = south, MIDT = middle, VOKT = guard, FRI = clear.</p>':''}`;
  case 'fyrliste':return `<p class="sub">Fyrliste for Lofoten, 1961. Alle lysene er hvite. Fyrene kjennes igjen på hvordan de blinker.</p><table class="log"><thead><tr><th>Fyr</th><th>Kjennetegn</th></tr></thead><tbody>${[['Gåsvær','Ett blink hvert 5. sekund'],['Flatøy','Tre raske blink, så mørkt. Gjentas hvert 10. sekund'],['Kvalvika','Lyser, men slukker kort én gang hvert 8. sekund'],['Hellandsund','Like lenge lys som mørke, 2 sekunder av hvert']].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>`;
  case 'leier':return `<p class="sub">Kalles eget kart over leiene gjennom skjærene, tegnet med blyant på baksiden av en sjøkartbit.</p>${magnify(`<svg viewBox="0 0 320 210" style="width:100%;display:block;border-radius:8px;background:#e9e2cc"><defs><pattern id="plot" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#38838c" opacity=".35"/></pattern></defs><rect width="320" height="210" fill="url(#plot)"/><g fill="#bdaa81"  stroke="#80694a" stroke-width=".9" opacity=".85"><path d="M0 12l23 -3 6 8 -8 5 -4 20 -9 -2L0 47Z M158 4l20 12 -7 7 4 6 -12 8 -4 -9 -13 -4Z M290 126l12 -5 7 7 11 -3v40l-18 -3 -4 -8 4 -12Z M6 105l12 3 2 6 7 2 -6 6 -9 -4 -8 3Z"/><path d="M20 30q30-12 50 4t20 26-30 8-40-14z"/><path d="M120 90q24-14 46 0t10 26-36 6-20-32z"/><path d="M220 40q30-8 46 8t0 30-40 0-6-38z"/><path d="M230 140q30-10 48 6t-6 26-40-2-2-30z"/><path d="M40 140q24-8 40 8t-8 26-34-6 2-28z"/></g><g fill="none" stroke="#24406b" stroke-width="2" stroke-dasharray="6 4"><path d="M160 205 C150 160 110 110 90 60"/><path d="M160 205 C175 150 190 110 205 70"/><path d="M160 205 C190 175 220 140 255 115"/></g><g font-family="Caveat,cursive" font-size="17" fill="#23306b"><text x="52" y="132">Nordleia</text><text x="176" y="117">Midtleia</text><text x="222" y="194">Sørleia</text></g><g font-family="Inter" font-size="12" fill="#3a2f22"><circle cx="90" cy="48" r="4" fill="#c9a86a"/><text x="98" y="46">Gåsvær</text><circle cx="205" cy="58" r="4" fill="#c9a86a"/><text x="212" y="54">Flatøy</text><circle cx="268" cy="104" r="4" fill="#c9a86a"/><text x="302" text-anchor="end" y="90">Kvalvika</text></g><text x="122" y="200" font-family="Inter" font-size="12" fill="#3a2f22">Lyra</text></svg>`)}<p class="hw" style="font-size:19px;margin-top:8px">Hver lei har sitt fyr ved innløpet. Styr etter det. – K.</p>`;
  case 'kalle6b':return `<p>Kalle står ved rorkulten med lua trukket ned. Han snakker lavt, som om «Havørn» kunne høre ham.</p><p class="ty">«Vi finner bare inn i en lei der vi ser fyret ved innløpet. Uten fyr går vi rett på et skjær.»</p><p class="ty">«Et fyr står stille. Et lys som flytter seg, er en båt. Og et lys som blinker uten system, er noen som snakker.»</p>`;
@@ -1207,12 +1282,41 @@ function brassClick(){
   o.connect(g);g.connect(c.destination);o.start(t+delay);o.stop(t+delay+.06)
  }
 }
+function signalLock(){
+ const slots=[0,1,2,3],next=slots.find(i=>S.l1[i]==null);
+ const windows=slots.map(i=>{
+  const d=S.l1[i],filled=d!=null;
+  const title=bi('Rull ','Drum ')+(i+1)+' · '+(filled?tr(pennantNames[d])+bi(' · Trykk for å fjerne',' · Tap to clear'):bi('tom','empty'));
+  return '<button data-a="lx" data-j="'+i+'" class="'+(filled?'filled':i===next?'next':'')+'" aria-label="'+title+'" '+(filled?'':'disabled')+' data-motion="signal'+i+'" data-mark="'+(d??'-')+'">'+(filled?pennant(d,64):'<i></i>')+'</button>'
+ }).join('');
+ const keys=[1,2,3,4,5,6,7,8,9,0].map(d=>'<button data-a="l1" data-v="'+d+'" aria-label="'+tr(pennantNames[d])+'" '+(next==null?'disabled':'')+'>'+pennant(d,48)+'</button>').join('');
+ return '<section class="vikLock"><p>'+bi('Trykk på vimplene i den rekkefølgen «Havørn» heiste dem. Trykk på en rull for å tømme den.','Tap the pennants in the order Havørn raised them. Tap a drum to clear it.')+'</p>'+
+  '<div class="vikPlate"><div class="vikStops">'+windows+'</div><div class="vikKeys">'+keys+'</div></div>'+
+  '<button class="go" data-a="try" '+(next==null?'':'disabled')+'>'+bi('Åpne kontordøra','Open the office door')+'</button></section>'
+}
+// Sheets are rebuilt even on a teammate's update. Move only controls whose values changed.
+function animateControls(previous){
+ if(!previous.size||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+ for(const el of game.querySelectorAll('.sb [data-motion]')){
+  const {motion,mark}=el.dataset,old=previous.get(motion);
+  if(old==null||old===mark||!el.animate)continue;
+  if(el.hasAttribute('data-pivot')){
+   const pivot=el.dataset.pivot,delta=((+old-Number(mark)+540)%360)-180;
+   el.animate([{transform:'rotate('+delta+'deg)',transformOrigin:pivot},{transform:'rotate(0deg)',transformOrigin:pivot}],{duration:320,easing:'cubic-bezier(.2,.7,.3,1)'})
+  }else if(motion.startsWith('enamel')){
+   el.animate([{transform:'rotate(-60deg)'},{transform:'rotate(0deg)'}],{duration:240,easing:'ease-out'})
+  }else{
+   const part=el.firstElementChild||el;
+   part.animate([{transform:'perspective(140px) translateY(-70%) rotateX(80deg)',opacity:.2},{transform:'translateY(6%)',offset:.8},{transform:'none',opacity:1}],{duration:230,easing:'ease-out'})
+  }
+ }
+}
 function millBolt(){
  const ready=[0,1,2,3].every(j=>SHAPES.includes(S.l2[j]));
  return '<p>'+bi('Følg kassens vei. Trykk på hjulene til merkene stemmer med bruksplanen. Dra slåen mot høyre.','Trace the crate’s route. Tap each dial until it shows the corresponding mark on the site plan. Slide the bolt to the right.')+'</p>'+
  '<div class="bolt">'+[15.3,38.2,61.4,84.4].map((x,j)=>{
  const k=S.l2[j],label=k?tr(shapeNames[k]):bi('tomt','unset');
- return '<button data-a="turn2" data-j="'+j+'" aria-label="'+bi('Hjul ','Dial ')+(j+1)+' · '+label+'" style="left:'+x+'%"><svg viewBox="0 0 24 24" aria-hidden="true">'+(k?'<path fill="#142d4d" d="'+hole(k,12,12,1.12)+'"/>':'<text x="12" y="16" font-size="10" text-anchor="middle" fill="#725538">'+(j+1)+'</text>')+'</svg></button>'
+ return '<button data-a="turn2" data-j="'+j+'" aria-label="'+bi('Hjul ','Dial ')+(j+1)+' · '+label+'" style="left:'+x+'%"><svg data-motion="enamel'+j+'" data-mark="'+label+'" viewBox="0 0 24 24" aria-hidden="true">'+(k?'<path fill="#142d4d" d="'+hole(k,12,12,1.12)+'"/>':'<text x="12" y="16" font-size="10" text-anchor="middle" fill="#725538">'+(j+1)+'</text>')+'</svg></button>'
  }).join('')+'<button class="slideBolt" data-a="try" '+(ready?'':'disabled')+' aria-label="'+bi('Skyv slåen','Slide bolt')+'"></button></div>'+
  '<button class="go" data-a="try" '+(ready?'':'disabled')+'>'+bi('Skyv slåen','Slide bolt')+' →</button>'
 }
@@ -1248,24 +1352,24 @@ function baggage(){
 }
 
 function lockView(){const p=S.part;
- if(p===0)return `<p>En messingplate med fire kroker til signalvimpler. Heis dem i riktig rekkefølge. Trykk på en krok for å ta vimpelen ned igjen.</p><div class="lockpad halyard">${[0,1,2,3].map(j=>`<button class="${S.l1[j]!=null?'f':''}" data-a="lx" data-j="${j}" aria-label="Krok ${j+1}">${S.l1[j]!=null?pennant(S.l1[j],60):j+1}</button>`).join('')}</div><div class="pal">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-a="l1" data-v="${d}" aria-label="${pennantNames[d]}">${pennant(d,48)}</button>`).join('')}</div><button class="go" data-a="try" ${[0,1,2,3].every(j=>S.l1[j]!=null)?'':'disabled'}>Heis vimplene</button>`;
+ if(p===0)return signalLock();
  if(p===1)return millBolt();
  if(p===5){const lei=S.lei,lf=S.lf;return `<p>Kalle holder rorkulten og venter. «Hvilken lei, og hvilket fyr skal jeg styre etter? Hver feil koster oss et minutt.»</p><p style="font:600 15px Oswald;margin:10px 0 4px">Leia</p><div class="chips">${['Nordleia','Midtleia','Sørleia'].map((x,k)=>`<button data-a="lei" data-v="${k}" aria-pressed="${lei===k}">${x}</button>`).join('')}</div><p style="font:600 15px Oswald;margin:12px 0 4px">Styr etter</p><div class="chips">${['Gåsvær','Flatøy','Kvalvika','Hellandsund'].map(x=>`<button data-a="lfy" data-v="${x}" aria-pressed="${lf===x}">${x}</button>`).join('')}</div>${lei!=null&&lf?`<button class="go" data-a="try" style="margin-top:14px">Styr inn ${['Nordleia','Midtleia','Sørleia'][lei]} etter ${lf}</button>`:''}`}
- if(p===6){const k=S.kurs,d=S.dist;return `<p>Kalle legger en skjelvende hånd på sjøkartet og peker på Bodø. Finn posisjonen deres, og bruk seilingsboka til å velge kurs og avstand.</p><p style="font:600 16px Oswald">${lang==='en'?'Which message came from Ingrid?':'Hvilken melding er fra Ingrid?'}</p><div class="chips">${[0,1].map(v=>`<button data-a="sender" data-v="${v}" aria-pressed="${S.sender===v}">Melding ${v+1}</button>`).join('')}</div><div class="chartTitle">${bi('Peileark · skisse','Bearing sheet · diagram')}</div>${magnify(chartSvg())}<p class="sub" style="margin-top:6px">Strålene fra hvert fyr er tegnet med ti graders mellomrom. Gradtallet er retningen fra fyret og ut.</p><p>Nord er 000°. Tell med klokka. Ser du et fyr rett øst (090°), er båten rett vest for fyret (270°). Legg til eller trekk fra 180° for å snu retningen.</p><p style="font:600 15px Oswald;margin:12px 0 4px">Kurs ${k==null?'':String(k).padStart(3,'0')+'°'}</p>${roseSvg()}<div class="chips large">${[30,45,50,60,70,75,80].map(v=>`<button data-a="kurs" data-v="${v}" aria-pressed="${k===v}">${String(v).padStart(3,'0')}°</button>`).join('')}</div><p style="font:600 15px Oswald;margin:10px 0 4px">Avstand${d?': '+d+' nautiske mil':''}</p><div class="chips">${[12,14,15,16,18,21,22,24,26,30].map(x=>`<button data-a="dist" data-v="${x}" aria-pressed="${d===x}">${x} nm</button>`).join('')}</div>${S.sender!=null&&k!=null&&d?`<button class="go" data-a="try" style="margin-top:12px">Kurs ${String(k).padStart(3,'0')}°, ${d} nm mot Bodø</button>`:''}`}
- if(p===7){const sel=L.suSel;return `<p>Under håndtaket sitter en messingplate med 36 små tallskiver. Fyll inn tallene 1 til 6 slik at hver rad, kolonne og boks på 2 x 3 får alle seks. Summen av hvert bur står i Hales notatbok. Et tall kan bare brukes én gang i samme bur.</p><div class="safe"><header>№ 36 &nbsp; • &nbsp; PAT. 1958</header>${sudokuSvg()}</div><div class="pal" style="grid-template-columns:repeat(7,1fr);margin-top:8px">${[1,2,3,4,5,6].map(v=>`<button data-a="su" data-v="${v}" ${sel==null?'disabled':''} style="font:600 20px Oswald">${v}</button>`).join('')}<button data-a="su" data-v="0" ${sel==null?'disabled':''} aria-label="Tøm ruta">⌫</button></div><p class="sub">Trykk på en rute, og så på et tall. Rødt viser gjentatte tall eller feil sum i et fullt bur.</p>${S.su.every(v=>v)?`<button class="go" data-a="try">Åpne kofferten</button>`:''}`}
- if(p===8)return `<p>Kapselen er borte fra kupé 1. Toget har stoppet én gang. Velg kupeen dere tror den er i, og tast inn koden på kupélåsen.</p>${sleeper()}${S.ku?`<p style="font:600 15px Oswald;margin:12px 0 4px">Kodelåsen på kupé ${S.ku}</p><div class="pad"><div class="pt2" style="font:600 30px Oswald;letter-spacing:.4em;text-align:center">${(S.kc+'____').slice(0,4)}</div></div><div class="pal" style="grid-template-columns:repeat(5,1fr);margin-top:8px">${[1,2,3,4,5,6,7,8,9,0].map(v=>`<button data-a="kc" data-v="${v}" style="font:600 20px Oswald">${v}</button>`).join('')}</div><button class="go alt" data-a="kc" data-v="bs" style="margin-top:6px">⌫ Slett</button>${S.kc.length===4?`<button class="go" data-a="try" style="margin-top:8px">Åpne kupé ${S.ku}</button>`:''}`:''}`;
+ if(p===6){const k=S.kurs,d=S.dist;return `<p>Kalle legger en skjelvende hånd på sjøkartet og peker på Bodø. Finn posisjonen deres, og bruk seilingsboka til å velge kurs og avstand.</p><p style="font:600 16px Oswald">${lang==='en'?'Which message came from Ingrid?':'Hvilken melding er fra Ingrid?'}</p><div class="chips">${[0,1].map(v=>`<button data-a="sender" data-v="${v}" aria-pressed="${S.sender===v}">Melding ${v+1}</button>`).join('')}</div><div class="chartTitle">${bi('Peileark · skisse','Bearing sheet · diagram')}</div>${magnify(chartSvg())}${plotTools()}<p class="sub" style="margin-top:6px">Strålene fra hvert fyr er tegnet med ti graders mellomrom. Gradtallet er retningen fra fyret og ut.</p><p>Nord er 000°. Tell med klokka. Ser du et fyr rett øst (090°), er båten rett vest for fyret (270°). Legg til eller trekk fra 180° for å snu retningen.</p><p style="font:600 15px Oswald;margin:12px 0 4px">Kurs ${k==null?'':String(k).padStart(3,'0')+'°'}</p>${roseSvg()}<div class="chips large">${[30,45,50,60,70,75,80].map(v=>`<button data-a="kurs" data-v="${v}" aria-pressed="${k===v}">${String(v).padStart(3,'0')}°</button>`).join('')}</div><p style="font:600 15px Oswald;margin:10px 0 4px">Avstand${d?': '+d+' nautiske mil':''}</p><div class="chips">${[12,14,15,16,18,21,22,24,26,30].map(x=>`<button data-a="dist" data-v="${x}" aria-pressed="${d===x}">${x} nm</button>`).join('')}</div>${S.sender!=null&&k!=null&&d?`<button class="go" data-a="try" style="margin-top:12px">Kurs ${String(k).padStart(3,'0')}°, ${d} nm mot Bodø</button>`:''}`}
+ if(p===7){const sel=L.suSel;return `<p>Under håndtaket sitter en messingplate med 36 små tallskiver. Fyll inn tallene 1 til 6 slik at hver rad, kolonne og boks på 2 x 3 får alle seks. Summen av hvert bur står i Hales notatbok. Et tall kan bare brukes én gang i samme bur.</p><div class="safe"><header>№ 36 &nbsp; • &nbsp; PAT. 1958</header>${sudokuSvg()}</div><div class="pal suKeys" style="margin-top:8px">${[1,2,3,4,5,6].map(v=>`<button data-a="su" data-v="${v}" ${sel==null?'disabled':''} style="font:600 20px Oswald">${v}</button>`).join('')}<button class="erase" data-a="su" data-v="0" ${sel==null?'disabled':''} aria-label="Tøm ruta">⌫ ${bi('Tøm ruta','Clear cell')}</button></div><p class="sub">Trykk på en rute, og så på et tall. Rødt viser gjentatte tall eller feil sum i et fullt bur.</p>${S.su.every(v=>v)?`<button class="go" data-a="try">Åpne kofferten</button>`:''}`}
+ if(p===8)return `<p>Kapselen er borte fra kupé 1. Toget har stoppet én gang. Velg kupeen dere tror den er i, og tast inn koden på kupélåsen.</p>${sleeper()}${S.ku?`<p style="font:600 15px Oswald;margin:12px 0 4px">Kodelåsen på kupé ${S.ku}</p><div class="trainCode">${[0,1,2,3].map(j=>`<b data-motion="ticket${j}" data-mark="${S.kc[j]||'-'}">${S.kc[j]||'–'}</b>`).join('')}</div><div class="pal" style="grid-template-columns:repeat(5,1fr);margin-top:8px">${[1,2,3,4,5,6,7,8,9,0].map(v=>`<button data-a="kc" data-v="${v}" style="font:600 20px Oswald">${v}</button>`).join('')}</div><button class="go alt" data-a="kc" data-v="bs" style="margin-top:6px">⌫ Slett</button>${S.kc.length===4?`<button class="go" data-a="try" style="margin-top:8px">Åpne kupé ${S.ku}</button>`:''}`:''}`;
 
  if(p===LAST)return hearingView();
- if(p===4){const[lx,ly,lv]=S.bk[0],ex=lv===1&&ly===0&&EXITS.find(e=>e[0]===lx);return `<p>Havna er full. Alle båtene, også Lyra, kan bare gå fram og bak. Trykk på Lyra for å se hvor hun kan snu. Hun trenger to ledige ruter for å svinge. Få Lyra rett opp i ett av de tre løpene.</p>${boardSvg()}<p class="sub" style="margin-top:6px">Trekk: ${S.bkm}</p>${boatHelp()}${ex?`<button class="go" data-a="try">Kjør ut gjennom ${ex[1].toLowerCase()}</button>`:''}<button class="go alt" data-a="bkr" style="margin-top:8px">Legg båtene tilbake</button>`}
- if(p===3)return `<p>Ingrid på radioen: «Lensmannen sier det var en ulykke, at han druknet sent i kveld. Hvis dere kan si nøyaktig når han døde, tror han oss. Når skjedde det?»</p><div class="radioSlip">LYRA &nbsp; / &nbsp; 03.03.62<br>${bi("Melding til Ingrid · kl.","Message to Ingrid · time")}<div class="tum">${[0,1,2,3].map(j=>`<div><button data-a="tu" data-j="${j}" data-d="1" aria-label="Opp">▲</button><span>${S.l4[j]}</span><button data-a="tu" data-j="${j}" data-d="-1" aria-label="Ned">▼</button><small class="sub">${j<2?bi("T","H"):"M"}</small></div>`).join('')}</div></div><button class="go" data-a="try">Meld fra til Ingrid</button>`;
+ if(p===4){const[lx,ly,lv]=S.bk[0],ex=lv===1&&ly===0&&EXITS.find(e=>e[0]===lx);return `<p>Havna er full. Alle båtene, også Lyra, kan bare gå fram og bak. Trykk på Lyra for å se hvor hun kan snu. Hun trenger to ledige ruter for å svinge. Få Lyra rett opp i ett av de tre løpene.</p>${boardSvg()}<p class="sub" style="margin-top:6px">Trekk: ${S.bkm}</p>${boatHelp()}${ex?`<button class="go" data-a="try">Kjør ut gjennom ${ex[1].toLowerCase()}</button>`:''}<button class="go alt" data-a="undoBoat" ${S.bkUndo?.length?'':'disabled'}>${bi('Angre siste trekk','Undo last move')}</button><button class="go alt" data-a="bkr" style="margin-top:8px">Legg båtene tilbake</button>`}
+ if(p===3)return `<p>Ingrid på radioen: «Lensmannen sier det var en ulykke, at han druknet sent i kveld. Hvis dere kan si nøyaktig når han døde, tror han oss. Når skjedde det?»</p><div class="radioSlip">LYRA &nbsp; / &nbsp; 03.03.62<br>${bi("Melding til Ingrid · kl.","Message to Ingrid · time")}<div class="tum">${[0,1,2,3].map(j=>`<div><button data-a="tu" data-j="${j}" data-d="1" aria-label="${tr('Opp')} · ${j+1}">▲</button><span data-motion="time${j}" data-mark="${S.l4[j]}"><b>${S.l4[j]}</b></span><button data-a="tu" data-j="${j}" data-d="-1" aria-label="${tr('Ned')} · ${j+1}">▼</button><small class="sub">${j<2?bi("T","H"):"M"}</small></div>`).join('')}</div></div><button class="go" data-a="try">Meld fra til Ingrid</button>`;
  return `<p>Lasteluka har fire runde vektskiver i messing, én for hver kasse i fraktbrevet. Trykk på et tall for å sette viseren. Når alle fire viser riktig vekt, kan dere åpne luka.</p><svg viewBox="40 0 1456 1024" style="width:100%;display:block;border-radius:10px;box-shadow:0 8px 20px #000a"><image href="img/rekv/vektskiver.jpg" width="1536" height="1024"/>${[[533,292],[1003,292],[530,710],[1005,710]].map(([x,y],j)=>`<g transform="translate(${x-80*2.55} ${y-80*2.55}) scale(2.55)">${vdialG(j)}</g>`).join('')}</svg>
  <p class="sub">Velg skive og deretter vekt i våger.</p>
  <div class="lockpad weights" role="group" aria-label="Vektskiver">${S.l3.map((v,j)=>`<button data-a="dial" data-j="${j}" aria-pressed="${j===L.dial}" style="${j===L.dial?'outline:2px solid currentColor':''}">${j+1} · ${v||'–'}</button>`).join('')}</div>
  <div class="chips large">${[1,2,3,4,5,6,7,8,9].map(v=>`<button data-a="weight" data-v="${v}" aria-pressed="${v===S.l3[L.dial]}">${v}</button>`).join('')}</div>
- <button class="go" data-a="try" style="margin-top:10px">Åpne luka</button>`}
+ <button class="go" data-a="try" style="margin-top:10px" ${S.l3.every(Boolean)?'':'disabled'}>Åpne luka</button>`}
 function vdialG(j){const v=S.l3[j],A=d=>-135+d*30;let s=`<circle cx="80" cy="80" r="60" fill="none" stroke="#2a1a08" stroke-width="1" opacity=".55"/>`;
  for(let d=1;d<10;d++){const a=A(d)*Math.PI/180,x=80+Math.sin(a)*52,y=80-Math.cos(a)*52;s+=`<g data-a="vd" data-j="${j}" data-v="${d}" style="cursor:pointer"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${d===v?'#1a1208':'#000'}" opacity="${d===v?.85:0}"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" font-size="17" font-family="Oswald" fill="${d===v?'#ffe7a0':'#e9d6a2'}" stroke="#1a1006" stroke-width="2.2" paint-order="stroke">${d}</text></g>`}
- s+=`<g style="transition:transform .35s" transform="rotate(${v?A(v):180} 80 80)"><path d="M77 88 L80 36 L83 88Z" fill="#9b2b22"/></g><text x="80" y="114" text-anchor="middle" font-size="10" font-family="Oswald" letter-spacing="1" fill="#e9d6a2" stroke="#1a1006" stroke-width="1.5" paint-order="stroke">KASSE ${j+1}</text>`;return s}
+ s+=`<g transform="rotate(${v?A(v):180} 80 80)"><g data-motion="scale${j}" data-mark="${v?A(v):180}" data-pivot="80px 80px"><path d="M77 88 L80 36 L83 88Z" fill="#9b2b22"/></g></g><text x="80" y="114" text-anchor="middle" font-size="10" font-family="Oswald" letter-spacing="1" fill="#e9d6a2" stroke="#1a1006" stroke-width="1.5" paint-order="stroke">KASSE ${j+1}</text>`;return s}
 function hintView(){if(S.part===LAST)return hearingHints();const p=S.part,h=S.hints[p];return `<p class="sub">Hint deles med hele laget og koster 2 minutter.</p>${HINTS[p].map((t,j)=>j<h?`<div class="hint"><b>Hint ${j+1}</b>${t}</div>`:j===h?`<div class="hint"><b>Hint ${j+1}</b><button class="go alt" data-a="hint">Vis hint ${j+1} (+2 min)</button></div>`:'').join('')}`}
 
 /* ---------- state ---------- */
@@ -1302,7 +1406,7 @@ const canStart=p=>validPart(p)&&(testMode||p===0||solved.has(p)||solved.has(p-1)
 function selected(){return canStart(L.selected)?L.selected:Math.max(0,PARTS.findIndex((_,i)=>!solved.has(i)))}
 function resetView(){
  clearTimeout(L.toastTimer);L.toastEvent=null;
- Object.assign(L,{intro:-1,epilogue:0,replay:false,books:{},searchKey:null,boatHint:null,dial:0,hl:{},sgl:0,lt:false,fl:0,flS:0,out:0,sheet:null,twk:null,ask:null,
+ Object.assign(L,{intro:-1,epilogue:0,replay:false,books:{},searchKey:null,boatHint:null,dial:0,hl:{},sgl:0,lt:false,fl:0,flS:0,out:0,rays:{},sheet:null,twk:null,ask:null,
   seen:0,snd:0,feedBase:0,ctab:0,scope:{},suSel:null,sentLook:undefined,lastPart:null,dragging:false,pending:false});
 }
 function savedSolo(){
@@ -1445,26 +1549,37 @@ function apply(a,by){
 
  case 'look':S.look=S.look||{};S.look[by]=a.id==null?null:String(a.id).slice(0,24);break;
  case 'tr':S.trial[a.f]=Math.max(1,Math.min(9,S.trial[a.f]+a.d));break;
- case 'l1':{const j=[0,1,2,3].find(j=>S.l1[j]==null);if(j!=null)S.l1[j]=a.v;break}
+ case 'l1':{if(S.part!==0||!Number.isInteger(a.v)||a.v<0||a.v>9)break;const j=[0,1,2,3].find(j=>S.l1[j]==null);if(j!=null)S.l1[j]=a.v;break}
  case 'turn2':if(S.part===1&&Number.isInteger(a.j)&&a.j>=0&&a.j<4){
   S.l2[a.j]=SHAPES[(SHAPES.indexOf(S.l2[a.j])+1)%SHAPES.length]
  }break;
  case 'l2':{const j=[0,1,2,3].find(j=>!S.l2[j]);if(j!=null)S.l2[j]=a.v;break}
- case 'lx':if(S.part===0)S.l1[a.j]=null;else S.l2[a.j]=null;break;
- case 'bk':{if(S.part===4&&Number.isInteger(a.k)&&BK0[a.k]&&[a.x,a.y].every(v=>Number.isInteger(v)&&v>=0&&v<6)&&bkPath(a.k,a.x,a.y)){S.bk[a.k]=a.k?[a.x,a.y]:[a.x,a.y,S.bk[0][2]];S.bkm++}break}
- case 'bt':{if(S.part===4&&bkTurns().some(c=>c[0]===a.x&&c[1]===a.y&&c[2]===a.v)){S.bk[0]=[a.x,a.y,a.v];S.bkm++}break}
- case 'bkr':S.bk=bk0();S.bkm=0;say(`${nm(by)} la båtene tilbake.`);break;
+ case 'lx':if(S.part===0&&Number.isInteger(a.j)&&a.j>=0&&a.j<4)S.l1[a.j]=null;break;
+ case 'bk':{if(S.part===4&&Number.isInteger(a.k)&&BK0[a.k]&&[a.x,a.y].every(v=>Number.isInteger(v)&&v>=0&&v<6)&&bkPath(a.k,a.x,a.y)&&(a.x!==S.bk[a.k][0]||a.y!==S.bk[a.k][1])){rememberBoat(a.k);S.bk[a.k]=a.k?[a.x,a.y]:[a.x,a.y,S.bk[0][2]];S.bkm++}break}
+ case 'bt':{if(S.part===4&&bkTurns().some(c=>c[0]===a.x&&c[1]===a.y&&c[2]===a.v)){rememberBoat(0);S.bk[0]=[a.x,a.y,a.v];S.bkm++}break}
+ case 'undoBoat':{
+  if(S.part!==4||!S.bkUndo?.length||a.board!==boatKey(S.bk))break;
+  const [k,prev]=S.bkUndo.pop();S.bk[k]=prev;S.bkm=Math.max(0,S.bkm-1);break
+ }
+ case 'bkr':if(S.part!==4)break;S.bkUndo=[];S.bk=bk0();S.bkm=0;say(`${nm(by)} la båtene tilbake.`);break;
  case 'sender':if(S.part===6&&[0,1].includes(a.v))S.sender=a.v;break
  case 'kurs':S.kurs=((a.v|0)%360+360)%360;break;
  case 'dist':S.dist=a.v|0;break;
  case 'su':if(a.i>=0&&a.i<36)S.su[a.i]=Math.max(0,Math.min(6,a.v|0));break;
- case 'ku':S.ku=a.v|0;S.kc='';break;
+ case 'ku':if(S.part===8&&a.v!==S.ku&&Number.isInteger(a.v)&&a.v>=1&&a.v<=10){S.ku=a.v;S.kc=''}break;
  case 'kc':S.kc=a.v==='bs'?S.kc.slice(0,-1):(S.kc+String(a.v|0)).slice(0,4);break;
 
 
  case 'vd':if(S.part===2&&Number.isInteger(a.j)&&a.j>=0&&a.j<4&&Number.isInteger(a.v)&&a.v>=1&&a.v<=9)S.l3[a.j]=a.v;break;
- case 'tu':{if(S.part!==3)break;const T=S.l4;T[a.j]=(T[a.j]+a.d+10)%10;break}
- case 'try':{const got=[S.l1,S.l2,S.l3,S.l4][S.part];const ok=S.part===4?(S.bk[0][0]===2&&S.bk[0][1]===0&&S.bk[0][2]===1):S.part===5?(S.lei===1&&S.lf==='Flatøy'):S.part===6?(S.sender===0&&S.kurs===60&&S.dist===21):S.part===7?S.su.every((v,i)=>v===KS.sol[i/6|0][i%6]):S.part===8?(S.ku===7&&S.kc==='6824'):ANS[S.part].every((v,j)=>got[j]===v);if(S.part===4&&!ok&&S.bk[0][1]!==0)break;if(ok){credit(S.part);say(`${nm(by)} åpnet ${LOCKS[S.part].t.toLowerCase()}.`,'open');S.part++}else{S.wrong++;S.pen+=60;say(S.part===5?(S.lei===2?'Lyskasteren til «Havørn» står rett inn i Sørleia. Kalle snur i siste liten. Minus 1 minutt.':S.lei===0?'Dere finner ikke fyret ved Nordleia. Lyra skraper mot et skjær, og Kalle bakker ut. Minus 1 minutt.':'Riktig lei, men feil fyr. Dere havner nesten på grunn. Minus 1 minutt.'):S.part===6?(S.sender!==0?'Kalle peker på kallesignalet. Sjekk hvem som sendte meldingen. Minus 1 minutt.':'Meldingen stemmer. Sjekk kurs og avstand i seilingsboka. Minus 1 minutt.'):S.part===7?'Låsen sitter. Noen tall er feil. Minus 1 minutt.':S.part===8?'Låsen gir ikke etter. Sjekk både kupé og billettnummer. Minus 1 minutt.':S.part===4?(S.bk[0][0]===0?`Lyra tar nedi grunnen i vestløpet. Kalle bakker ut. Minus 1 minutt.`:`Lyskasteren til «Havørn» treffer dere i østløpet. Kalle snur. Minus 1 minutt.`):`${nm(by)} prøvde låsen. Feil, minus 1 minutt.`,'wrong');if(S.part===4){S.bk[0]=[S.bk[0][0],1,1];if(!bkFree(0,S.bk[0][0],1))S.bk=bk0()}if(S.part<2)[S.l1,S.l2][S.part].length=0}break}
+ case 'tu':{
+  const {j,d}=a,T=S.l4;
+  if(S.part!==3||!Number.isInteger(j)||j<0||j>3||![-1,1].includes(d))break;
+  const count=[3,T[0]===2?4:10,6,10][j];
+  T[j]=(T[j]+d+count)%count;
+  if(T[0]===2&&T[1]>3)T[1]=0;
+  break
+ }
+ case 'try':{const got=[S.l1,S.l2,S.l3,S.l4][S.part];const ok=S.part===4?(S.bk[0][0]===2&&S.bk[0][1]===0&&S.bk[0][2]===1):S.part===5?(S.lei===1&&S.lf==='Flatøy'):S.part===6?(S.sender===0&&S.kurs===60&&S.dist===21):S.part===7?S.su.every((v,i)=>v===KS.sol[i/6|0][i%6]):S.part===8?(S.ku===7&&S.kc==='6824'):ANS[S.part].every((v,j)=>got[j]===v);if(S.part===4&&!ok&&S.bk[0][1]!==0)break;if(ok){credit(S.part);say(`${nm(by)} åpnet ${LOCKS[S.part].t.toLowerCase()}.`,'open');S.part++}else{S.wrong++;S.pen+=60;say(S.part===5?(S.lei===2?'Lyskasteren til «Havørn» står rett inn i Sørleia. Kalle snur i siste liten. Minus 1 minutt.':S.lei===0?'Dere finner ikke fyret ved Nordleia. Lyra skraper mot et skjær, og Kalle bakker ut. Minus 1 minutt.':'Riktig lei, men feil fyr. Dere havner nesten på grunn. Minus 1 minutt.'):S.part===6?(S.sender!==0?'Kalle peker på kallesignalet. Sjekk hvem som sendte meldingen. Minus 1 minutt.':'Meldingen stemmer. Sjekk kurs og avstand i seilingsboka. Minus 1 minutt.'):S.part===7?'Låsen sitter. Noen tall er feil. Minus 1 minutt.':S.part===8?'Låsen gir ikke etter. Sjekk både kupé og billettnummer. Minus 1 minutt.':S.part===4?(S.bk[0][0]===0?`Lyra tar nedi grunnen i vestløpet. Kalle bakker ut. Minus 1 minutt.`:`Lyskasteren til «Havørn» treffer dere i østløpet. Kalle snur. Minus 1 minutt.`):`${nm(by)} prøvde låsen. Feil, minus 1 minutt.`,'wrong');if(S.part===4){S.bk[0]=[S.bk[0][0],1,1];if(!bkFree(0,S.bk[0][0],1)){S.bk=bk0();S.bkm=0;S.bkUndo=[]}else S.bkUndo=[]}if(S.part<2)[S.l1,S.l2][S.part].length=0}break}
  case 'again':{const replay=L.replay,p=S.players,f=canStart(S.from)?S.from:0,h=S.host;resetView();L.replay=replay;S=fresh();S.host=h;S.players=p;S.n=Math.max(1,p.length);S.phase='play';S.t0=Date.now();S.part=S.from=f||0;break}
  }
  if(S.feed.length>40){S.feedBase=(S.feedBase||0)+S.feed.length-40;S.feed=S.feed.slice(-40)}
@@ -1559,11 +1674,27 @@ function solo(){const fr=fromSel();if(!canStart(fr))return;
 function leave(){saveSolo();resetView();L.skew=0;L.selected=null;L.sentLook=undefined;L.ask=null;L.takeover=false;clearTimeout(retryT);if(L.role==='host')conns.forEach(c=>{try{c.send({type:'bye'})}catch(e){}});const pr=peer;peer=null;if(pr)setTimeout(()=>{try{pr.destroy()}catch(e){}},300);conn=null;conns.clear();if(L.role==='host')store.del(hostKey);L.role=null;L.code='';L.err='';L.status='';S=fresh();L.sheet=null;L.intro=-1;L.out=0;L.fl=0;L.twk=null;history.replaceState(null,'',location.pathname+(testMode?'?test=1':''));render()}
 
 /* ---------- photo scenes + atmosphere ---------- */
+// Scene-space coordinates match the 1024 × 1536 boathouse photograph.
+function boathouseDetails(){
+ const R=rnd(41);
+ let flakes='';
+ for(let i=0;i<22;i++)flakes+='<path d="M'+(860+R()*108)+' '+(310+R()*130)+'l-2 7" stroke="#d8edf9" stroke-width="'+(1+2*R())+'" opacity=".68"/>';
+ return '<defs><clipPath id="snowDoor"><path d="M866 338L924 322V744H866Z"/></clipPath></defs>'+
+  '<g clip-path="url(#snowDoor)"><g class="drift">'+[-1,0,1,2,3].map(n=>'<g transform="translate(0 '+(n*130)+')">'+flakes+'</g>').join('')+'</g></g>'+
+  '<g transform="translate(526 432) rotate(-4)" opacity=".82"><rect width="87" height="110" rx="2" fill="#080708"/><rect width="85" height="106" fill="#9e9582"/><circle cx="43" cy="5" r="3" fill="#222"/><path stroke="#4f4637" stroke-width="3" d="M13 17H72 M13 23H72"/><path stroke="#453a2d" d="M9 34H76V96H9Z M31 34V96M53 34V96 M9 46H76M9 58H76M9 70H76M9 82H76"/></g>'+
+  '<g transform="translate(540 878) rotate(-12) skewX(30)"><rect width="99" height="62" rx="4" fill="#070707"/><rect y="-6" width="98" height="62" fill="#887455" rx="4"/><rect y="-9" width="98" height="62" fill="#201f1c" stroke="#655438" stroke-width="2" rx="4"/><path d="M9 -7V52 M80 -8V54" stroke="#806c4c" stroke-width="3"/></g>'+
+  '<circle class="watchLight" cx="693" cy="770" r="28" fill="url(#lampg)"/><circle class="watchLight" style="animation-delay:-3s" cx="751" cy="1304" r="38" fill="url(#lampg)"/>'
+}
+function sceneTarget(it){
+ if(it.id!=='liket')return '';
+ // The brass marker stays on the coat, so the face and the tiny wristwatch remain visible.
+ return '<path d="M484 721L641 686 754 712 757 795 685 800 495 774Z" fill="transparent" data-a="open" data-id="liket" style="cursor:pointer"/>'
+}
 function sceneHtml(key,part,dark){
  const sc=part==null?null:SCN[part];
  if(!sc&&part>=5)return `<div class="scene" data-key="${key}"><svg viewBox="0 -140 390 700" preserveAspectRatio="xMidYMax slice"><defs><radialGradient id="phg" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#1c2740"/><stop offset="1" stop-color="#03050a"/></radialGradient></defs><rect x="-200" y="-140" width="790" height="700" fill="url(#phg)"/><text x="195" y="-20" text-anchor="middle" font-family="Oswald" font-size="40" fill="#ffffff" opacity=".08" letter-spacing="4">${PARTS[part].toUpperCase()}</text><text x="195" y="545" text-anchor="middle" font-family="Inter" font-size="11" fill="#ffffff" opacity=".25">Bildet kommer</text><g id="hsl"></g></svg><div class="fog"></div><div class="vig"></div><div class="grain"></div></div>`;
  if(!sc)return `<div class="scene" data-key="${key}"><svg viewBox="0 -140 390 700" preserveAspectRatio="xMidYMax slice" class="drawn">${part===1?office():harbour()}<g id="hsl"></g></svg><div class="fog"></div><div class="vig"></div><div class="grain"></div></div>`;
- return `<div class="scene" data-key="${key}"><svg viewBox="0 0 ${sc.w||1024} 1536" preserveAspectRatio="${sc.al} slice"><defs><radialGradient id="lampg"><stop offset="0" stop-color="#ffd890" stop-opacity=".55"/><stop offset=".4" stop-color="#ffb860" stop-opacity=".18"/><stop offset="1" stop-color="#ffb860" stop-opacity="0"/></radialGradient></defs><image href="${sc.img}" width="${sc.w||1024}" height="1536" class="bgimg${dark?' dark':''}"/>${sc.lamps.map(([x,y,r],j)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#lampg)" class="flk f${j%2}"/>`).join('')}${sc.win?trainWin(sc.win):''}${sc.glint?glints(sc.glint):''}${sc.rain?rainWin(sc.rain):''}<g id="hsl"></g></svg><canvas class="fx" data-snow="${sc.snow||0}" data-dust="${sc.dust||0}"></canvas><div class="fog"></div><div class="vig"></div><div class="grain"></div></div>`}
+ return `<div class="scene" data-key="${key}"><svg viewBox="0 0 ${sc.w||1024} 1536" preserveAspectRatio="${sc.al} slice"><defs><radialGradient id="lampg"><stop offset="0" stop-color="#ffd890" stop-opacity=".55"/><stop offset=".4" stop-color="#ffb860" stop-opacity=".18"/><stop offset="1" stop-color="#ffb860" stop-opacity="0"/></radialGradient></defs><image href="${sc.img}" width="${sc.w||1024}" height="1536" class="bgimg${dark?' dark':''}"/>${sc.lamps.map(([x,y,r],j)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#lampg)" class="flk f${j%2}"/>`).join('')}${part===3?boathouseDetails():''}${sc.win?trainWin(sc.win):''}${sc.glint?glints(sc.glint):''}${sc.rain?rainWin(sc.rain):''}<g id="hsl"></g></svg><canvas class="fx" data-snow="${sc.snow||0}" data-dust="${sc.dust||0}"></canvas><div class="fog"></div><div class="vig"></div><div class="grain"></div></div>`}
 /* small signs of life in the scenes: landscape passing the train window, glints on the water */
 function rnd(seed){let x=seed;return()=>(x=(x*16807)%2147483647)/2147483647}
 function trainWin([x,y,w,h,r]){const W=w,str=`<image href="img/togvindu.jpg" width="${W+1}" height="${h}" preserveAspectRatio="none"/>`;
@@ -1714,6 +1845,7 @@ function render(){
  const openFiles=[...game.querySelectorAll('.fBoard details')].map(d=>d.open);
  const sb0=game.querySelector('.sb'),keep=sb0?{id:sb0.dataset.view,y:sb0.scrollTop}:null,tt0=game.querySelector('.tt'),ttx=tt0?tt0.scrollLeft:0;
  const story=game.querySelector('.story[data-tw]'),storyY=story?.querySelector('.stx')?.scrollTop;
+ const positions=new Map([...game.querySelectorAll('.sb [data-motion]')].map(e=>[e.dataset.motion,e.dataset.mark]));
  renderInner();
  if(storyY){
   const next=game.querySelector('.story[data-tw]');
@@ -1732,6 +1864,7 @@ function render(){
  }
  const samePage=sb1&&keep&&keep.id===sb1.dataset.view&&oldStep===newStep;
  if(samePage){
+  animateControls(positions);
   game.querySelectorAll('.lens').forEach((l,i)=>{if(zoomed[i]){
    const b=l.previousElementSibling;l.classList.add('big');b.textContent=bi('Vis hele','Fit');b.setAttribute('aria-pressed','true');[l.scrollLeft,l.scrollTop]=zoomed[i]
   }});
@@ -1781,7 +1914,7 @@ function renderInner(){
  const i=L.me,l=left(),done=S.phase==='won';
  if(L.lastPart!==S.part){L.lastPart=S.part;L.sheet=null;game.classList.remove('peek')}
  const K=done||SCN[S.part]?1024/390:1;
- const hs=done?'':ITEMS[S.part].map(it=>`<g class="hs mine" data-a="open" data-id="${it.id}" transform="translate(${it.x} ${it.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/><circle class="ring" r="17"/><circle r="3" fill="#ffd27a"/>${vSvg(it.id)}</g>`).join('')+(()=>{const Lk=LOCKS[S.part];return `<g class="hs" data-a="lock" transform="translate(${Lk.x} ${Lk.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/><circle r="15" fill="#0b1124cc" stroke="#8fe3ef" stroke-width="2"/><path d="M0 -7 a3.5 3.5 0 1 1 0 7 l3 6 h-6 l3 -6" fill="#8fe3ef"/>${vSvg('@lock')}</g>`})();
+ const hs=done?'':ITEMS[S.part].map(it=>sceneTarget(it)+`<g class="hs mine" data-a="open" data-id="${it.id}" transform="translate(${it.x} ${it.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/><circle class="ring" r="17"/><circle r="3" fill="#ffd27a"/>${vSvg(it.id)}</g>`).join('')+(()=>{const Lk=LOCKS[S.part];return `<g class="hs" data-a="lock" transform="translate(${Lk.x} ${Lk.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/><circle r="15" fill="#0b1124cc" stroke="#8fe3ef" stroke-width="2"/><path d="M0 -7 a3.5 3.5 0 1 1 0 7 l3 6 h-6 l3 -6" fill="#8fe3ef"/>${vSvg('@lock')}</g>`})();
  const m=mountScene(done?'end':'p'+S.part,done?LAST:S.part,done,hs);
  const inv=done?'':`<button class="lk" data-a="lock">${icn('lock')}<span class="il">${S.part===LAST?tr("Anklagen"):"Låsen"}</span><i class="vds">${vDots('@lock')}</i></button>${myItems(i).map((it,k)=>`<button data-a="open" data-id="${it.id}" data-n="nr. ${k+1}">${icn(ICM[it.id])}<span class="il">${shy(it.s||it.t)}</span><i class="vds">${vDots(it.id)}</i></button>`).join('')}<button data-a="case">${icn('folder')}<span class="il">Saksmappa</span><i class="vds">${vDots('@case')}</i></button><button data-a="pad">${icn('pencil')}<span class="il">Notatblokk</span><i class="vds">${vDots('@pad')}</i></button><button data-a="hints">${icn('hint')}<span class="il">Hint</span><i class="vds">${vDots('@hint')}</i></button>`;
  let sheet='';const sh=L.sheet;const prevSheet=!!game.querySelector('.sheet');const prevToast=(game.querySelector('.toast')||{}).textContent||'';
@@ -1883,7 +2016,7 @@ function bindDrag(){
 
 /* ---------- input ---------- */
 game.addEventListener('pointerdown',()=>{audio();mood()},{once:true});
-game.addEventListener('change',e=>{if(e.target.id==='from'&&canStart(+e.target.value)){L.selected=+e.target.value;game.querySelectorAll('.progress i').forEach((el,i)=>el.classList.toggle('current',i===L.selected&&!solved.has(i)))}});
+game.addEventListener('change',e=>{if(e.target.matches('[data-plot]')){setPlot(e.target);return}if(e.target.id==='from'&&canStart(+e.target.value)){L.selected=+e.target.value;game.querySelectorAll('.progress i').forEach((el,i)=>el.classList.toggle('current',i===L.selected&&!solved.has(i)))}});
 game.addEventListener('input',e=>{if(e.target.id==='nm'){L.name=e.target.value.trim();store.set('skreiet-name',L.name)}if(e.target.id==='code')e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'')});
 game.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;audio();
@@ -1922,6 +2055,7 @@ game.addEventListener('click',e=>{
  }
  if(a==='ctab'){L.ctab=+b.dataset.v;render();return}
  if(a==='hints'){L.sheet='@hint';render();return}
+ if(a==='observe'){L.lysT=performance.now();return}
  if(a==='lei'){dispatch({t:'lei',v:+b.dataset.v});return}
  if(a==='lfy'){dispatch({t:'lfy',v:b.dataset.v});return}
 
@@ -1937,6 +2071,7 @@ game.addEventListener('click',e=>{
  }
  if(a==='pd'){dispatch({t:'pd',v:b.dataset.v});return}
  if(a==='tr'){dispatch({t:'tr',f:b.dataset.f,d:+b.dataset.d});return}
+ if(['l1','lx','tu','weight','vd','kc'].includes(a))brassClick();
  if(a==='l1'){dispatch({t:'l1',v:+b.dataset.v});return}
  if(a==='turn2'){brassClick();dispatch({t:'turn2',j:+b.dataset.j});return}
  if(a==='printSample'){L.printIndex=+b.dataset.v;render();return}
@@ -1978,6 +2113,7 @@ game.addEventListener('click',e=>{
   }
   advance();return
  }
+ if(a==='undoBoat'){L.searchKey=null;L.boatHint=null;L.lt=false;dispatch({t:a,board:boatKey(S.bk)});return}
  if(a==='bkr'){L.searchKey=null;L.boatHint=null;L.lt=false;dispatch({t:'bkr'});return}
  if(a==='bturn'){L.lt=false;dispatch({t:'bt',x:+b.dataset.x,y:+b.dataset.y,v:+b.dataset.v});return}
  if(a==='again'){L.intro=-1;L.out=0;L.fl=0;L.twk=null;L.sheet=null;dispatch({t:'again'});return}
