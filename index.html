@@ -343,18 +343,40 @@ svg.drawn{filter:brightness(.62) saturate(.65) contrast(1.05)}
 .sb .luggage{--stock:#ebd19c;padding:12px 14px 12px 52px;margin:6px 0 14px;border-right:7px double #803625}
 .luggage:before{content:'';position:absolute;top:calc(50% - 9px);left:13px;border-radius:100%;width:12px;height:12px;background:#2e241e;border:4px ridge #b69154;box-shadow:0 0 0 6px #ae835f66}
 .luggage b{display:block;font:600 23px Caveat}.luggage small{float:right}.luggage span{font-size:14px;color:#893728}.luggage strong{font:15px 'Special Elite',monospace}
-.bolt{aspect-ratio:3/2;position:relative;background:url(img/messing.webp) center/cover;border-radius:9px;box-shadow:0 4px 10px #27170ea6;margin:14px 0}
-.bolt button{position:absolute;top:46.8%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:0;background:transparent;border-radius:50%;cursor:pointer}
-.bolt button svg{width:100%;display:block;mix-blend-mode:multiply}
-.bolt button:active svg{transform:rotate(18deg)}
-.bolt button.slideBolt{top:80%;left:50%;width:74%;height:29%;border-radius:4px}
-
-.bolt button.slideBolt{touch-action:none;width:100%;height:30%;cursor:grab}
-.bolt .slideBolt:disabled{cursor:default}
-.bolt .slideBolt:active{cursor:grabbing}
-.slideBolt:enabled:before,.slideBolt:enabled:after{content:'';position:absolute;pointer-events:none}
-.slideBolt:enabled:before{inset:9% 35%;border-radius:25%;background:linear-gradient(#472109,#180c06 36%,#c39553 40%,#f3cd81 45%,#825121 55%,#1b0e06 61%,#6c411e)}
-.slideBolt:enabled:after{inset:0;background:url(img/messing.webp) center 92.857% / 100% 333.333% no-repeat;clip-path:inset(7% 34% 7% 34% round 10%);transform:translateX(var(--shift,0))}
+/* Kontoret: both layers share the 1100 x 1320 survey grid. */
+.mill{color:#fff2d6}
+.mill .zoomBox{margin:0 0 8px}
+.mill .lens{max-height:none;border-radius:5px;background:#d8b879;box-shadow:0 4px 12px #0008}
+.mill .lens.big{max-height:52vh;overscroll-behavior:contain}
+.millMap{position:relative;isolation:isolate;width:100%;aspect-ratio:5/6;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.millMap>img,.millMap>svg{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.millMap button{position:absolute;border:0;padding:0;background:transparent;cursor:crosshair;border-radius:12%;touch-action:none}
+[data-view=millSnow] .millMap button,.big .millMap button{touch-action:pan-x pan-y;cursor:pointer}
+.millMap button:focus-visible{outline:3px solid #154561;outline-offset:0}
+@media(hover:hover){.millMap button:hover{background:#fff6bd30;box-shadow:inset 0 0 0 2px #6c341f88}}
+.mill .millText{border-radius:5px;padding:10px 12px;margin-bottom:9px;background:#f5e8c8 url(img/papir/ark.webp) center/cover;color:#302315;line-height:1.4}
+.millText strong{display:block;color:#742f20;font:600 18px/1.35 Oswald,sans-serif;margin-bottom:3px}
+.mill .millText p:last-child{margin-bottom:0}
+.mill .millClue{margin-top:6px;border-top:1px solid #836d4f55;padding-top:6px;font-size:15px;overflow-wrap:anywhere}
+.millClue .sub{color:#352918}
+.millTools,.millActions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.millTools{float:right;margin-left:4px}
+.mill .glassBtn{font-size:14px;line-height:1.2;padding:7px 10px}
+.mill .lens{clear:both}
+.millActions button,.millActions .go{width:auto;min-height:46px;margin:0}
+.mill .go{background:#e9bf76;color:#20160c;font-size:16px;flex:1 1 auto;border-radius:7px;padding:8px}
+.mill button:disabled{cursor:default;opacity:.58}
+.millStops{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:0;margin:8px 0 12px;text-align:center}
+.millStops li{display:grid;justify-items:center;align-content:start;font-size:14px;line-height:1.35;overflow-wrap:anywhere;gap:4px}
+.millStops b{display:grid;place-items:center;width:25px;height:25px;background:#342719;border-radius:50%;border:1px solid #b99e72;color:#f9e6c6}
+.millStops .set b{background:#982618;border-color:#ffe6b4}
+.mill [role=alert]{background:#401e13;border-left:4px solid #dea860;color:#ffe1b7;padding:8px 12px}
+.mill .millTip{display:none}
+.mill .zoomBox:has(.big) .millTip{display:block;padding:6px 0 0;color:#f3dfbb;font-size:14px}
+.millPass{border:3px double #734725;padding:12px 10px;color:#342416;background:#ebdbb9 url(img/papir/ark.webp) center/cover}
+.millPass b{display:block;font:600 22px/1.25 Oswald,sans-serif;margin:8px 0}
+.millPass em{display:inline-block;transform:rotate(-3deg);color:#8a2f1d;border:3px double;padding:3px 8px;font:600 20px Oswald,sans-serif}
+@media(max-width:374px){.mill .glassBtn{font-size:14px;padding:6px 7px}.millStops{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.millStops li{display:flex;align-items:center}.millStops b{flex-shrink:0}}
 .routePaper svg{border:3px double #726949}
 .routePaper+.routePaper{margin-top:20px}
 .sb .routePaper .chartTitle{margin-top:0}
@@ -407,9 +429,8 @@ svg.drawn{filter:brightness(.62) saturate(.65) contrast(1.05)}
 .sb .fBoard .flight{margin:6px 0 12px}
 .sb .fBoard .flight header{font-size:16px}
 .sb .lens>div>svg{height:auto}
-.sb .bolt button:focus-visible{outline:3px solid #ecfff8}
 
-.sb .pcard:has(.bolt),.sb .pcard:has(.radioSlip),.sb .pcard:has(.safe),.sb .pcard:has(.sleeper){padding:12px 9px}
+.sb .pcard:has(.radioSlip),.sb .pcard:has(.safe),.sb .pcard:has(.sleeper){padding:12px 9px}
 
 /* Reading and navigation on narrow screens */
 .sheet .sh{padding:9px 14px 8px;gap:8px;flex-wrap:wrap}
@@ -555,7 +576,7 @@ const PC=['#8fe3ef','#ff9f8a','#c6a7ff','#f2cf5b','#9fe39a'];
 const AL='ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ',SH=10;
 const PLAIN='FLYTT KASSEN OM NATTA FØRST TIL SALTET SÅ TIL BÅTENE SÅ OPP PÅ GARNLOFTET SIST TIL LOSJIET';
 const CT=(()=>{const l=PLAIN.replace(/ /g,'').split('').map(c=>AL[(AL.indexOf(c)+SH)%29]).join('');return l.match(/.{1,5}/g)})();
-const ANS=[[8,4,3,1],['square','para_r','para_r','tri_f'],[4,5,6,2],[1,6,5,2],2];
+const ANS=[[8,4,3,1],null,[4,5,6,2],[1,6,5,2],2];
 const PARTS=['Havna','Kontoret','Ishuset','Naustet','Ut av havna','Skjærgården','Vestfjorden','Bodø','Nattoget','Akershus'];
 const LAST=PARTS.length-1;
 
@@ -563,38 +584,10 @@ const LAST=PARTS.length-1;
 let uid=0;
 const COL={r:'#c0302a',w:'#ffffff',b:'#1f4e9c',y:'#f2c418',k:'#1a1a1a'};
 const pennantNames=['Gul, rød, gul','Hvit med rød sirkel','Blå med hvit sirkel','Rød, hvit, blå','Rød med hvitt kors','Gul til venstre, blå til høyre','Svart over hvit','Gul over rød','Hvit med rødt kors','Hvit og svart over rød og gul'];
-const shapeNames={square:'Kvadrat',circle:'Sirkel',para_r:'Parallellogram mot høyre',para_l:'Parallellogram mot venstre',tri_e:'Rett vinkel nede til høyre',tri_f:'Rett vinkel nede til venstre'};
 function pennant(d,w){const id='pc'+(uid++);const B={0:`<rect width="20" height="30" fill="${COL.y}"/><rect x="20" width="20" height="30" fill="${COL.r}"/><rect x="40" width="20" height="30" fill="${COL.y}"/>`,1:`<rect width="60" height="30" fill="${COL.w}"/><circle cx="20" cy="15" r="8" fill="${COL.r}"/>`,2:`<rect width="60" height="30" fill="${COL.b}"/><circle cx="20" cy="15" r="8" fill="${COL.w}"/>`,3:`<rect width="20" height="30" fill="${COL.r}"/><rect x="20" width="20" height="30" fill="${COL.w}"/><rect x="40" width="20" height="30" fill="${COL.b}"/>`,4:`<rect width="60" height="30" fill="${COL.r}"/><rect x="15" width="8" height="30" fill="${COL.w}"/><rect y="11" width="60" height="8" fill="${COL.w}"/>`,5:`<rect width="30" height="30" fill="${COL.y}"/><rect x="30" width="30" height="30" fill="${COL.b}"/>`,6:`<rect width="60" height="15" fill="${COL.k}"/><rect y="15" width="60" height="15" fill="${COL.w}"/>`,7:`<rect width="60" height="15" fill="${COL.y}"/><rect y="15" width="60" height="15" fill="${COL.r}"/>`,8:`<rect width="60" height="30" fill="${COL.w}"/><rect x="15" width="8" height="30" fill="${COL.r}"/><rect y="11" width="60" height="8" fill="${COL.r}"/>`,9:`<rect width="30" height="15" fill="${COL.w}"/><rect x="30" width="30" height="15" fill="${COL.k}"/><rect y="15" width="30" height="15" fill="${COL.r}"/><rect x="30" y="15" width="30" height="15" fill="${COL.y}"/>`}[d];
  return `<svg viewBox="-2 -2 64 34" width="${w}" height="${w*34/64}" role="img" aria-label="${pennantNames[d]}"><defs><clipPath id="${id}"><polygon points="0,0 60,10 60,20 0,30"/></clipPath></defs><g clip-path="url(#${id})">${B}</g><polygon points="0,0 60,10 60,20 0,30" fill="none" stroke="#222"/></svg>`}
 function flag(l,w){const B={K:`<rect width="20" height="30" fill="${COL.y}"/><rect x="20" width="20" height="30" fill="${COL.b}"/>`,B:`<rect width="40" height="30" fill="${COL.r}"/>`,H:`<rect width="20" height="30" fill="${COL.w}"/><rect x="20" width="20" height="30" fill="${COL.r}"/>`,N:Array.from({length:16},(_,i)=>{const x=i%4,y=i>>2;return `<rect x="${x*10}" y="${y*7.5}" width="10" height="7.5" fill="${(x+y)%2?COL.w:COL.b}"/>`}).join(''),L:`<rect width="20" height="15" fill="${COL.y}"/><rect x="20" width="20" height="15" fill="${COL.k}"/><rect y="15" width="20" height="15" fill="${COL.k}"/><rect x="20" y="15" width="20" height="15" fill="${COL.y}"/>`,P:`<rect width="40" height="30" fill="${COL.b}"/><rect x="12" y="9" width="16" height="12" fill="${COL.w}"/>`}[l];
  return `<svg viewBox="-2 -2 44 34" width="${w}" height="${w*34/44}" aria-label="Bokstavflagg ${l}">${B}<rect width="40" height="30" fill="none" stroke="#222"/></svg>`}
-function hole(k,cx,cy,s){const P=a=>'M'+a.map(([x,y])=>`${(cx+x*s).toFixed(2)} ${(cy+y*s).toFixed(2)}`).join(' L')+' Z';
- if(k==='square')return P([[-5.5,-5],[5.5,-5],[5.5,5],[-5.5,5]]);
- if(k==='circle')return `M${cx-6*s} ${cy} a${6*s} ${6*s} 0 1 0 ${12*s} 0 a${6*s} ${6*s} 0 1 0 ${-12*s} 0 Z`;
- if(k==='para_r')return P([[-2.5,-3.4],[7.5,-3.4],[2.5,3.4],[-7.5,3.4]]);
- if(k==='para_l')return P([[-7.5,-3.4],[2.5,-3.4],[7.5,3.4],[-2.5,3.4]]);
- if(k==='tri_e')return P([[-6,6.5],[5.5,-6.5],[5.5,6.5]]);
- return P([[-5.5,-6.5],[-5.5,6.5],[6,6.5]])}
-function roof(k,cx,cy,s,st){const V={square:[[-5.5,-5],[5.5,-5],[5.5,5],[-5.5,5]],para_r:[[-2.5,-3.4],[7.5,-3.4],[2.5,3.4],[-7.5,3.4]],para_l:[[-7.5,-3.4],[2.5,-3.4],[7.5,3.4],[-2.5,3.4]],tri_e:[[-6,6.5],[5.5,-6.5],[5.5,6.5]],tri_f:[[-5.5,-6.5],[-5.5,6.5],[6,6.5]]};
- const ink='#3b2614',f=n=>n.toFixed(2);let faces=[],lines=[];const T=(x,y)=>[cx+x*s,cy+y*s];
- const tone=(nx,ny)=>{const d=(-nx*.6-ny*.8);return st==='tone'?['#5a3a1f','#7a5230','#a07a4c'][d>.3?2:d>-.3?1:0]:st==='solid'?'#3b2614':'url(#hx)'};
- if(k==='circle'){const r=6*s,N=12;for(let i=0;i<N;i++){const a=i/N*6.283,b=(i+1)/N*6.283,m=(a+b)/2;faces.push({p:[[cx,cy],[cx+r*Math.cos(a),cy+r*Math.sin(a)],[cx+r*Math.cos(b),cy+r*Math.sin(b)]],n:[Math.cos(m),Math.sin(m)]})}
-  for(let i=0;i<N;i+=1){const a=i/N*6.283;lines.push([[cx,cy],[cx+r*Math.cos(a),cy+r*Math.sin(a)]])}}
- else{const v=V[k].map(([x,y])=>T(x,y)),n=v.length;let R;
-  if(n===3){const L=i=>Math.hypot(v[(i+1)%3][0]-v[(i+2)%3][0],v[(i+1)%3][1]-v[(i+2)%3][1]),P=L(0)+L(1)+L(2);const I=[0,1].map(j=>(L(0)*v[0][j]+L(1)*v[1][j]+L(2)*v[2][j])/P);R=v.map(()=>I)}
-  else{let li=0,lm=0;for(let i=0;i<4;i++){const d=Math.hypot(v[(i+1)%4][0]-v[i][0],v[(i+1)%4][1]-v[i][1]);if(d>lm){lm=d;li=i}}
-   const d=[(v[(li+1)%4][0]-v[li][0])/lm,(v[(li+1)%4][1]-v[li][1])/lm];let A=0;for(let i=0;i<4;i++)A+=v[i][0]*v[(i+1)%4][1]-v[(i+1)%4][0]*v[i][1];A=Math.abs(A)/2;const w=A/lm,h=Math.max(0,(lm-w)/2);
-   const c=[0,1].map(j=>v.reduce((a,p)=>a+p[j],0)/4),r1=[c[0]-d[0]*h,c[1]-d[1]*h],r2=[c[0]+d[0]*h,c[1]+d[1]*h];
-   R=v.map(p=>((p[0]-r1[0])*d[0]+(p[1]-r1[1])*d[1])<((p[0]-r2[0])*d[0]+(p[1]-r2[1])*d[1])*-1?r1:r2);
-   R=v.map(p=>{const t=(p[0]-c[0])*d[0]+(p[1]-c[1])*d[1];return t<0?r1:r2});if(h>0)lines.push([r1,r2])}
-  let ar=0;for(let i=0;i<n;i++)ar+=v[i][0]*v[(i+1)%n][1]-v[(i+1)%n][0]*v[i][1];const sg=ar>0?1:-1;
-  for(let i=0;i<n;i++){const a=v[i],b=v[(i+1)%n],ex=b[0]-a[0],ey=b[1]-a[1],l=Math.hypot(ex,ey),nx=sg*ey/l,ny=-sg*ex/l;const p=[a,b,R[(i+1)%n]];if(R[i]!==R[(i+1)%n])p.push(R[i]);faces.push({p,n:[nx,ny]});lines.push([a,R[i]])}}
- const pp=p=>'M'+p.map(q=>f(q[0])+' '+f(q[1])).join(' L')+'Z';
- const sh=`<g transform="translate(1.6 1.6)" opacity=".35">${faces.map(F=>`<path d="${pp(F.p)}" fill="#2a1a0c"/>`).join('')}</g>`;
- const lc=st==='solid'?'#d8c49a':ink;
- return sh+faces.map(F=>`<path d="${pp(F.p)}" fill="${tone(F.n[0],F.n[1])}" stroke="${st==='hatch'?'none':ink}" stroke-width=".25"/>`).join('')+lines.map(([a,b])=>`<path d="M${f(a[0])} ${f(a[1])} L${f(b[0])} ${f(b[1])}" stroke="${lc}" stroke-width="${st==='solid'?.5:.6}"/>`).join('')+`<path d="${faces.length&&k!=='circle'?'':''}" />`+(k==='circle'?`<circle cx="${cx}" cy="${cy}" r="${6*s}" fill="none" stroke="${ink}" stroke-width=".9"/>`:`<path d="${pp(V[k].map(([x,y])=>T(x,y)))}" fill="none" stroke="${ink}" stroke-width=".9"/>`)}
-const SHAPES=['square','circle','para_r','para_l','tri_e','tri_f'];
-const enamel=(k,sz)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}"><rect x="1" y="1" width="22" height="22" rx="3" fill="#f4f1e8" stroke="#24406b" stroke-width="1.2"/><path d="${hole(k,12,12,1.3)}" fill="#24406b"/></svg>`;
 const FC={Skrei:'#5b7a8c',Sei:'#3d4a3a',Lange:'#a0794a',Brosme:'#b8a24a'};
 const FISH=['Skrei','Sei','Lange','Brosme'];
 function fish(n,x,y){const m={Skrei:'<circle cx="9" cy="3" r=".9" fill="#fff"/>',Sei:'',Lange:'<line x1="4" y1="4" x2="16" y2="4" stroke="#fff" stroke-width=".5"/>',Brosme:'<circle cx="7" cy="5" r=".7" fill="#fff"/><circle cx="11" cy="5" r=".7" fill="#fff"/>'}[n];return `<g transform="translate(${x},${y})"><path d="M0 4 Q8 -2 17 4 Q8 10 0 4 Z M17 4 L21 .5 L21 7.5 Z" fill="${FC[n]}"/>${m}<circle cx="3" cy="3.4" r=".6" fill="#fff"/></g>`}
@@ -972,16 +965,14 @@ function dial(h,m,o){const z=o.size||200,c=100;const PH=o.pocket?['lommeur',595,
  s+=(o.loose?`<g transform="translate(118 146) rotate(-74)"><path d="M-3 0 L0 -50 L3 0Z" fill="#1a1410"/><circle r="3.4" fill="none" stroke="#1a1410" stroke-width="1.6"/></g>`:`<g transform="rotate(${ha} 100 100)"><path d="M97 108 L100 52 L103 108Z" fill="#1a1410"/></g>`)+`<g transform="rotate(${ma} 100 100)"><path d="M98.6 110 L100 30 L101.4 110Z" fill="#1a1410"/></g><circle cx="100" cy="100" r="4" fill="#1a1410"/>`;
  if(o.wet)s+=wetGlass();
  return s+'</g></svg>'}
-const BLD=[['square','Salteriet',43,77],['circle','Tranbrenneriet',102,71],['tri_f','Rorbua',149,70],['para_r','Naustet',148,100],['tri_e','Bryggekontoret',100,117],['para_l','Ishuset',39,135]];
-const USE=[['Bryggekontoret','Kontor, vekt og telefon'],['Ishuset','Is fra Vågsvatnet, fersk fisk'],['Naustet','Båter og bruk, garnloft'],['Rorbua','Losji for fremmede fiskere'],['Salteriet','Salting av klippfisk, saltlager'],['Tranbrenneriet','Damping av lever, tranfat']];
 const ICP={"letter": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"1\"/><path d=\"M3 7l9 6 9-6\"/>", "book": "<rect x=\"5\" y=\"3\" width=\"13\" height=\"18\" rx=\"1.5\"/><path d=\"M8 3v18\"/><path d=\"M11 8h4M11 11h4\"/>", "ledger": "<path d=\"M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z\"/><path d=\"M12 6v14\"/><path d=\"M6 9h4M6 12h4M14 9h4M14 12h4\"/>", "flag": "<path d=\"M5 21V3\"/><path d=\"M5 4h12l-3 4 3 4H5\"/>", "spyglass": "<path d=\"M3 15l12-7 2 3.5-12 7z\"/><path d=\"M15 8l3-1.7 2 3.5-3 1.7\"/><path d=\"M8 17l-2 4M10 16l2 5\"/>", "wheel": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M12 3v4M12 17v4M3 12h4M17 12h4\"/>", "map": "<path d=\"M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z\"/><path d=\"M9 4v14M15 6v14\"/>", "list": "<path d=\"M6 3h12v18H6z\"/><path d=\"M9 7h6M9 11h6M9 15h6\"/>", "note": "<path d=\"M5 4h14v12l-4 4H5z\"/><path d=\"M15 20v-4h4\"/><path d=\"M8 8h8M8 11h6\"/>", "page": "<path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M15 3v4h4\"/>", "scale": "<path d=\"M12 4v16M7 20h10M4 7h16\"/><path d=\"M4 7l-2 6h5zM20 7l-2 6h5z\" transform=\"translate(1 0)\"/>", "form": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"1\"/><path d=\"M4 8h16M4 13h16M10 8v13\"/>", "tarp": "<path d=\"M3 18c2-6 4-9 9-9s7 3 9 9\"/><path d=\"M3 18h18\"/><path d=\"M8 12l1 6M15 11l1 7\"/>", "watch": "<circle cx=\"12\" cy=\"14\" r=\"7\"/><path d=\"M12 7V4M10 3h4M12 14l3-3M12 14V10\"/>", "tide": "<path d=\"M3 16c2-3 4-3 6 0s4 3 6 0 4-3 6 0\"/><path d=\"M5 10V5M9 10V7M13 10V4M17 10V8\"/>", "boot": "<path d=\"M7 3h6v8l6 3v4H5v-4l2-1z\"/><path d=\"M5 18v2h14v-2\"/><path d=\"M13 11h-3\"/>", "notebook": "<rect x=\"6\" y=\"3\" width=\"13\" height=\"18\" rx=\"1.5\"/><path d=\"M4 7h3M4 11h3M4 15h3\"/><path d=\"M10 8h6M10 12h6\"/>", "person": "<circle cx=\"12\" cy=\"9\" r=\"3.5\"/><path d=\"M7 7.5h10l-1.5-2.5h-7z\"/><path d=\"M5 21c1-4 3.5-6 7-6s6 2 7 6\"/>", "lamp": "<path d=\"M9 7h6l1 9H8z\"/><path d=\"M10 7V5h4v2M8 16h8v2H8zM12 3v2\"/><path d=\"M12 10v3\"/>", "radio": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"12\" rx=\"2\"/><circle cx=\"8\" cy=\"14\" r=\"3\"/><path d=\"M14 12h4M14 15h4M7 8l9-5\"/>", "morse": "<path d=\"M4 18h16\"/><path d=\"M6 18v-3h12v3\"/><path d=\"M8 15l8-6\"/><circle cx=\"17\" cy=\"8\" r=\"1.6\"/><path d=\"M4 9h2M7 6h3\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 6l2.5 6L12 18l-2.5-6z\"/><path d=\"M12 3v1M12 20v1M3 12h1M20 12h1\"/>", "lighthouse": "<path d=\"M9 21l1.5-12h3L15 21z\"/><path d=\"M10 9h4V6h-4z\"/><path d=\"M12 6V4\"/><path d=\"M4 5l5 2M20 5l-5 2\"/><path d=\"M7 21h10\"/>", "telegram": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"1\"/><path d=\"M6 9h12M6 12h9M6 15h11\"/><path d=\"M15 5v-2\"/>", "tag": "<path d=\"M4 4h9l7 7-9 9-7-7z\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/>", "ticket": "<path d=\"M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z\"/><path d=\"M14 7v10\" stroke-dasharray=\"1.5 2\"/>", "wiring": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"1\"/><path d=\"M6 8h5l2 4h5M6 12h3l3 4h6M6 16h4\"/>", "folder": "<path d=\"M3 6h7l2 2h9v11H3z\"/><path d=\"M3 10h18\"/>", "timeline": "<path d=\"M4 12h16\"/><circle cx=\"6\" cy=\"12\" r=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\"/><circle cx=\"18\" cy=\"12\" r=\"1.6\"/><path d=\"M6 8V6M12 16v2M18 8V6\"/>", "lock": "<path d=\"M7 11V8a5 5 0 0 1 10 0v3\"/><rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><circle cx=\"12\" cy=\"16\" r=\"1.4\"/>", "pencil": "<path d=\"M4 20l1-4L16 5l3 3L8 19z\"/><path d=\"M14 7l3 3\"/>", "hint": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.7M12 17v.5\"/>"};
-const ICM={"brev": "letter", "dagbok": "book", "register": "ledger", "signal": "flag", "kikkert": "spyglass", "kunder": "ledger", "kodebrev": "letter", "hjul": "wheel", "plan": "map", "bruk": "list", "lapp": "note", "vektA": "book", "vektB": "page", "prove": "scale", "frakt": "form", "liket": "tarp", "lommeur": "watch", "tide": "tide", "spor": "boot", "notat": "notebook", "kirke": "person", "lykter": "lamp", "kik5": "spyglass", "kart5": "map", "kalle": "person", "radio": "radio", "radio6": "radio", "morse6": "morse", "kalle6": "note", "peil": "compass", "fyr": "lighthouse", "buraA": "notebook", "buraB": "notebook", "tlg1": "telegram", "tlg2": "telegram", "ingrid7": "note", "pass": "list", "konduktor": "notebook", "bagasje": "tag", "ingrid8": "note", "billett": "ticket", "skjemaA": "wiring", "skjemaB": "wiring", "skjemaC": "wiring", "stasjon": "note", "morse9": "morse", "stovler": "boot", "flylogg": "book", "avhor": "folder", "vik10": "folder", "tidslinje": "timeline", "lys6": "spyglass", "fyrliste": "lighthouse", "leier": "map", "kalle6b": "person", "morse6b": "morse"};
+const ICM={"brev": "letter", "dagbok": "book", "register": "ledger", "signal": "flag", "kikkert": "spyglass", "kunder": "ledger", "kodebrev": "letter", "hjul": "wheel", "plan": "ticket", "bruk": "list", "lapp": "note", "vektA": "book", "vektB": "page", "prove": "scale", "frakt": "form", "liket": "tarp", "lommeur": "watch", "tide": "tide", "spor": "boot", "notat": "notebook", "kirke": "person", "lykter": "lamp", "kik5": "spyglass", "kart5": "map", "kalle": "person", "radio": "radio", "radio6": "radio", "morse6": "morse", "kalle6": "note", "peil": "compass", "fyr": "lighthouse", "buraA": "notebook", "buraB": "notebook", "tlg1": "telegram", "tlg2": "telegram", "ingrid7": "note", "pass": "list", "konduktor": "notebook", "bagasje": "tag", "ingrid8": "note", "billett": "ticket", "skjemaA": "wiring", "skjemaB": "wiring", "skjemaC": "wiring", "stasjon": "note", "morse9": "morse", "stovler": "boot", "flylogg": "book", "avhor": "folder", "vik10": "folder", "tidslinje": "timeline", "lys6": "spyglass", "fyrliste": "lighthouse", "leier": "map", "kalle6b": "person", "morse6b": "morse"};
 const icn=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICP[k]||ICP.page}</svg>`;
 const ico={doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg>',book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>',flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 21V3M5 4l14 4-14 5"/></svg>',eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="14" r="4"/><circle cx="17" cy="14" r="4"/><path d="M12 14h1M5 10l2-5h3M19 10l-2-5h-3"/></svg>',wheel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 3v2M21 12h-2M12 21v-2M3 12h2"/></svg>',map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/></svg>',sign:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M9 10l3 4 3-4"/></svg>',scale:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6zM8 21h8"/></svg>',lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',hint:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',on:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>',off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'};
 
 const ITEMS=[
  [{id:'brev',t:'Brev fra Ingrid',i:'doc',x:340,y:1185},{id:'dagbok',t:'Havnefogdens dagbok',i:'book',x:815,y:690},{id:'register',t:'Fartøyregister',i:'book',x:945,y:730},{id:'signal',t:'Signalbok',i:'flag',x:515,y:1060},{id:'kikkert',t:'Kikkert',i:'eye',x:720,y:880}],
- [{id:'kunder',t:'Viks kundebok',i:'book',x:280,y:1035},{id:'kodebrev',t:'Kodebrevet',i:'doc',x:440,y:1150},{id:'hjul',t:'Kodehjulet',i:'wheel',x:728,y:1160},{id:'plan',t:'Bruksplan',i:'map',x:425,y:380},{id:'bruk',t:'Husliste',i:'book',x:550,y:700}],
+ [{id:'kunder',t:'Viks kundebok',i:'book',x:280,y:1035},{id:'kodebrev',t:'Kodebrevet',i:'doc',x:440,y:1150},{id:'hjul',t:'Kodehjulet',i:'wheel',x:728,y:1160},{id:'plan',t:'Brupass',i:'doc',x:514,y:975},{id:'bruk',t:'Husliste',i:'book',x:550,y:700}],
  [{id:'lapp',t:'Vekterens lapp',i:'doc',x:898,y:615},{id:'vektA',t:'Vektboka, s. 1',i:'book',x:690,y:610},{id:'vektB',t:'Vektboka, s. 2',i:'book',x:510,y:1360},{id:'prove',t:'Prøvevekta',i:'scale',x:290,y:470},{id:'frakt',t:'Fraktbrev',i:'doc',x:440,y:832}],
  [{id:'liket',t:'Under presenningen',i:'eye',x:592,y:738},{id:'lommeur',t:'Lommeuret',i:'eye',x:752,y:1300},{id:'tide',t:'Tidevannstabell',i:'doc',x:571,y:482},{id:'spor',t:'Sporene på golvet',i:'eye',x:905,y:1010},{id:'notat',t:'Johansens notatbok',i:'book',x:602,y:888},{id:'kirke',t:'Kalles forklaring',i:'doc',x:889,y:702}],
  [{id:'lykter',t:'Lyktesignaler',i:'doc',x:670,y:1050},{id:'kik5',t:'Kikkert',i:'eye',x:250,y:930},{id:'kart5',t:'Havnekart',i:'map',x:480,y:1250},{id:'kalle',t:'Kalle',i:'eye',x:330,y:1420},{id:'radio',t:'Radioen',i:'doc',x:790,y:300}],
@@ -991,15 +982,15 @@ const ITEMS=[
  [{id:'pass',t:'Passasjerlista',i:'book',x:447,y:1133},{id:'konduktor',t:'Konduktørens notater',i:'book',x:895,y:984},{id:'bagasje',t:'Bagasjelappene',i:'doc',x:790,y:1282},{id:'ingrid8',t:'Ingrids lapp',i:'doc',x:447,y:388},{id:'billett',t:'Billettkontrollen',i:'doc',x:895,y:358}],
 
  [{id:'stovler',t:'Såleavtrykk',i:'eye',x:250,y:870},{id:'flylogg',t:'Flyloggen',i:'book',x:240,y:1040},{id:'avhor',t:'Avhør',i:'doc',x:590,y:1270},{id:'vik10',t:'Reisespor',i:'doc',x:810,y:780},{id:'tidslinje',t:'Naustet · bevis',i:'map',x:365,y:1190}]];
-const LOCKN=['Signallåsen','Emaljelåsen','Vektskivene','Klokkerullene','Havneløpet','Leia','Peilingen','Kofferten','Kupéplanen','Anklagen'];
-const LOCKS=[{t:'Kodelåsen på Viks kontor',x:640,y:625},{t:'Døra inn til bruket',x:962,y:630},{t:'Lasteluka',x:775,y:1110},{t:'Dødstidspunktet',x:895,y:560},{t:'Roret',x:495,y:600},{t:'Leia gjennom skjærene',x:420,y:1110},{t:'Sjøkartet',x:760,y:1004},{t:'Hales koffert',x:388,y:984},{t:'Sovevogna',x:1104,y:895},{t:'Anklagen',x:560,y:930}];
+const LOCKN=['Signallåsen','Kassens vei','Vektskivene','Klokkerullene','Havneløpet','Leia','Peilingen','Kofferten','Kupéplanen','Anklagen'];
+const LOCKS=[{t:'Kodelåsen på Viks kontor',x:640,y:625},{t:'Kassens vei',x:425,y:380},{t:'Lasteluka',x:775,y:1110},{t:'Dødstidspunktet',x:895,y:560},{t:'Roret',x:495,y:600},{t:'Leia gjennom skjærene',x:420,y:1110},{t:'Sjøkartet',x:760,y:1004},{t:'Hales koffert',x:388,y:984},{t:'Sovevogna',x:1104,y:895},{t:'Anklagen',x:560,y:930}];
 const SCN=[{img:'img/havna_scene.jpg',al:'xMaxYMid',glint:[[301,985,95],[384,980,104],[538,782,135],[583,781,58],[700,780,48]],snow:1,lamps:[[895,290,190],[815,700,120]]},{img:'img/kontoret.jpg',al:'xMaxYMid',lamps:[[290,665,260]]},{img:'img/ishuset.jpg',al:'xMaxYMid',lamps:[[455,185,230]]},{img:'img/naust-funn.webp',al:'xMaxYMid',lamps:[[425,1072,193]]},{img:'img/lyra.jpg',al:'xMidYMid',lamps:[[915,880,240],[407,385,40],[495,393,40],[583,400,40]]},{img:'img/skjaergarden.jpg',al:'xMidYMid',glint:[[195,520,90],[378,510,60],[695,505,110],[888,505,80]],lamps:[[760,1080,130]]},{img:'img/vestfjorden.jpg',w:1539,al:'xMidYMid',lamps:[[1110, 640, 200]]},{img:'img/bodo.jpg',w:1527,al:'xMidYMid',rain:[[772,22],[1385,22],[1385,345],[1300,345],[1252,520],[772,520]],lamps:[[1390, 560, 260]]},{img:'img/nattoget.jpg',w:1509,al:'xMidYMid',win:[777,117,228,478,34],lamps:[[570, 250, 150], [570, 600, 130]]},{img:'img/akershus.jpg',al:'xMidYMid',lamps:[[340,545,230]]}];
-const STORY=[["Del 1 · Henningsvær, lørdag 3. mars 1962", "Havna", ["Det er skreisesong. Havna er så full av båter at det nesten går an å gå tørrskodd fra den ene kaia til den andre. Det lukter tran, diesel og nysnø.", "Dere jobber for Seksjon Nord, en liten avdeling som ikke står i noen telefonkatalog. I fjor høst var dere på Svalbard og så noe falle fra himmelen over Kvitskarvfjorden: en glødende stripe og en liten fallskjerm som forsvant i mørket. Etterpå lå tråleren «Havørn» i fjorden natt etter natt, med lysene slukket.", "Oppdraget er kort: «Noe falt ned over Svalbard. Amerikanerne vil ha det tilbake i all stillhet. Finn ut hva Havørn driver med.» Mer får dere ikke vite.", "Nå ligger «Havørn» her, midt i Lofoten, og fisker ikke. Havnefogd Henrik Johansen har fulgt med på den for seksjonen. Han skulle møte dere på kaia klokka seks, men kom aldri. Seksjonens kontakt her nord, telegrafist Ingrid Moe, har lagt igjen et brev og dagboka hans ved havnekontoret. Selv sitter hun på telegrafen oppe i bygda og holder kontakt med dere over en liten radio.", "I morges satte to mann fra «Havørn» en ny kodelås på døra til fiskekjøper Konrad Viks kontor. Siden har tråleren snakket med noen på land, og det har skjedd med flagg. Henrik har ført alt i dagboka."]], ["Del 2 · Viks kontor, samme kveld", "Kontoret", ["Kontoret lukter tran og sigarrøyk. Ovnen er fortsatt varm, så Vik kan ikke ha gått for lenge siden.", "Telefonrøret henger og dingler på veggen. Noen ringte, og han gikk i full fart.", "På pulten ligger et brev skrevet i bokstavgrupper på fem, og en papirskive med to ringer av bokstaver. Vik har ikke rukket å brenne brevet.", "Gjennom vinduet ser dere to menn bære en lang trekasse mellom husene på bruket. Den skal flyttes i kveld, men hvor? Døra inn til bruket har fire dreiehjul under et emaljeskilt."]], ["Del 3 · Bruket, kl. 19.40", "Ishuset", ["Sporene i snøen går ikke til rorbua. De går til ishuset nede ved kaia, der fisken ligger på is og venter på Hurtigruten.", "Fire fiskekasser står stablet ved lasteluka, merket for Bergen. Én av dem er tyngre enn den burde være.", "Ved døra ligger en lue med havnevesenets merke. Den er våt. Ingrid blir stille på radioen. «Det er Henriks lue.»", "Lasteluka er låst med fire vektskiver. Koden står ikke noe sted, men vekteren har tegnet hver veiing i vektboka."]], ["Del 4 · Naustet, kl. 20.30", "Naustet", ["Naustet er mørkt og rått. Sjøen slår mot slippen, og et sted drypper det.", "Under en presenning ved vannkanten ligger noen. Det er havnefogd Henrik Johansen. Han er død.", "Noen vil at det skal se ut som en drukningsulykke sent i kveld. Lensmannen vil tro på det, med mindre dere kan bevise når Henrik faktisk døde.", "Ute på kaia hører dere stemmer. Dere har ikke lang tid."]], ["Del 5 · Henningsvær havn, kl. 21.50", "Ut av havna", ["Gamle-Kalle venter i den lille motorbåten Lyra. Han sier ingenting, bare tar imot kapselen og surrer den fast under tofta.", "Ute på havna starter «Havørn» motoren. Lyskasteren tennes.", "Havna er stappfull av skreibåter som ligger i flere lag. Tre lys markerer innløpet, ett for hvert løp ut. Bare ett av dem er trygt i kveld, og dere må skyve dere gjennom båtene for å komme dit."]], ["Del 6 · Utenfor Henningsvær, kl. 22.10", "Skjærgården", ["Lyra er ute av havna, men lyskasteren til «Havørn» har snudd. Den tunge tråleren kommer etter, og den er raskere enn dere.", "Kalle slukker lanternene. «Vi går inn mellom skjærene. Der tør ikke Havørn følge etter i mørket.»", "Rundt dere er alt svart. Det eneste dere ser, er lys som blinker ute i natta. Ikke alle lysene er fyr."]], ["Del 7 · Vestfjorden, natt til søndag", "Vestfjorden", ["Midt på Vestfjorden slår stormen inn. Snøen kommer vannrett, og bølgene er høyere enn masta.", "En brottsjø kaster Kalle mot rorkulten. Han blir liggende med blod i panna og klarer ikke å snakke.", "Radioen knitrer. To meldinger kommer inn i morse, rett etter hverandre. Den ene er fra Ingrid. Den andre er fra noen som vil at dere skal snu.", "Dere må finne ut hvem dere kan stole på, hvor dere er, og hvilken kurs som fører til Bodø."]], ["Del 8 · Bodø, søndag morgen", "Bodø", ["Kalle blir båret i land og kjørt til sykehuset. «Ta den med dere,» hvisker han, og nikker mot kapselen.", "På kaia venter en høy mann i amerikansk frakk. «Mr. Hale, flystasjonen. Dere har noe som tilhører USA. Takk for at dere har passet på det.»", "Han tar dere med til Grand Hotell og ber dere vente på rommet hans mens han henter en bil. Kapselen holder dere fast på. Kofferten hans blir stående på senga. Den har en tallås.", "Det banker på døra. Det er resepsjonisten med et telegram. Ingrid har spurt Washington om Mr. Hale, og svaret er sendt videre hit."]], ["Del 9 · Nattoget sørover, natt til mandag", "Nattoget", ["Nattoget dunker sørover gjennom snøen. Dere låser kupé 1 og sovner med kapselen under køya.", "Klokka to våkner dere av at det trekker kaldt. Døra står på gløtt. Kapselen er borte.", "I gangen står Mr. Hale i silkekåpe og røyker. «For et sammentreff,» sier han. «Jeg skal også sørover.»", "Toget har bare stoppet én gang siden dere sovnet. Tyven er fortsatt om bord, og en av kupédørene skjuler kapselen."]], ["Del 10 · Akershus festning, tirsdag", "Akershus", ["Kvelden etter sitter dere i et hvelvet rom på Akershus festning. Ingrid er der også. Seksjonen fløy henne sørover fra Lofoten samme morgen. Kapselen står på bordet mellom dere.", "Sjefen for Seksjon Nord forteller endelig hva dere har jaktet på. «Discoverer er et dekknavn. Det egentlige programmet heter CORONA. Satellittene fotograferer Sovjetunionen fra verdensrommet, og filmen slippes ned i slike kapsler. Et fly skal fange dem i lufta over Stillehavet. Denne bommet og havnet i Kvitskarvfjorden.»", "«Filmen viser rakettbaser på Kola. Men før vi overleverer kapselen, må vi vite hvem som drepte Henrik. Flyet går ved midnatt.»", "Ingrid skyver saksmappa over bordet. «Start med de siste minuttene i naustet. En som lyver om jakten, trenger ikke være den som slo.»"]], ["Saken er løst", "CORONA", []]];
-const OUTRO=[["Del 1 · løst", "Åtte, fire, tre, en", ["Kodelåsen gir etter med et tørt klikk. Det var tallene «Havørn» heiste i løpet av dagen, én vimpel om gangen. Skipperen låste Viks kontor med sin egen lås og ga ham koden bit for bit. De to stoler tydeligvis ikke på hverandre.", "Fra vinduet på Viks kontor ser man rett ut på masta til «Havørn». Fiskekjøperen har sittet her og fulgt med.", "Ingrid på radioen, lavt: «Konrad Vik har kjøpt fisk i Henningsvær i tretti år. Hva har han å snakke med en tråler som ikke fisker, om?»"]], ["Del 2 · løst", "Kassens vei", ["Den siste emaljeformen glir inn, og døra inn til bruket går opp.", "Brevet var en rute. Kassen skulle flyttes om natta: først til salteriet, så til båtene, opp på garnloftet og sist til losjiet. Hele tiden til et nytt sted, så ingen kunne følge den.", "Men dere er for sent ute. I salteriet er saltet skjøvet til side. På garnloftet henger et avrevet tau. Og i rorbua står bare en tom krakk og et askebeger med amerikanske sigaretter."]], ["Del 3 · løst", "Kapselen", ["Luka går opp. I den andre kassen, under sei og knust is, ligger en blank metallsylinder med fallskjermfester og et svidd varmeskjold.", "Skiltet er på engelsk: «PROPERTY OF U.S. GOVERNMENT. PROJECT DISCOVERER. DO NOT OPEN. REWARD FOR RETURN.»", "Ingrid puster tungt på radioen. «Discoverer. Det står i avisene at det er amerikanske forskningssatellitter som måler stråling. Hvorfor skulle noen gjemme en forskningsboks under fisk?»", "Det står en dusør på skiltet for den som leverer den tilbake. Likevel har noen gjemt den under fisk og vil frakte den bort i hemmelighet. Noen regner med å få mer for den enn dusøren."]], ["Del 4 · løst", "Klokka 16.52", ["Ingrid er stille lenge på radioen. «Klokka 16.52. Da sto vannet inne i naustet. Lommeuret har noen stilt etterpå.»", "«Noen ville at vi skulle tro han druknet sent i kveld. Men den høye mannen gikk ut før fem.»", "I innerlomma til Henrik ligger en nøkkel med en skinnhempe merket LYRA. Fire røde sting holder hempa sammen. Han skulle hjelpe dere ut av Henningsvær i kveld. Nå må dere klare det selv."]], ["Del 5 · løst", "Gjennom mololøpet", ["Lyra glir ut under det røde lyset, så tett inntil moloen at Kalle kunne tatt på steinene.", "Bak dere sveiper lyskasteren til «Havørn» over østløpet. Den leter på feil sted. Radioen løy, akkurat som Kalle sa.", "Men lyskasteren snur. Kalle banner. «Havørn har sett oss.»"]], ["Del 6 · løst", "Midtleia", ["Lyra glir inn i Midtleia med Flatøy-fyret rett forut. Skjærene står som svarte vegger på begge sider, så nær at dere hører sjøen suge i tangen.", "Ute ved Sørleia tennes lyskasteren til «Havørn». Den venter på en båt som aldri kommer.", "På den andre siden ligger Vestfjorden åpen foran dere. Kalle peker sørøst. «Bodø. Der har de flystasjon og amerikanere. Der blir vi kvitt den.»"]], ["Del 7 · løst", "Landkjenning", ["Kursen holder. Etter tre timer i mørket glir fyret på Landegode forbi om babord.", "Kalle våkner og tar over roret med skjelvende hender. «Godt styrt,» sier han. «Bedre enn jeg hadde gjort.»", "I grålysningen kommer Bodø til syne: lave hus, kraner og den store flystasjonen bak byen."]], ["Del 8 · løst", "Kofferten", ["Låsen spretter opp. Øverst i kofferten ligger en billett til nattoget sørover og en konvolutt med russiske frimerker.", "Under ligger et kart over Henningsvær med naustet krysset av, og en kvittering fra Widerøe datert lørdag.", "Dere hører skritt i gangen. Dere tar kapselen og går ut bakveien, rett til jernbanestasjonen. Hale skal ikke få den."]], ["Del 9 · løst", "Kupé 7", ["Døra til kupé 7 glir opp. Sven Lindqvist ligger på køya med ryggen til og puster for jevnt til at han sover. Skipskofferten står under vinduet.", "Kapselen ligger i den, pakket inn i et ullteppe.", "Dere tar den tilbake og låser dere inne hos konduktøren. Lindqvist sier ikke et ord. Men initialene på kofferten hans er S.L.", "Over Dovrefjell setter toget seg fast i snøen. Stasjonsmesteren får sendt en kort beskjed til Oslo før linja brytes. Ved daggry kommer snøplogen. Sjefen for Seksjon Nord stiger ned på perrongen."]]];
+const STORY=[["Del 1 · Henningsvær, lørdag 3. mars 1962", "Havna", ["Det er skreisesong. Havna er så full av båter at det nesten går an å gå tørrskodd fra den ene kaia til den andre. Det lukter tran, diesel og nysnø.", "Dere jobber for Seksjon Nord, en liten avdeling som ikke står i noen telefonkatalog. I fjor høst var dere på Svalbard og så noe falle fra himmelen over Kvitskarvfjorden: en glødende stripe og en liten fallskjerm som forsvant i mørket. Etterpå lå tråleren «Havørn» i fjorden natt etter natt, med lysene slukket.", "Oppdraget er kort: «Noe falt ned over Svalbard. Amerikanerne vil ha det tilbake i all stillhet. Finn ut hva Havørn driver med.» Mer får dere ikke vite.", "Nå ligger «Havørn» her, midt i Lofoten, og fisker ikke. Havnefogd Henrik Johansen har fulgt med på den for seksjonen. Han skulle møte dere på kaia klokka seks, men kom aldri. Seksjonens kontakt her nord, telegrafist Ingrid Moe, har lagt igjen et brev og dagboka hans ved havnekontoret. Selv sitter hun på telegrafen oppe i bygda og holder kontakt med dere over en liten radio.", "I morges satte to mann fra «Havørn» en ny kodelås på døra til fiskekjøper Konrad Viks kontor. Siden har tråleren snakket med noen på land, og det har skjedd med flagg. Henrik har ført alt i dagboka."]], ["Del 2 · Viks kontor, samme kveld", "Kontoret", ["Kontoret lukter tran og sigarrøyk. Ovnen er fortsatt varm, så Vik kan ikke ha gått for lenge siden.", "Telefonrøret henger og dingler på veggen. Noen ringte, og han gikk i full fart.", "På pulten ligger et brev skrevet i bokstavgrupper på fem, og en papirskive med to ringer av bokstaver. Vik har ikke rukket å brenne brevet.", "Gjennom vinduet ser dere to menn bære en lang trekasse. Ved siden av kundeboka ligger et brupass. Finn ut hvilke fire hus mennene skal innom, og tegn ruta på kartet."]], ["Del 3 · Bruket, kl. 19.40", "Ishuset", ["Ved ishuset stanser sporene. Bak døra ligger dagens fangst på is og venter på Hurtigruten.", "Fire fiskekasser står stablet ved lasteluka, merket for Bergen. Én av dem er tyngre enn den burde være.", "Ved døra ligger en lue med havnevesenets merke. Den er våt. Ingrid blir stille på radioen. «Det er Henriks lue.»", "Lasteluka er låst med fire vektskiver. Koden står ikke noe sted, men vekteren har tegnet hver veiing i vektboka."]], ["Del 4 · Naustet, kl. 20.30", "Naustet", ["Naustet er mørkt og rått. Sjøen slår mot slippen, og et sted drypper det.", "Under en presenning ved vannkanten ligger noen. Det er havnefogd Henrik Johansen. Han er død.", "Noen vil at det skal se ut som en drukningsulykke sent i kveld. Lensmannen vil tro på det, med mindre dere kan bevise når Henrik faktisk døde.", "Ute på kaia hører dere stemmer. Dere har ikke lang tid."]], ["Del 5 · Henningsvær havn, kl. 21.50", "Ut av havna", ["Gamle-Kalle venter i den lille motorbåten Lyra. Han sier ingenting, bare tar imot kapselen og surrer den fast under tofta.", "Ute på havna starter «Havørn» motoren. Lyskasteren tennes.", "Havna er stappfull av skreibåter som ligger i flere lag. Tre lys markerer innløpet, ett for hvert løp ut. Bare ett av dem er trygt i kveld, og dere må skyve dere gjennom båtene for å komme dit."]], ["Del 6 · Utenfor Henningsvær, kl. 22.10", "Skjærgården", ["Lyra er ute av havna, men lyskasteren til «Havørn» har snudd. Den tunge tråleren kommer etter, og den er raskere enn dere.", "Kalle slukker lanternene. «Vi går inn mellom skjærene. Der tør ikke Havørn følge etter i mørket.»", "Rundt dere er alt svart. Det eneste dere ser, er lys som blinker ute i natta. Ikke alle lysene er fyr."]], ["Del 7 · Vestfjorden, natt til søndag", "Vestfjorden", ["Midt på Vestfjorden slår stormen inn. Snøen kommer vannrett, og bølgene er høyere enn masta.", "En brottsjø kaster Kalle mot rorkulten. Han blir liggende med blod i panna og klarer ikke å snakke.", "Radioen knitrer. To meldinger kommer inn i morse, rett etter hverandre. Den ene er fra Ingrid. Den andre er fra noen som vil at dere skal snu.", "Dere må finne ut hvem dere kan stole på, hvor dere er, og hvilken kurs som fører til Bodø."]], ["Del 8 · Bodø, søndag morgen", "Bodø", ["Kalle blir båret i land og kjørt til sykehuset. «Ta den med dere,» hvisker han, og nikker mot kapselen.", "På kaia venter en høy mann i amerikansk frakk. «Mr. Hale, flystasjonen. Dere har noe som tilhører USA. Takk for at dere har passet på det.»", "Han tar dere med til Grand Hotell og ber dere vente på rommet hans mens han henter en bil. Kapselen holder dere fast på. Kofferten hans blir stående på senga. Den har en tallås.", "Det banker på døra. Det er resepsjonisten med et telegram. Ingrid har spurt Washington om Mr. Hale, og svaret er sendt videre hit."]], ["Del 9 · Nattoget sørover, natt til mandag", "Nattoget", ["Nattoget dunker sørover gjennom snøen. Dere låser kupé 1 og sovner med kapselen under køya.", "Klokka to våkner dere av at det trekker kaldt. Døra står på gløtt. Kapselen er borte.", "I gangen står Mr. Hale i silkekåpe og røyker. «For et sammentreff,» sier han. «Jeg skal også sørover.»", "Toget har bare stoppet én gang siden dere sovnet. Tyven er fortsatt om bord, og en av kupédørene skjuler kapselen."]], ["Del 10 · Akershus festning, tirsdag", "Akershus", ["Kvelden etter sitter dere i et hvelvet rom på Akershus festning. Ingrid er der også. Seksjonen fløy henne sørover fra Lofoten samme morgen. Kapselen står på bordet mellom dere.", "Sjefen for Seksjon Nord forteller endelig hva dere har jaktet på. «Discoverer er et dekknavn. Det egentlige programmet heter CORONA. Satellittene fotograferer Sovjetunionen fra verdensrommet, og filmen slippes ned i slike kapsler. Et fly skal fange dem i lufta over Stillehavet. Denne bommet og havnet i Kvitskarvfjorden.»", "«Filmen viser rakettbaser på Kola. Men før vi overleverer kapselen, må vi vite hvem som drepte Henrik. Flyet går ved midnatt.»", "Ingrid skyver saksmappa over bordet. «Start med de siste minuttene i naustet. En som lyver om jakten, trenger ikke være den som slo.»"]], ["Saken er løst", "CORONA", []]];
+const OUTRO=[["Del 1 · løst", "Åtte, fire, tre, en", ["Kodelåsen gir etter med et tørt klikk. Det var tallene «Havørn» heiste i løpet av dagen, én vimpel om gangen. Skipperen låste Viks kontor med sin egen lås og ga ham koden bit for bit. De to stoler tydeligvis ikke på hverandre.", "Fra vinduet på Viks kontor ser man rett ut på masta til «Havørn». Fiskekjøperen har sittet her og fulgt med.", "Ingrid på radioen, lavt: «Konrad Vik har kjøpt fisk i Henningsvær i tretti år. Hva har han å snakke med en tråler som ikke fisker, om?»"]], ["Del 2 · løst", "Kassens vei", ["Med ett ser dere det. Mellom meiene er det små søkk i snøen. Ett for hvert rykk i kjettingen.", "Brevet førte til rorbua. Der hadde en amerikansk gjest ventet på kassen. Men noen tok den en annen vei.", "Dere følger sporene helt ned til ishuset. Fra innsiden høres et tungt dunk. Så blir det stille."]], ["Del 3 · løst", "Kapselen", ["Luka går opp. I den andre kassen, under sei og knust is, ligger en blank metallsylinder med fallskjermfester og et svidd varmeskjold.", "Skiltet er på engelsk: «PROPERTY OF U.S. GOVERNMENT. PROJECT DISCOVERER. DO NOT OPEN. REWARD FOR RETURN.»", "Ingrid puster tungt på radioen. «Discoverer. Det står i avisene at det er amerikanske forskningssatellitter som måler stråling. Hvorfor skulle noen gjemme en forskningsboks under fisk?»", "Det står en dusør på skiltet for den som leverer den tilbake. Likevel har noen gjemt den under fisk og vil frakte den bort i hemmelighet. Noen regner med å få mer for den enn dusøren."]], ["Del 4 · løst", "Klokka 16.52", ["Ingrid er stille lenge på radioen. «Klokka 16.52. Da sto vannet inne i naustet. Lommeuret har noen stilt etterpå.»", "«Noen ville at vi skulle tro han druknet sent i kveld. Men den høye mannen gikk ut før fem.»", "I innerlomma til Henrik ligger en nøkkel med en skinnhempe merket LYRA. Fire røde sting holder hempa sammen. Han skulle hjelpe dere ut av Henningsvær i kveld. Nå må dere klare det selv."]], ["Del 5 · løst", "Gjennom mololøpet", ["Lyra glir ut under det røde lyset, så tett inntil moloen at Kalle kunne tatt på steinene.", "Bak dere sveiper lyskasteren til «Havørn» over østløpet. Den leter på feil sted. Radioen løy, akkurat som Kalle sa.", "Men lyskasteren snur. Kalle banner. «Havørn har sett oss.»"]], ["Del 6 · løst", "Midtleia", ["Lyra glir inn i Midtleia med Flatøy-fyret rett forut. Skjærene står som svarte vegger på begge sider, så nær at dere hører sjøen suge i tangen.", "Ute ved Sørleia tennes lyskasteren til «Havørn». Den venter på en båt som aldri kommer.", "På den andre siden ligger Vestfjorden åpen foran dere. Kalle peker sørøst. «Bodø. Der har de flystasjon og amerikanere. Der blir vi kvitt den.»"]], ["Del 7 · løst", "Landkjenning", ["Kursen holder. Etter tre timer i mørket glir fyret på Landegode forbi om babord.", "Kalle våkner og tar over roret med skjelvende hender. «Godt styrt,» sier han. «Bedre enn jeg hadde gjort.»", "I grålysningen kommer Bodø til syne: lave hus, kraner og den store flystasjonen bak byen."]], ["Del 8 · løst", "Kofferten", ["Låsen spretter opp. Øverst i kofferten ligger en billett til nattoget sørover og en konvolutt med russiske frimerker.", "Under ligger et kart over Henningsvær med naustet krysset av, og en kvittering fra Widerøe datert lørdag.", "Dere hører skritt i gangen. Dere tar kapselen og går ut bakveien, rett til jernbanestasjonen. Hale skal ikke få den."]], ["Del 9 · løst", "Kupé 7", ["Døra til kupé 7 glir opp. Sven Lindqvist ligger på køya med ryggen til og puster for jevnt til at han sover. Skipskofferten står under vinduet.", "Kapselen ligger i den, pakket inn i et ullteppe.", "Dere tar den tilbake og låser dere inne hos konduktøren. Lindqvist sier ikke et ord. Men initialene på kofferten hans er S.L.", "Over Dovrefjell setter toget seg fast i snøen. Stasjonsmesteren får sendt en kort beskjed til Oslo før linja brytes. Ved daggry kommer snøplogen. Sjefen for Seksjon Nord stiger ned på perrongen."]]];
 const FLUKT=["«Dere må ut. Nå.» Det er Ingrid, på den lille radioen i lomma.", "«Det står en lastebil ved bruket. Jeg ser den herfra, og Vik er med. De er på vei mot ishuset.»", "Lyskjegler sveiper over veggen. Noen rister i døra foran.", "«Ta bakdøra. Kalle venter med Lyra, men nøkkelen har Henrik. Han skulle vente på dere i naustet.»", "Dere løper over kaia med kapselen mellom dere. Døra til naustet står åpen og slår i vinden."];
 const HINTS=[
  ['Dagboka bruker bare registreringsnummer. Finn «Havørn» i fartøyregisteret. Flere nummer ligner.','Bare tallvimpler teller, ikke bokstavflagg. Vimplene er spisse, flaggene firkantede. Én vimpel mangler i dagboka: «Havørn» har den fortsatt oppe. Se på masta med kikkerten.','Linja nederst ble ført i etterkant. Sorter etter klokkeslett: 09.40, 12.05, 13.30, 15.20. Trykk på vimplene 8, 4, 3, 1.'],
- ['Fisken på den lille skiva skal stå under én bokstav på den store. Hvem skrev Vik til?','Viks kundebok sier at skipperen på «Havørn» er Johan Kvalvik. Drei fisken under K. Les brevet høyt, og la den med hjulet trykke på bokstavene i den ytre ringen. Klarteksten skrives i notatblokka.','Kassen går til salt, båter, garnloft, losji. Garnloftet er i Naustet. Merkene: kvadrat, parallellogram mot høyre to ganger, trekant med rett vinkel nede til venstre.'],
+ ['Fisken på den lille skiva skal stå under én bokstav på den store. Hvem skrev Vik til?','Viks kundebok sier at skipperen på «Havørn» er Johan Kvalvik. Drei fisken under K. Les brevet høyt, og la den med hjulet trykke på bokstavene i den ytre ringen. Klarteksten skrives i notatblokka.','Finn to hus for hvert stikkord i brevet. Brupasset gjelder sørover etter andre stopp. De to første husene ligger nord for sundet, de to siste sør for det.'],
  ['Hver skål i balanse betyr at begge sider veier like mye. Loddet veier 1 våg.','Skål 1 sier at sei = 2 skrei + 1. Prøv skrei = 1, 2, 3 og se hva resten da må være.','Skrei 2, sei 5, lange 4, brosme 6. Fraktbrevet: lange, sei, brosme, skrei. Sett vektskivene på 4, 5, 6, 2.'],
  ['To ur viser to forskjellige tider. Frakken hans er våt og full av tang, så han lå i vannet. Tidevannstabellen sier når det står vann inne i naustet. Kunne det skje klokka 19.40?','Lommeuret er tørt og stilt inn, så det er lagt der for å lure dere. Armbåndsuret er det ekte, men det viser bare minuttene: 52. Notatboka sier når han gikk inn i naustet, og Kalle sier når mannen gikk ut. Hvilken time passer?','Han gikk inn 16.40, og drapsmannen gikk ut litt før klokka fem. Uret stoppet 16.52. Still 1-6-5-2.'],
  ['Det er tre løp ut av havna, ett for hvert lys. Lyktesignalene sier hvilket løp hvert lys hører til. Hvilke av dem kan Lyra bruke i kveld?','Kalle sier at Lyra stikker 1,6 meter, og at det snart er fjære. Da er vestløpet for grunt. Radioen sier at «Havørn» ligger i mololøpet, men se selv i kikkerten. Den ligger ved det grønne lyset.','Ta det røde lyset, mololøpet. Trykk på Lyra og velg venstre markering for å snu henne oppover. Lyra må opp gjennom midten, så rydd først de liggende båtene øverst bort fra kolonnen under det røde lyset. Det går på 28 trekk.'],
@@ -1202,7 +1193,7 @@ function epilogue(){return harbour()+'<rect y="-140" width="390" height="700" fi
 /* ---------- item views ---------- */
 const PAP={dagbok:'ark',register:'ark',kunder:'ark',bruk:'ark',lykter:'ark',fyrliste:'ark',fyr:'ark',pass:'ark',billett:'ark',lapp:'lapp',ingrid7:'phone',ingrid8:'lapp',stasjon:'lapp',kalle6:'lapp',brev:'brev',kodebrev:'brev',tlg1:'telegram',tlg2:'telegram',peil:'sjokart',frakt:'frakt',skjemaA:'skjema',skjemaB:'skjema',skjemaC:'skjema',tide:'tre',morse6:'mkort',morse6b:'mkort',morse9:'mkort'};
 function splitSub(h){const m=h.match(/^(<p class="sub"[^>]*>.*?<\/p>)/s);return m?[m[1],h.slice(m[1].length)]:['',h]}
-function sheetBody(sh){const h=sh==='@lock'?lockView():sh==='@hint'?hintView():sh==='@pad'?padView():sh==='@case'?caseView():view(sh);if(sh==='@lock'&&S.part===0||['bagasje','flylogg'].includes(sh))return h;if(sh==='kodebrev')return paper(sh,h)+padMini();if(sh==='@case'||S.part===LAST&&['@lock','@hint','avhor','vik10','tidslinje','stovler'].includes(sh))return h;if(PAP[sh])return paper(sh,h);if(sh==='vektA'||sh==='vektB'){const [pre,rest]=splitSub(h);return `${pre}<div class="vside">${rest}</div>`}const [pre,rest]=splitSub(h);return `${pre}<div class="pcard">${rest}</div>`}
+function sheetBody(sh){const h=sh==='@lock'?lockView():sh==='@hint'?hintView():sh==='@pad'?padView():sh==='@case'?caseView():view(sh);if(sh==='@lock'&&(S.part===0||S.part===1)||['bagasje','flylogg'].includes(sh))return h;if(sh==='kodebrev')return paper(sh,h)+padMini();if(sh==='@case'||S.part===LAST&&['@lock','@hint','avhor','vik10','tidslinje','stovler'].includes(sh))return h;if(PAP[sh])return paper(sh,h);if(sh==='vektA'||sh==='vektB'){const [pre,rest]=splitSub(h);return `${pre}<div class="vside">${rest}</div>`}const [pre,rest]=splitSub(h);return `${pre}<div class="pcard">${rest}</div>`}
 /* the sheet takes the colour of the place: night blue outdoors, wood indoors, green in the train and at Akershus */
 const THEME=['natt','tre','is','tre','tre','natt','natt','tre','gronn','gronn'];
 function paper(id,h){const k=PAP[id];if(!k)return h;const m=h.match(/^(<p class="sub"[^>]*>.*?<\/p>)/s),pre=m?m[1]:'';return `${pre}<div class="pp pp-${k}">${h.slice(pre.length).replace('<!--leaf-->','</div><div class="pp pp-ark">')}</div>`}
@@ -1214,11 +1205,10 @@ function view(id){
  case 'signal':return `<p class="sub">Tallvimpler er spisse. Bokstavflagg er firkantede. Fargene kan være de samme.</p><div class="pn">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<div>${d}${pennant(d,60)}</div>`).join('')}</div><p class="sub" style="margin-top:14px">Bokstavflagg (utvalg)</p><div class="pn">${[['B','Farlig gods'],['H','Los om bord'],['K','Ønsker å kommunisere'],['N','Nei']].map(([l,m])=>`<div>${l}${flag(l,40)}<small>${m}</small></div>`).join('')}</div>`;
  case 'kikkert':return `<p class="sub">Dra med fingeren for å se rundt i havna.</p><span style="position:absolute;clip-path:inset(50%)">${tr("På N-27-B ser du en hvit vimpel med rød sirkel.")}</span>${scopeSvg()}`;
  case 'kunder':return `<p class="sub">Vik Fiskebruk · kunder og leverandører, sesongen 1962</p><table class="log"><thead><tr><th>Fartøy</th><th>Skipper</th><th>Merknad</th></tr></thead><tbody>${[['«Måsøy»','P. Karlsen','Garn. Leverer hver dag.'],['«Havørn»','J. Kvalvik','Leverer ikke. Avtale direkte med K.V.'],['«Nordstjerna»','O. Hansen','Line. Proviant på kreditt.'],['«Ellinor»','A. Jakobsen','Svolvær. Kun tran.']].map(r=>`<tr><td>${r[0]}</td><td class="hwc">${r[1]}</td><td class="sub">${r[2]}</td></tr>`).join('')}</tbody></table>`;
- case 'skilt':return `<div style="background:#e8e2d2;border:3px solid #24406b;border-radius:10px;padding:18px;text-align:center;font:600 20px Oswald;color:#24406b;letter-spacing:.03em">NORGES BRANNKASSE<br><span style="font:16px Inter;color:#2a2219">Brannkassens merker. Følg kassen.</span></div><p style="margin-top:14px">Skiltet sitter over låsen på døra inn til bruket. Låsen har fire hull, og du kan sette inn en form i hvert.</p>`;
  case 'kodebrev':return `<p class="sub">Vik Fiskebruk A/S · Henningsvær, 2. mars 1962</p><p class="ty">Til skipperen, M/S «Havørn».<br>Som avtalt. Sett fisken på første bokstav i skipperens etternavn.</p><p class="ty" style="font-size:19px;line-height:1.9;letter-spacing:.1em;word-spacing:.4em">${CT.join(' ')}</p><p class="ty">Brenn dette.</p><p class="hw" style="font-size:28px">K. Vik</p>`;
  case 'hjul':return `<p class="sub">Drei den indre skiva med fingeren eller pilene. Trykk så på en bokstav i den ytre ringen, så skrives bokstaven under den i notatblokka.</p><svg class="wheel" id="wheel" viewBox="0 0 300 300">${wheelSvg()}</svg><div class="wb"><button data-a="wh" data-d="-1" aria-label="Drei mot klokka">↺</button><button data-a="wh" data-d="1" aria-label="Drei med klokka">↻</button></div>${padBox(true)}${owns('kodebrev')?`<p class="sub" style="margin-top:12px">Kodebrevet (du har det selv)</p><p class="ty" style="letter-spacing:.1em;word-spacing:.4em">${CT.join(' ')}</p>`:''}`;
- case 'plan':return `<p class="sub">Vik Fiskebruk · oppmålt 1958 · til forsikringen. Hvert hus har Brannkassens merke ved døra, tegnet med samme side opp.</p>${magnify(`<svg viewBox="0 0 180 270" style="width:100%;display:block;border-radius:4px;box-shadow:0 8px 18px #0008"><image href="img/papir/bruksplan.jpg" width="180" height="270"/><text x="10" y="29" font-family="Special Elite" font-size="5" fill="#3a2d1c">Veien til Kabelvåg</text><text x="152" y="226" text-anchor="middle" font-family="Special Elite" font-size="5" fill="#3a2d1c">Kai · havna</text>${BLD.map(([k,n,x,y])=>roof(k,x,y,2.1,'tone')+`<text x="${x}" y="${y+({square:5,circle:6,tri_e:6.5,tri_f:6.5}[k]||3.4)*2.1+7}" text-anchor="middle" font-family="Special Elite" font-size="5.2" fill="#3b2614">${n}</text>`).join('')}</svg>`)}`;
- case 'bruk':return `<p class="sub">Liste over husene på bruket, fra forsikringspapirene.</p><table class="log"><thead><tr><th>Hus</th><th>Bruk</th></tr></thead><tbody>${USE.map(u=>`<tr><td>${u[0]}</td><td>${u[1]}</td></tr>`).join('')}</tbody></table>`;
+ case 'plan':return bridgePass();
+ case 'bruk':return millRegister();
  case 'lapp':return `<div style="background:#fff8b8;padding:16px;transform:rotate(-1deg);box-shadow:0 4px 10px #0002" class="hw">Still inn vekten av én fisk av hvert slag i fraktbrevets rekkefølge. Se bort fra is og emballasje. – V.</div><p class="sub" style="margin-top:14px">Alle fisk av samme slag veier likt. Hver fisk veier et helt antall våger, fra 1 til 9.</p>`;
  case 'vektA':return `<p class="sub">Vektbok, fiskevekta i ishuset · mars 1962</p>${legend()}${BAL.slice(0,2).map((b,i)=>`<div style="margin:12px 0">${bal(...b)}<p class="sub" style="text-align:center">Skål ${i+1}</p></div>`).join('')}`;
  case 'vektB':return `<p class="sub">En løs side fra vektboka</p>${legend()}${BAL.slice(2).map((b,i)=>`<div style="margin:12px 0">${bal(...b)}<p class="sub" style="text-align:center">Skål ${i+3}${b[2]?' · tippet':''}</p></div>`).join('')}`;
@@ -1313,22 +1303,193 @@ function animateControls(previous){
   if(el.hasAttribute('data-pivot')){
    const pivot=el.dataset.pivot,delta=((+old-Number(mark)+540)%360)-180;
    el.animate([{transform:'rotate('+delta+'deg)',transformOrigin:pivot},{transform:'rotate(0deg)',transformOrigin:pivot}],{duration:320,easing:'cubic-bezier(.2,.7,.3,1)'})
-  }else if(motion.startsWith('enamel')){
-   el.animate([{transform:'rotate(-60deg)'},{transform:'rotate(0deg)'}],{duration:240,easing:'ease-out'})
   }else{
    const part=el.firstElementChild||el;
    part.animate([{transform:'perspective(140px) translateY(-70%) rotateX(80deg)',opacity:.2},{transform:'translateY(6%)',offset:.8},{transform:'none',opacity:1}],{duration:230,easing:'ease-out'})
   }
  }
 }
-function millBolt(){
- const ready=[0,1,2,3].every(j=>SHAPES.includes(S.l2[j]));
- return '<p>'+bi('Følg kassens vei. Trykk på hjulene til merkene stemmer med bruksplanen. Dra slåen mot høyre.','Trace the crate’s route. Tap each dial until it shows the corresponding mark on the site plan. Slide the bolt to the right.')+'</p>'+
- '<div class="bolt">'+[15.3,38.2,61.4,84.4].map((x,j)=>{
- const k=S.l2[j],label=k?tr(shapeNames[k]):bi('tomt','unset');
- return '<button data-a="turn2" data-j="'+j+'" aria-label="'+bi('Hjul ','Dial ')+(j+1)+' · '+label+'" style="left:'+x+'%"><svg data-motion="enamel'+j+'" data-mark="'+label+'" viewBox="0 0 24 24" aria-hidden="true">'+(k?'<path fill="#142d4d" d="'+hole(k,12,12,1.12)+'"/>':'<text x="12" y="16" font-size="10" text-anchor="middle" fill="#725538">'+(j+1)+'</text>')+'</svg></button>'
- }).join('')+'<button class="slideBolt" data-a="try" '+(ready?'':'disabled')+' aria-label="'+bi('Skyv slåen','Slide bolt')+'"></button></div>'+
- '<button class="go" data-a="try" '+(ready?'':'disabled')+'>'+bi('Skyv slåen','Slide bolt')+' →</button>'
+/* Kontoret. The register and the touch targets use the same survey records.
+   Keep the proper names in Norwegian so both languages match the printed map. */
+const millHouses=[
+ ["smia","Smia",153,248,"Her smir de spiker, beslag og kroker."],
+ ["not","Notbua",412,227,"På loftet tørker de nyvaskede garn."],
+ ["sjo","Sjøbua",676,249,"Her lagrer de grovsalt til skreien."],
+ ["lok","Løkka",940,227,"Mannskap på gjennomreise overnatter her."],
+ ["naust","Naustet",198,477,"Her trekker de småbåtene på land for vinteren."],
+ ["tonne","Bøkkeriet",525,447,"Her binder de tønner og setter på jernbånd."],
+ ["vekt","Vekta",865,469,"Her veier de fangsten og skriver ut kvitteringer."],
+ ["ror","Rorbua",189,920,"Tilreisende fiskere leier sengeplass her."],
+ ["tran","Kokeriet",522,886,"Her damper de lever og tapper tran på fat."],
+ ["berg","Bergbua",884,910,"Her henger de våte garn til tørk på loftet."],
+ ["lager","Lageret",151,1210,"Her stabler de sekker med havsalt til fisken."],
+ ["skjul","Skjulet",417,1189,"Her oppbevarer de sleder og håndkjerrer."],
+ ["bat","Båtbua",682,1211,"Her står småbåter i opplag på land."],
+ ["is","Ishuset",953,1186,"Her pakker de fersk fisk med is fra Vågsvatnet."]
+];
+const millById=new Map(millHouses.map(h=>[h[0],h]));
+const millGoal=['sjo','naust','berg','ror'];
+const millSize={w:228,h:192,above:126};
+const millPin=id=>{const [,,x,y]=millById.get(id);return [x-69,y-62]};
+const millNorth=id=>millById.get(id)[3]<660;
+const millName=id=>millById.get(id)[1];
+const millState=()=>S.mill||{rev:0,route:[],snow:false,pick:'',wrong:false};
+function millRegister(){
+ const rows=[...millHouses].sort((a,b)=>a[1].localeCompare(b[1],'nb'));
+ return '<p class="sub">Liste over husene på bruket, fra forsikringspapirene.</p><table class="log"><thead><tr><th>Hus</th><th>Bruk</th></tr></thead><tbody>'+
+  rows.map(([,name,,,use])=>'<tr><td translate="no"><b>'+name+'</b></td><td>'+use+'</td></tr>').join('')+'</tbody></table>';
+}
+function bridgePass(){
+ return '<div class="millPass"><small>VIK FISKEBRUK · 03.03.1962</small><b>'+bi('Brupass for natttransport','Night crossing permit')+'</b><p>'+
+  bi('Langkasse · to mann','Long crate · two men')+'</p><em>'+bi('ÉN KRYSSING · MOT SØR','ONE CROSSING · SOUTHBOUND')+'</em>'+
+  '<p class="hw" style="margin:18px 0 4px">'+bi('Ta brua etter andre stopp.','Take the bridge after the second stop.')+'<br>– K. Vik</p></div>';
+}
+function millCurve(points){
+ const near=(a,b)=>{
+  const f=Math.min(.44,46/(Math.hypot(b[0]-a[0],b[1]-a[1])||1));
+  return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f].join(' ');
+ };
+ let d='M'+points[0].join(' ');
+ for(let i=1;i<points.length-1;i++){
+  const p=points[i];d+='L'+near(p,points[i-1])+'Q'+p.join(' ')+' '+near(p,points[i+1]);
+ }
+ return d+'L'+points.at(-1).join(' ');
+}
+function millPath(a,b){
+ const exit=(id,lane)=>{
+  const [x,y]=millPin(id);
+  return [[x,y],[x-41,y],[x-41,lane]];
+ };
+ if(millNorth(a)===millNorth(b)){
+  const lane=millNorth(a)?325:1008;
+  return millCurve([...exit(a,lane),...exit(b,lane).reverse()]);
+ }
+ const via=[[541,533],[550,751]];
+ if(!millNorth(a))via.reverse();
+ const edge=id=>exit(id,millNorth(id)?538:762);
+ return millCurve([...edge(a),...via,...edge(b).reverse()]);
+}
+function millMarker(id,text){
+ const [x,y]=millPin(id);
+ return '<g transform="translate('+x+' '+y+')"><circle r="39" cy="5" fill="#351f11" opacity=".46"/><circle r="37" stroke="#fff4cf" stroke-width="5" fill="#951f15"/><text y="15" font-family="Arial,sans-serif" font-weight="bold" font-size="46" text-anchor="middle" fill="#fff8e7">'+text+'</text></g>';
+}
+function millMap(m){
+ const route=m.route,active=m.snow?[m.pick].filter(Boolean):route;
+ const d=m.snow?'':route.slice(1).map((id,i)=>millPath(route[i],id)).join(' ');
+ const ink=d?'<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'" stroke="#ffe4aa" stroke-width="17"/><path d="'+d+'" stroke="#951f15" stroke-width="9"/></g>':'';
+ const pins=active.map((id,i)=>millMarker(id,m.snow?'?':i+1)).join('');
+ const {w,h,above}=millSize;
+ const keys=millHouses.map(([id,name,x,y])=>{
+  const shore=millNorth(id)?bi('nord for sundet','north of the channel'):bi('sør for sundet','south of the channel');
+  return '<button data-a="millStop" data-id="'+id+'" aria-label="'+name+' · '+shore+'" aria-pressed="'+active.includes(id)+'" style="left:'+((x-w/2)/11)+'%;top:'+((y-above)/13.2)+'%;width:'+(w/11)+'%;height:'+(h/13.2)+'%"></button>';
+ }).join('');
+ const svg='<svg viewBox="0 0 1100 1320" aria-hidden="true">';
+ const trails=m.snow?'<g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M557 1004Q361 978 157 1082" stroke="#e9ded0" stroke-width="39" fill="none"/><path d="M557 1004Q361 978 157 1082" stroke="#283d44" stroke-width="31" fill="none"/><path d="M557 1004Q361 978 157 1082" stroke="#f6f0dc" stroke-width="19" fill="none"/><path d="M557 1004Q361 978 157 1082" stroke="#324c52" stroke-width="5" fill="none"/><path d="M557 1004Q513 997 419 1055" stroke="#e9ded0" stroke-width="39" fill="none"/><path d="M557 1004Q513 997 419 1055" stroke="#283d44" stroke-width="31" fill="none"/><path d="M557 1004Q513 997 419 1055" stroke="#f6f0dc" stroke-width="19" fill="none"/><path d="M557 1004C652 983 905 973 952 1052" stroke="#e9ded0" stroke-width="39" fill="none"/><path d="M557 1004C652 983 905 973 952 1052" stroke="#283d44" stroke-width="31" fill="none"/><path d="M557 1004C652 983 905 973 952 1052" stroke="#f6f0dc" stroke-width="19" fill="none"/><path d="M557 1004C652 983 905 973 952 1052" stroke-width="6" stroke="#233b41" stroke-dasharray="4 15"/><circle cx="557" cy="1004" r="10" fill="#263d49" stroke="#fff0c9" stroke-width="4"/></g>':'';
+ return '<div class="millMap" role="group" aria-label="'+bi('Vik fiskebruk, 1958. Nord er opp.','Vik fish works, 1958. North is up.')+'">'+
+  '<img src="img/vik-sundet.webp" draggable="false" alt="">'+svg+ink+trails+'</svg>'+
+  '<img src="img/vik-hus.webp" draggable="false" alt="">'+svg+'<path class="millTail" fill="none" stroke="#951f15" stroke-width="7" stroke-dasharray="12 12"/>'+pins+'</svg>'+keys+'</div>';
+}
+function millView(){
+ const m=millState(),snow=m.snow;
+ const note=snow?
+  '<strong>'+bi('Rorbua · 19.38','Rorbua · 19:38')+'</strong><p>'+bi('Et askebeger med amerikanske sigarettstumper. Under det ligger Viks gjennomslag. Gjesten skulle få se kassen her i kveld, men den er borte.','An ashtray full of American cigarette ends. Under it is Vik’s carbon copy. His guest was to see the crate here tonight, but it is gone.')+'</p>'+
+  '<strong>'+bi('Ingrid på radioen','Ingrid on the radio')+'</strong><p>'+bi('«Jeg så sleden med langkassa i tunet sør for brua. En løs kjetting slo ned i snøen mellom meiene for hvert rykk.»','“I saw the sledge carrying the long crate south of the bridge. Every time it jerked forward, a loose chain struck the snow between the runners.”')+'</p>'+
+  '<p>'+bi('Tre sledespor. Trykk på huset der kassen havnet.','Three sledge trails. Tap the building where the crate ended up.')+'</p>':
+  '<p>'+bi('Følg kodebrevet og brupasset. Trykk på fire ulike hus i rekkefølge, eller dra én strek om gangen.','Use the coded letter and bridge pass. Tap four different buildings in order, or draw one line at a time.')+'</p>'+
+  (S.pad?'<div class="millClue"><b>'+bi('Fra kodehjulet','From the code wheel')+'</b><div translate="no">'+esc(S.pad)+'</div>'+decodedWords(S.pad)+'</div>':'');
+ const choices=snow?'<p role="status" translate="no">'+(m.pick?bi('Valgt hus: ','Selected: ')+millName(m.pick):bi('Velg ett hus.','Choose one building.'))+'</p>':
+  '<ol class="millStops" translate="no" aria-live="polite">'+Array.from({length:4},(_,i)=>'<li class="'+(m.route[i]?'set':'')+'"><b>'+(i+1)+'</b>'+(m.route[i]?millName(m.route[i]):'–')+'</li>').join('')+'</ol>';
+ const error=m.wrong?'<p role="alert">'+millError(snow)+'</p>':'';
+ const has=snow?m.pick:m.route.length,ready=snow?m.pick:m.route.length===4;
+ const cmd=(op,title,enabled,cls='glassBtn')=>'<button class="'+cls+'" data-a="millCmd" data-op="'+op+'" '+(enabled?'':'disabled')+'>'+title+'</button>';
+ return '<section class="mill"><div class="millText">'+note+'</div><div class="millTools">'+
+  (snow?'':'<button class="glassBtn" data-a="tab" data-id="plan">Brupass</button>')+
+  '<button class="glassBtn" data-a="tab" data-id="bruk">Husliste</button></div>'+
+  magnify(millMap(m),bi('Dra for å flytte kartet. Trykk på et hus for å velge.','Drag to pan. Tap a building to select it.'))+
+  choices+error+'<div class="millActions">'+cmd('undo',bi('Angre','Undo'),has)+(snow?'':cmd('clear',bi('Tøm','Clear'),has))+
+  cmd('check',snow?bi('Undersøk huset','Search building'):bi('Følg ruta','Follow route'),ready&&!m.wrong,'go')+'</div></section>';
+}
+function millError(snow){
+ return snow?'Ingen langkasse her. Se mellom meiene. Minus 1 minutt.':'Ruta stemmer ikke. Sjekk huslista og brupasset. Minus 1 minutt.';
+}
+// Host only. A stroke is atomic. Stale actions must not edit a teammate's newer route.
+function applyMill(a,say){
+ const m=millState();
+ if(S.part!==1||a.rev!==m.rev)return;
+ if(a.op==='add'){
+  if(!Array.isArray(a.ids)||a.ids.length>2)return;
+  for(const id of a.ids)if(!millById.has(id))return;
+  if(m.snow){
+   if(a.ids.length!==1||a.ids[0]===m.pick)return;
+   m.pick=a.ids[0];
+  }else{
+   if(a.ids.length!==1&&!(a.ids.length===2&&!m.route.length))return;
+   const next=m.route.concat(a.ids);
+   if(next.length>4||new Set(next).size!==next.length)return;
+   m.route=next;
+  }
+ }else if(a.op==='undo'){
+  if(m.snow){if(!m.pick)return;m.pick=''}
+  else{if(!m.route.length)return;m.route.pop()}
+ }else if(a.op==='clear'){
+  if(m.snow||!m.route.length)return;
+  m.route=[];
+ }else if(a.op==='check'){
+  if(m.wrong||(m.snow?!m.pick:m.route.length!==4))return;
+  if(m.snow?m.pick==='is':millGoal.every((id,i)=>m.route[i]===id)){
+   if(m.snow){
+    credit(1);say('Sporene fører til ishuset.','open');S.part++;
+   }else{
+    m.snow=true;say('Ruta stemmer. Ingrid er på radioen.','open');
+   }
+  }else{
+   S.pen+=60;S.wrong++;m.wrong=true;say(millError(m.snow),'wrong');
+  }
+ }else return;
+ if(a.op!=='check')m.wrong=false;
+ m.rev++;S.mill=m;
+}
+function millAction(op,ids,rev=millState().rev){
+ dispatch({t:'mill',op,ids,rev});
+}
+function bindMillMap(){
+ const board=game.querySelector('.millMap');
+ if(!board||board._bound)return;
+ board._bound=true;
+ const lens=board.closest('.lens'),tail=board.querySelector('.millTail');
+ let drag=null;
+ function finish(){
+  if(!drag)return;
+  const id=drag.pointer;drag=null;tail.removeAttribute('d');
+  if(board.hasPointerCapture(id))board.releasePointerCapture(id);
+  endDrag();
+ }
+ board.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||drag||lens.classList.contains('big')||millState().snow)return;
+  const start=e.target.dataset.id;
+  if(!millById.has(start))return;
+  drag={start,pointer:e.pointerId,x:e.clientX,y:e.clientY,rev:millState().rev};
+  L.dragging=true;
+ };
+ board.onpointermove=e=>{
+  if(!drag||e.pointerId!==drag.pointer)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<9)return;
+  if(!drag.moved){drag.moved=true;board.setPointerCapture(e.pointerId)}
+  const r=board.getBoundingClientRect();
+  tail.setAttribute('d','M'+millPin(drag.start).join(' ')+'L'+[(e.clientX-r.left)*1100/r.width,(e.clientY-r.top)*1320/r.height].join(' '));
+ };
+ board.onpointerup=e=>{
+  if(!drag||e.pointerId!==drag.pointer)return;
+  const {start,rev,moved}=drag;
+  const end=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-a="millStop"]')?.dataset.id;
+  finish();
+  if(!moved||!end||end===start||rev!==millState().rev)return;
+  const route=millState().route;
+  if(route.length&&route.at(-1)!==start)return;
+  millAction('add',route.length?[end]:[start,end],rev);
+ };
+ board.onpointercancel=finish;
+ board.onlostpointercapture=e=>{if(e.target===board)finish()};
 }
 function wetGlass(){
  const id='glass'+uid++,water='pool'+uid++;
@@ -1341,8 +1502,8 @@ function wetGlass(){
  return '<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+d+')" opacity=".72"><circle r="1" fill="url(#'+id+')" stroke="#46372b" stroke-opacity=".5" stroke-width=".12"/><path d="M-.7 -.3Q-.52 -.85 -.09 -.77 M.25 .81Q.6 .75 .72 .43" stroke="white" fill="none" stroke-width=".21"/></g>'}).join('')}
  <path d="M34 73Q52 22 109 26Q59 32 34 73" fill="#fff" opacity=".31"/>`
 }
-function magnify(content){
- return '<div class="zoomBox"><button class="glassBtn" data-a="magnify" aria-pressed="false">'+bi('Forstørr','Enlarge')+' ×2</button><div class="lens" tabindex="0"><div>'+content+'</div></div></div>'
+function magnify(content,tip=''){
+ return '<div class="zoomBox"><button class="glassBtn" data-a="magnify" aria-pressed="false">'+bi('Forstørr','Enlarge')+' ×2</button><div class="lens" tabindex="0"><div>'+content+'</div></div>'+(tip?'<span class="millTip">'+tip+'</span>':'')+'</div>'
 }
 function sleeper(){
  return '<div class="sleeper"><header>NSB &nbsp; / &nbsp; '+bi('SOVEVOGN','SLEEPING CAR')+' &nbsp; B</header>'+
@@ -1363,7 +1524,7 @@ function baggage(){
 
 function lockView(){const p=S.part;
  if(p===0)return signalLock();
- if(p===1)return millBolt();
+ if(p===1)return millView();
  if(p===5){const lei=S.lei,lf=S.lf;return `<p>Kalle holder rorkulten og venter. «Hvilken lei, og hvilket fyr skal jeg styre etter? Hver feil koster oss et minutt.»</p><p style="font:600 15px Oswald;margin:10px 0 4px">Leia</p><div class="chips">${['Nordleia','Midtleia','Sørleia'].map((x,k)=>`<button data-a="lei" data-v="${k}" aria-pressed="${lei===k}">${x}</button>`).join('')}</div><p style="font:600 15px Oswald;margin:12px 0 4px">Styr etter</p><div class="chips">${['Gåsvær','Flatøy','Kvalvika','Hellandsund'].map(x=>`<button data-a="lfy" data-v="${x}" aria-pressed="${lf===x}">${x}</button>`).join('')}</div>${lei!=null&&lf?`<button class="go" data-a="try" style="margin-top:14px">Styr inn ${['Nordleia','Midtleia','Sørleia'][lei]} etter ${lf}</button>`:''}`}
  if(p===6){const k=S.kurs,d=S.dist;return `<p>Kalle legger en skjelvende hånd på sjøkartet og peker på Bodø. Finn posisjonen deres, og bruk seilingsboka til å velge kurs og avstand.</p><p style="font:600 16px Oswald">${lang==='en'?'Which message came from Ingrid?':'Hvilken melding er fra Ingrid?'}</p><div class="chips">${[0,1].map(v=>`<button data-a="sender" data-v="${v}" aria-pressed="${S.sender===v}">Melding ${v+1}</button>`).join('')}</div><div class="chartTitle">${bi('Peileark · skisse','Bearing sheet · diagram')}</div>${magnify(chartSvg())}${plotTools()}<p class="sub" style="margin-top:6px">Strålene fra hvert fyr er tegnet med ti graders mellomrom. Gradtallet er retningen fra fyret og ut.</p><p>Nord er 000°. Tell med klokka. Ser du et fyr rett øst (090°), er båten rett vest for fyret (270°). Legg til eller trekk fra 180° for å snu retningen.</p><p style="font:600 15px Oswald;margin:12px 0 4px">Kurs ${k==null?'':String(k).padStart(3,'0')+'°'}</p>${roseSvg()}<div class="chips large">${[30,45,50,60,70,75,80].map(v=>`<button data-a="kurs" data-v="${v}" aria-pressed="${k===v}">${String(v).padStart(3,'0')}°</button>`).join('')}</div><p style="font:600 15px Oswald;margin:10px 0 4px">Avstand${d?': '+d+' nautiske mil':''}</p><div class="chips">${[12,14,15,16,18,21,22,24,26,30].map(x=>`<button data-a="dist" data-v="${x}" aria-pressed="${d===x}">${x} nm</button>`).join('')}</div>${S.sender!=null&&k!=null&&d?`<button class="go" data-a="try" style="margin-top:12px">Kurs ${String(k).padStart(3,'0')}°, ${d} nm mot Bodø</button>`:''}`}
  if(p===7){const sel=L.suSel;return `<p>Under håndtaket sitter en messingplate med 36 små tallskiver. Fyll inn tallene 1 til 6 slik at hver rad, kolonne og boks på 2 x 3 får alle seks. Summen av hvert bur står i Hales notatbok. Et tall kan bare brukes én gang i samme bur.</p><div class="safe"><header>№ 36 &nbsp; • &nbsp; PAT. 1958</header>${sudokuSvg()}</div><div class="pal suKeys" style="margin-top:8px">${[1,2,3,4,5,6].map(v=>`<button data-a="su" data-v="${v}" ${sel==null?'disabled':''} style="font:600 20px Oswald">${v}</button>`).join('')}<button class="erase" data-a="su" data-v="0" ${sel==null?'disabled':''} aria-label="Tøm ruta">⌫ ${bi('Tøm ruta','Clear cell')}</button></div><p class="sub">Trykk på en rute, og så på et tall. Rødt viser gjentatte tall eller feil sum i et fullt bur.</p>${S.su.every(v=>v)?`<button class="go" data-a="try">Åpne kofferten</button>`:''}`}
@@ -1380,10 +1541,12 @@ function lockView(){const p=S.part;
 function vdialG(j){const v=S.l3[j],A=d=>-135+d*30;let s=`<circle cx="80" cy="80" r="60" fill="none" stroke="#2a1a08" stroke-width="1" opacity=".55"/>`;
  for(let d=1;d<10;d++){const a=A(d)*Math.PI/180,x=80+Math.sin(a)*52,y=80-Math.cos(a)*52;s+=`<g data-a="vd" data-j="${j}" data-v="${d}" style="cursor:pointer"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${d===v?'#1a1208':'#000'}" opacity="${d===v?.85:0}"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" font-size="17" font-family="Oswald" fill="${d===v?'#ffe7a0':'#e9d6a2'}" stroke="#1a1006" stroke-width="2.2" paint-order="stroke">${d}</text></g>`}
  s+=`<g transform="rotate(${v?A(v):180} 80 80)"><g data-motion="scale${j}" data-mark="${v?A(v):180}" data-pivot="80px 80px"><path d="M77 88 L80 36 L83 88Z" fill="#9b2b22"/></g></g><text x="80" y="114" text-anchor="middle" font-size="10" font-family="Oswald" letter-spacing="1" fill="#e9d6a2" stroke="#1a1006" stroke-width="1.5" paint-order="stroke">KASSE ${j+1}</text>`;return s}
-function hintView(){if(S.part===LAST)return hearingHints();const p=S.part,h=S.hints[p];return `<p class="sub">Hint deles med hele laget og koster 2 minutter.</p>${HINTS[p].map((t,j)=>j<h?`<div class="hint"><b>Hint ${j+1}</b>${t}</div>`:j===h?`<div class="hint"><b>Hint ${j+1}</b><button class="go alt" data-a="hint">Vis hint ${j+1} (+2 min)</button></div>`:'').join('')}`}
+function hintView(){if(S.part===LAST)return hearingHints();
+ if(S.part===1&&S.mill?.snow)return '<div class="hint"><b>'+bi('Fra Ingrid','From Ingrid')+'</b>'+bi('Se mellom de to meiene. Kjettingen traff bare snøen når sleden rykket til.','Look between the runners. The chain only touched the snow when the sledge jerked forward.')+'</div>';
+ const p=S.part,h=S.hints[p];return `<p class="sub">Hint deles med hele laget og koster 2 minutter.</p>${HINTS[p].map((t,j)=>j<h?`<div class="hint"><b>Hint ${j+1}</b>${t}</div>`:j===h?`<div class="hint"><b>Hint ${j+1}</b><button class="go alt" data-a="hint">Vis hint ${j+1} (+2 min)</button></div>`:'').join('')}`}
 
 /* ---------- state ---------- */
-const fresh=()=>({players:[],n:1,phase:'lobby',part:0,t0:0,tEnd:0,pen:0,hints:PARTS.map(()=>0),wrong:0,feed:[],l1:[],l2:[],l3:[0,0,0,0],l4:[0,0,0,0],bk:bk0(),bkm:0,ch:null,kurs:null,dist:null,su:Array(36).fill(0),ku:null,kc:'',mo:'',from:0,wheel:0,pad:'',notes:'',hit:null,trial:{Skrei:1,Sei:1,Lange:1,Brosme:1}});
+const fresh=()=>({players:[],n:1,phase:'lobby',part:0,t0:0,tEnd:0,pen:0,hints:PARTS.map(()=>0),wrong:0,feed:[],l1:[],l3:[0,0,0,0],l4:[0,0,0,0],bk:bk0(),bkm:0,ch:null,kurs:null,dist:null,su:Array(36).fill(0),ku:null,kc:'',mo:'',from:0,wheel:0,pad:'',notes:'',hit:null,trial:{Skrei:1,Sei:1,Lange:1,Brosme:1}});
 let S=fresh();
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const L={reading:store.get("skrei-reading")===true,me:0,books:{},dial:0,sheet:null,intro:-1,seen:0,snd:0,scope:{},sound:store.get('skreiet-snd')!=='0',vol:.9,role:null,code:'',status:'',err:'',name:store.get('skreiet-name')||'',pid:store.get('skreiet-pid')||Math.random().toString(36).slice(2,10),skew:0,dragging:false,pending:false};
@@ -1539,7 +1702,7 @@ function apply(a,by){
  }
  switch(a.t){
  case 'start':S.players=S.players.filter(p=>p.on);L.me=Math.max(0,S.players.findIndex(p=>p.pid===L.pid));S.n=Math.max(1,S.players.length);S.phase='play';S.t0=Date.now();S.part=S.from=a.from;break;
- case 'hint':if(S.hints[S.part]<3){S.hints[S.part]++;S.pen+=120;say(`${nm(by)} åpnet hint ${S.hints[S.part]}.`)}break;
+ case 'hint':if(S.part===1&&S.mill?.snow)break;if(S.hints[S.part]<3){S.hints[S.part]++;S.pen+=120;say(`${nm(by)} åpnet hint ${S.hints[S.part]}.`)}break;
  case 'wh':S.wheel=((a.v%29)+29)%29;S.hit=null;break;
  case 'wl':S.hit=a.x;S.pad=(S.pad||'')+AL[((a.x-S.wheel)%29+29)%29];break;
  case 'correct':if(S.part===1&&Number.isInteger(a.i)&&a.i>=0&&a.i<S.pad.length&&S.pad[a.i]===a.old&&typeof a.v==='string'&&a.v.length===1&&AL.includes(a.v))S.pad=S.pad.slice(0,a.i)+a.v+S.pad.slice(a.i+1);break;
@@ -1560,10 +1723,7 @@ function apply(a,by){
  case 'look':S.look=S.look||{};S.look[by]=a.id==null?null:String(a.id).slice(0,24);break;
  case 'tr':S.trial[a.f]=Math.max(1,Math.min(9,S.trial[a.f]+a.d));break;
  case 'l1':{if(S.part!==0||!Number.isInteger(a.v)||a.v<0||a.v>9)break;const j=[0,1,2,3].find(j=>S.l1[j]==null);if(j!=null)S.l1[j]=a.v;break}
- case 'turn2':if(S.part===1&&Number.isInteger(a.j)&&a.j>=0&&a.j<4){
-  S.l2[a.j]=SHAPES[(SHAPES.indexOf(S.l2[a.j])+1)%SHAPES.length]
- }break;
- case 'l2':{const j=[0,1,2,3].find(j=>!S.l2[j]);if(j!=null)S.l2[j]=a.v;break}
+ case 'mill':applyMill(a,say);break;
  case 'lx':if(S.part===0&&Number.isInteger(a.j)&&a.j>=0&&a.j<4)S.l1[a.j]=null;break;
  case 'bk':{if(S.part===4&&Number.isInteger(a.k)&&BK0[a.k]&&[a.x,a.y].every(v=>Number.isInteger(v)&&v>=0&&v<6)&&bkPath(a.k,a.x,a.y)&&(a.x!==S.bk[a.k][0]||a.y!==S.bk[a.k][1])){rememberBoat(a.k);S.bk[a.k]=a.k?[a.x,a.y]:[a.x,a.y,S.bk[0][2]];S.bkm++}break}
  case 'bt':{if(S.part===4&&bkTurns().some(c=>c[0]===a.x&&c[1]===a.y&&c[2]===a.v)){rememberBoat(0);S.bk[0]=[a.x,a.y,a.v];S.bkm++}break}
@@ -1589,7 +1749,7 @@ function apply(a,by){
   if(T[0]===2&&T[1]>3)T[1]=0;
   break
  }
- case 'try':{const got=[S.l1,S.l2,S.l3,S.l4][S.part];const ok=S.part===4?(S.bk[0][0]===2&&S.bk[0][1]===0&&S.bk[0][2]===1):S.part===5?(S.lei===1&&S.lf==='Flatøy'):S.part===6?(S.sender===0&&S.kurs===60&&S.dist===21):S.part===7?S.su.every((v,i)=>v===KS.sol[i/6|0][i%6]):S.part===8?(S.ku===7&&S.kc==='6824'):ANS[S.part].every((v,j)=>got[j]===v);if(S.part===4&&!ok&&S.bk[0][1]!==0)break;if(ok){credit(S.part);say(`${nm(by)} åpnet ${LOCKS[S.part].t.toLowerCase()}.`,'open');S.part++}else{S.wrong++;S.pen+=60;say(S.part===5?(S.lei===2?'Lyskasteren til «Havørn» står rett inn i Sørleia. Kalle snur i siste liten. Minus 1 minutt.':S.lei===0?'Dere finner ikke fyret ved Nordleia. Lyra skraper mot et skjær, og Kalle bakker ut. Minus 1 minutt.':'Riktig lei, men feil fyr. Dere havner nesten på grunn. Minus 1 minutt.'):S.part===6?(S.sender!==0?'Kalle peker på kallesignalet. Sjekk hvem som sendte meldingen. Minus 1 minutt.':'Meldingen stemmer. Sjekk kurs og avstand i seilingsboka. Minus 1 minutt.'):S.part===7?'Låsen sitter. Noen tall er feil. Minus 1 minutt.':S.part===8?'Låsen gir ikke etter. Sjekk både kupé og billettnummer. Minus 1 minutt.':S.part===4?(S.bk[0][0]===0?`Lyra tar nedi grunnen i vestløpet. Kalle bakker ut. Minus 1 minutt.`:`Lyskasteren til «Havørn» treffer dere i østløpet. Kalle snur. Minus 1 minutt.`):`${nm(by)} prøvde låsen. Feil, minus 1 minutt.`,'wrong');if(S.part===4){S.bk[0]=[S.bk[0][0],1,1];if(!bkFree(0,S.bk[0][0],1)){S.bk=bk0();S.bkm=0;S.bkUndo=[]}else S.bkUndo=[]}if(S.part<2)[S.l1,S.l2][S.part].length=0}break}
+ case 'try':{if(S.part===1)break;const got=[S.l1,null,S.l3,S.l4][S.part];const ok=S.part===4?(S.bk[0][0]===2&&S.bk[0][1]===0&&S.bk[0][2]===1):S.part===5?(S.lei===1&&S.lf==='Flatøy'):S.part===6?(S.sender===0&&S.kurs===60&&S.dist===21):S.part===7?S.su.every((v,i)=>v===KS.sol[i/6|0][i%6]):S.part===8?(S.ku===7&&S.kc==='6824'):ANS[S.part].every((v,j)=>got[j]===v);if(S.part===4&&!ok&&S.bk[0][1]!==0)break;if(ok){credit(S.part);say(`${nm(by)} åpnet ${LOCKS[S.part].t.toLowerCase()}.`,'open');S.part++}else{S.wrong++;S.pen+=60;say(S.part===5?(S.lei===2?'Lyskasteren til «Havørn» står rett inn i Sørleia. Kalle snur i siste liten. Minus 1 minutt.':S.lei===0?'Dere finner ikke fyret ved Nordleia. Lyra skraper mot et skjær, og Kalle bakker ut. Minus 1 minutt.':'Riktig lei, men feil fyr. Dere havner nesten på grunn. Minus 1 minutt.'):S.part===6?(S.sender!==0?'Kalle peker på kallesignalet. Sjekk hvem som sendte meldingen. Minus 1 minutt.':'Meldingen stemmer. Sjekk kurs og avstand i seilingsboka. Minus 1 minutt.'):S.part===7?'Låsen sitter. Noen tall er feil. Minus 1 minutt.':S.part===8?'Låsen gir ikke etter. Sjekk både kupé og billettnummer. Minus 1 minutt.':S.part===4?(S.bk[0][0]===0?`Lyra tar nedi grunnen i vestløpet. Kalle bakker ut. Minus 1 minutt.`:`Lyskasteren til «Havørn» treffer dere i østløpet. Kalle snur. Minus 1 minutt.`):`${nm(by)} prøvde låsen. Feil, minus 1 minutt.`,'wrong');if(S.part===4){S.bk[0]=[S.bk[0][0],1,1];if(!bkFree(0,S.bk[0][0],1)){S.bk=bk0();S.bkm=0;S.bkUndo=[]}else S.bkUndo=[]}if(S.part===0)S.l1.length=0}break}
  case 'again':{const replay=L.replay,p=S.players,f=canStart(S.from)?S.from:0,h=S.host;resetView();L.replay=replay;S=fresh();S.host=h;S.players=p;S.n=Math.max(1,p.length);S.phase='play';S.t0=Date.now();S.part=S.from=f||0;break}
  }
  if(S.feed.length>40){S.feedBase=(S.feedBase||0)+S.feed.length-40;S.feed=S.feed.slice(-40)}
@@ -1746,7 +1906,7 @@ function viewers(id){const lk=S.look||{};return S.players.map((p,j)=>j).filter(j
 const vDots=(id,sz)=>viewers(id).map(j=>`<span class="vd" style="background:${PC[j]}" title="${esc(nm(j))} ser på dette">${j+1}</span>`).join('');
 const vSvg=id=>{const v=viewers(id);return v.map((j,q)=>`<g transform="translate(${(q-(v.length-1)/2)*15} -25)"><circle r="7.5" fill="${PC[j]}" stroke="#0b1124" stroke-width="1.6"/><text y="3" text-anchor="middle" font-size="9" font-weight="700" font-family="Inter" fill="#0b1124">${j+1}</text></g>`).join('')};
 const CASEN=[["«Havørn» låste Viks kontor med sin egen kodelås og ga ham koden med vimpler: 8-4-3-1. Skipperen og fiskekjøperen stoler ikke på hverandre.","Finn ut hva «Havørn» driver med, og hvor Henrik er."],
-["Kodebrevet var en rute for en lang trekasse: salteriet, båtene, garnloftet, losjiet. Vi kom for sent. I rorbua lå amerikanske sigaretter.","Hvor skal kassen flyttes i kveld?"],
+["Viks brev førte oss til rorbua. En amerikansk gjest skulle få se kassen der. Merkene etter en løs kjetting førte videre til ishuset.","Hvor skal kassen flyttes i kveld?"],
 ["Under fisken i ishuset: en metallkapsel merket PROJECT DISCOVERER, med dusør. Noen regner med å få mer for den. Henriks våte lue lå ved døra.","Åpne lasteluka i ishuset."],
 ["Henrik ble drept i naustet kl. 16.52. Lommeuret var stilt til 19.40 for å lure lensmannen. En høy mann gikk ut før fem. Henrik hadde nøkkelen til Lyra.","Når døde Henrik?"],
 ["Ut gjennom mololøpet med Lyra og Gamle-Kalle. Radioen løy. «Havørn» så oss og fulgte etter.","Kom dere ut av havna."],
@@ -1846,7 +2006,7 @@ function caseView(){const P=S.phase==='won'?PARTS.length:S.part,tb=L.ctab||0;
 
  return `<div class="cs">${tabs}${h}</div>`}
 function padView(){return `<p class="sub">${L.role==='solo'?(L.replay?'Omspillet lagres ikke. Den opprinnelige lagringen beholdes.':'Notatene lagres med spillet.'):'Skriv i ditt eget felt. Hele laget kan lese notatene.'}</p>${S.part===1?`<p style="font:600 15px Oswald;margin:4px 0">Fra kodehjulet</p>${padBox(true)}`:''}<p style="font:600 15px Oswald;margin:14px 0 4px">Notater</p><textarea id="notes" maxlength="4000" rows="6" placeholder="Skriv det dere finner ut her">${esc(L.role==='solo'?S.notes||'':S.teamNotes?.[L.me]||'')}</textarea>
- ${L.role==='solo'?'':(S.notes?'<div class="teamNote" translate="no">'+esc(S.notes)+'</div>':'')+S.players.map((p,i)=>i===L.me||!S.teamNotes?.[i]?'':'<div class="teamNote" translate="no"><b>'+esc(p.name)+'</b><br>'+esc(S.teamNotes[i])+'</div>').join('')}${S.players.length>1?`<p style="font:600 15px Oswald;margin:14px 0 4px">Hvem ser på hva</p>${S.players.map((p,j)=>{const id=(S.look||{})[j],it=id&&ITEMS[S.part].find(x=>x.id===id),w=j===L.me?'Notatblokk':!p.on?'borte':id==='@lock'?'Låsen':id==='@pad'?'Notatblokk':id==='@case'?'Saksmappa':id==='@hint'?'Hint':it?it.t:'Scenen';return `<div class="chk"><span><span class="dot" style="background:${PC[j]}"></span> ${esc(nm(j))}${j===L.me?' (deg)':''}</span><span>${w}</span></div>`}).join('')}`:''}`}
+ ${L.role==='solo'?'':(S.notes?'<div class="teamNote" translate="no">'+esc(S.notes)+'</div>':'')+S.players.map((p,i)=>i===L.me||!S.teamNotes?.[i]?'':'<div class="teamNote" translate="no"><b>'+esc(p.name)+'</b><br>'+esc(S.teamNotes[i])+'</div>').join('')}${S.players.length>1?`<p style="font:600 15px Oswald;margin:14px 0 4px">Hvem ser på hva</p>${S.players.map((p,j)=>{const id=(S.look||{})[j],it=id&&ITEMS[S.part].find(x=>x.id===id),w=j===L.me?'Notatblokk':!p.on?'borte':id==='@lock'?(S.part===1?'Kartet':'Låsen'):id==='@pad'?'Notatblokk':id==='@case'?'Saksmappa':id==='@hint'?'Hint':it?it.t:'Scenen';return `<div class="chk"><span><span class="dot" style="background:${PC[j]}"></span> ${esc(nm(j))}${j===L.me?' (deg)':''}</span><span>${w}</span></div>`}).join('')}`:''}`}
 function render(){
  const ae0=document.activeElement,mf=ae0&&ae0.classList&&ae0.classList.contains('mxi')?{id:ae0.id,v:ae0.value,s:ae0.selectionStart,e:ae0.selectionEnd}:null;
  const na=document.activeElement&&document.activeElement.id==='notes'?document.activeElement:null,nv=na?{v:na.value,s:na.selectionStart,e:na.selectionEnd}:null;
@@ -1924,13 +2084,13 @@ function renderInner(){
  const i=L.me,l=left(),done=S.phase==='won';
  if(L.lastPart!==S.part){L.lastPart=S.part;L.sheet=null;game.classList.remove('peek')}
  const K=done||SCN[S.part]?1024/390:1;
- const hs=done?'':ITEMS[S.part].map(it=>sceneTarget(it)+`<g class="hs mine" data-a="open" data-id="${it.id}" transform="translate(${it.x} ${it.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/><circle class="ring" r="${S.part===3?13:17}"/><circle r="${S.part===3?2:3}" fill="#ffd27a"/>${vSvg(it.id)}</g>`).join('')+(()=>{const Lk=LOCKS[S.part];return `<g class="hs" data-a="lock" transform="translate(${Lk.x} ${Lk.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/><circle r="15" fill="#0b1124cc" stroke="#8fe3ef" stroke-width="2"/><path d="M0 -7 a3.5 3.5 0 1 1 0 7 l3 6 h-6 l3 -6" fill="#8fe3ef"/>${vSvg('@lock')}</g>`})();
+ const hs=done?'':ITEMS[S.part].map(it=>sceneTarget(it)+`<g class="hs mine" data-a="open" data-id="${it.id}" transform="translate(${it.x} ${it.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/><circle class="ring" r="${S.part===3?13:17}"/><circle r="${S.part===3?2:3}" fill="#ffd27a"/>${vSvg(it.id)}</g>`).join('')+(()=>{const Lk=LOCKS[S.part];return `<g class="hs" data-a="lock" transform="translate(${Lk.x} ${Lk.y}) scale(${K})"><circle r="26" fill="#000" opacity="0"/><circle r="15" fill="#0b1124cc" stroke="#8fe3ef" stroke-width="2"/>${S.part===1?'<g transform="translate(-12 -12)" fill="none" stroke="#8fe3ef" stroke-width="1.6">'+ICP.map+'</g>':'<path d="M0 -7 a3.5 3.5 0 1 1 0 7 l3 6 h-6 l3 -6" fill="#8fe3ef"/>'}${vSvg('@lock')}</g>`})();
  const m=mountScene(done?'end':'p'+S.part,done?LAST:S.part,done,hs);
- const inv=done?'':`<button class="lk" data-a="lock">${icn('lock')}<span class="il">${S.part===LAST?tr("Anklagen"):"Låsen"}</span><i class="vds">${vDots('@lock')}</i></button>${myItems(i).map((it,k)=>`<button data-a="open" data-id="${it.id}" data-n="nr. ${k+1}">${icn(ICM[it.id])}<span class="il">${shy(it.s||it.t)}</span><i class="vds">${vDots(it.id)}</i></button>`).join('')}<button data-a="case">${icn('folder')}<span class="il">Saksmappa</span><i class="vds">${vDots('@case')}</i></button><button data-a="pad">${icn('pencil')}<span class="il">Notatblokk</span><i class="vds">${vDots('@pad')}</i></button><button data-a="hints">${icn('hint')}<span class="il">Hint</span><i class="vds">${vDots('@hint')}</i></button>`;
+ const inv=done?'':`<button class="lk" data-a="lock">${icn(S.part===1?'map':'lock')}<span class="il">${S.part===LAST?tr("Anklagen"):S.part===1?'Kartet':'Låsen'}</span><i class="vds">${vDots('@lock')}</i></button>${myItems(i).map((it,k)=>`<button data-a="open" data-id="${it.id}" data-n="nr. ${k+1}">${icn(ICM[it.id])}<span class="il">${shy(it.s||it.t)}</span><i class="vds">${vDots(it.id)}</i></button>`).join('')}<button data-a="case">${icn('folder')}<span class="il">Saksmappa</span><i class="vds">${vDots('@case')}</i></button><button data-a="pad">${icn('pencil')}<span class="il">Notatblokk</span><i class="vds">${vDots('@pad')}</i></button><button data-a="hints">${icn('hint')}<span class="il">Hint</span><i class="vds">${vDots('@hint')}</i></button>`;
  let sheet='';const sh=L.sheet;const prevSheet=!!game.querySelector('.sheet');const prevToast=(game.querySelector('.toast')||{}).textContent||'';
- if(sh&&!done){const it=ITEMS[S.part].find(x=>x.id===sh);if(!it&&sh[0]!=='@')L.sheet=null;else{const t=sh==='@lock'?LOCKS[S.part].t:sh==='@hint'?'Hint · '+PARTS[S.part]:sh==='@pad'?'Notatblokk':sh==='@case'?'Saksmappa':it.t;
- const tabs=[{id:'@lock',t:S.part===LAST?'Anklagen':'Låsen'},...myItems(i).map(x=>({id:x.id,t:x.t})),{id:'@case',t:'Saksmappa'},{id:'@pad',t:'Notatblokk'},{id:'@hint',t:'Hint'}];
- sheet=`<div class="sheet th-${THEME[S.part]||'natt'}${prevSheet?' still':''}" role="dialog" aria-label="${t}"><div class="sh"><h2>${t}</h2>${viewers(sh).length?`<span class="vwho">${viewers(sh).map(j=>`<span class="vd" style="background:${PC[j]}">${j+1}</span>`).join('')} ser også</span>`:''}<button class="typeSize" data-a="readSize" aria-pressed="${!!L.reading}" aria-label="${bi('Større og tydeligere skrift','Larger, clearer text')}">Aa</button><button data-a="close" aria-label="Lukk">×</button></div><nav class="tt">${tabs.map(x=>`<button data-a="tab" data-id="${x.id}" aria-current="${x.id===sh}">${x.t}${vDots(x.id)}</button>`).join('')}</nav><div class="sb${L.reading?' readable':''}" data-view="${sh==='@case'?sh+L.ctab:sh}">${sheetBody(sh)}</div></div>`}}
+ if(sh&&!done){const it=ITEMS[S.part].find(x=>x.id===sh);if(!it&&sh[0]!=='@')L.sheet=null;else{const t=sh==='@lock'?(S.part===1&&S.mill?.snow?'Spor i snøen':LOCKS[S.part].t):sh==='@hint'?'Hint · '+PARTS[S.part]:sh==='@pad'?'Notatblokk':sh==='@case'?'Saksmappa':it.t;
+ const tabs=[{id:'@lock',t:S.part===LAST?'Anklagen':S.part===1?'Kartet':'Låsen'},...myItems(i).map(x=>({id:x.id,t:x.t})),{id:'@case',t:'Saksmappa'},{id:'@pad',t:'Notatblokk'},{id:'@hint',t:'Hint'}];
+ sheet=`<div class="sheet th-${THEME[S.part]||'natt'}${prevSheet?' still':''}" role="dialog" aria-label="${t}"><div class="sh"><h2>${t}</h2>${viewers(sh).length?`<span class="vwho">${viewers(sh).map(j=>`<span class="vd" style="background:${PC[j]}">${j+1}</span>`).join('')} ser også</span>`:''}<button class="typeSize" data-a="readSize" aria-pressed="${!!L.reading}" aria-label="${bi('Større og tydeligere skrift','Larger, clearer text')}">Aa</button><button data-a="close" aria-label="Lukk">×</button></div><nav class="tt">${tabs.map(x=>`<button data-a="tab" data-id="${x.id}" aria-current="${x.id===sh}">${x.t}${vDots(x.id)}</button>`).join('')}</nav><div class="sb${L.reading?' readable':''}" data-view="${sh==='@case'?sh+L.ctab:sh==='@lock'&&S.part===1&&S.mill?.snow?'millSnow':sh}">${sheetBody(sh)}</div></div>`}}
  let story='';
  if(done&&L.intro<PARTS.length)story=afterCase();else if(!done&&L.intro<S.part)story=storyHtml(S.part);
  const oldSheet=game.querySelector('.sheet'),keepSheet=sheet&&oldSheet&&oldSheet._html===sheet?oldSheet:null;
@@ -1987,28 +2147,7 @@ document.addEventListener('touchstart',e=>{const el=e.target.closest&&e.target.c
 const hsUp=e=>{if(!hsT||e.touches.length)return;const el=hsT.el;if(el.scrollLeft===hsT.x){hsEnd();return}let last=el.scrollLeft,n=0;const chk=()=>{if(!hsT)return;if(!el.isConnected||el.scrollLeft===last||++n>20)hsEnd();else{last=el.scrollLeft;hsT.t=setTimeout(chk,100)}};hsT.t=setTimeout(chk,100)};
 document.addEventListener('touchend',hsUp,{passive:true,capture:true});document.addEventListener('touchcancel',hsUp,{passive:true,capture:true});
 function bindDrag(){
- const latch=game.querySelector('.slideBolt:enabled');
- if(latch){
-  let start=null;
-  latch.onpointerdown=e=>{
-   if(!e.isPrimary||e.button!==0)return;
-   start=e.clientX;latch.setPointerCapture(e.pointerId);
-  };
-  latch.onpointermove=e=>{
-   if(start==null||!e.isPrimary)return;
-   latch.style.setProperty('--shift',Math.min(latch.clientWidth*.22,Math.max(0,e.clientX-start))+'px')
-  };
-  latch.onpointercancel=()=>{start=null;latch.style.removeProperty('--shift')};
-  latch.onpointerup=e=>{
-   if(start==null||!e.isPrimary)return;
-   const delta=e.clientX-start;
-   latch.onpointercancel();
-   // Pointer capture delivers the same click for a completed drag and a tap.
-   if(Math.abs(delta)>6&&delta<latch.clientWidth*.12){
-    latch.addEventListener('click',event=>event.stopPropagation(),{once:true})
-   }
-  };
- }
+ bindMillMap();
 
  const w=$('wheel');if(w){let st=null;const ang=e=>{const r=w.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
   w.onpointerdown=e=>{const rc=w.getBoundingClientRect(),dx=e.clientX-rc.left-rc.width/2,dy=e.clientY-rc.top-rc.height/2;if(Math.hypot(dx,dy)>rc.width*108/300)return;st={a:ang(e),r:S.wheel,v:S.wheel};L.dragging=true;try{w.setPointerCapture(e.pointerId)}catch(_){}};
@@ -2083,7 +2222,15 @@ game.addEventListener('click',e=>{
  if(a==='tr'){dispatch({t:'tr',f:b.dataset.f,d:+b.dataset.d});return}
  if(['l1','lx','tu','weight','vd','kc'].includes(a))brassClick();
  if(a==='l1'){dispatch({t:'l1',v:+b.dataset.v});return}
- if(a==='turn2'){brassClick();dispatch({t:'turn2',j:+b.dataset.j});return}
+ if(a==='millStop'){
+  const m=millState();
+  if(!m.snow&&m.route.includes(b.dataset.id)){
+   local={by:L.me,t:'Huset er allerede på ruta. Velg et annet hus.'};
+   clearTimeout(lt);lt=setTimeout(()=>{local=null;render()},2100);render();return
+  }
+  millAction('add',[b.dataset.id]);return
+ }
+ if(a==='millCmd'){millAction(b.dataset.op);return}
  if(a==='printSample'){L.printIndex=+b.dataset.v;render();return}
  if(a==='magnify'){
   const lens=b.nextElementSibling,big=lens.classList.toggle('big');

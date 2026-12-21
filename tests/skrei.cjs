@@ -42,6 +42,9 @@ function hearingStep(g,step,guest=g){
  else assert.equal(guest.state.phase,'won');
 }
 
+function mark(g,op,...ids){
+ g.dispatch({t:'mill',op,ids,rev:g.state.mill?.rev||0});
+}
 function play(language){
  const memory=new Map([['skreiet-max','10']]);
  for(const query of ['','?play=1','?app=1','?play=0&from=10']){
@@ -82,11 +85,21 @@ function play(language){
   if(p===6){assert.doesNotMatch(g.sheetBody('radio6'),/data-a="(mp|spd)"/);assert.match(g.sheetBody('kalle6'),/LK4M/)}
   switch(p){
    case 0:first.forEach(v=>act('l1',v));break;
-   case 1:
-    assert.equal(g.sheetBody('@lock').match(/data-a="turn2"/g).length,4);
-    assert.doesNotMatch(g.sheetBody('@lock'),/nøkkelhull|emalje.jpg/);
-    act('turn2',null,{j:4});assert.equal(g.state.l2.length,0);
-    [1,3,3,6].forEach((n,j)=>{for(let k=0;k<n;k++)act('turn2',null,{j})});break;
+   case 1:{
+    const stops=[...g.sheetBody('@lock').matchAll(/data-a="millStop" data-id="([^"]+)"/g)];
+    assert.equal(stops.length,14);assert.equal(new Set(stops.map(m=>m[1])).size,14);
+    assert.equal(g.sheetBody('bruk').match(/<td translate="no">/g).length,14);
+    assert.match(g.sheetBody('plan'),language==='en'?/SOUTHBOUND/:/MOT SØR/);
+    const pen=g.state.pen;
+    act('try');assert.equal(g.state.part,1);assert.equal(g.state.pen,pen);
+    mark(g,'add','sjo','naust');mark(g,'add','berg');mark(g,'add','ror');
+    mark(g,'check');assert.equal(g.state.mill.snow,true);assert.equal(g.solved.has(1),false);
+    g.leave();g=load(memory).api;g.resumeSolo();
+    assert.equal(g.state.part,1);assert.equal(g.state.mill.snow,true);
+    assert.match(g.sheetBody('@lock'),language==='en'?/Three sledge trails/:/Tre sledespor/);
+    mark(g,'add','is');mark(g,'check');assert.equal(g.state.pen,pen);
+    break;
+   }
    case 2:[4,5,6,2].forEach((v,j)=>act('vd',v,{j}));break;
    case 3:[1,6,5,2].forEach((v,j)=>{for(let i=0;i<v;i++)act('tu',null,{j,d:1})});break;
    case 4:
@@ -110,7 +123,8 @@ function play(language){
     break;
    }
   }
-  act('try');assert.equal(g.solved.has(p),true,'Del '+(p+1));
+  if(p!==1)act('try');
+  assert.equal(g.solved.has(p),true,'Del '+(p+1));
   if(p<9){
    g.leave();g=load(memory).api;assert.equal(g.fromHtml().match(/<option/g).length,p+2);
    if(p===1){g.L.selected=0;g.solo();assert.equal(g.state.part,0);g.leave();assert.equal(g.savedSolo().game.part,2)}
@@ -144,6 +158,21 @@ function pair(hostMemory,query=''){
  h.dispatch({t:'start',from:0});first.forEach(v=>c.dispatch({t:'l1',v}));c.dispatch({t:'try'});
  for(const x of [h,c]){assert.equal(x.state.part,1);assert.equal(x.solved.size,1);assert.equal(x.canStart(2),false)}
  c.dispatch({t:'again'});assert.equal(h.state.part,1);
+ const pen=h.state.pen;
+ mark(c,'add','sjo');
+ h.dispatch({t:'mill',op:'clear',rev:0});
+ mark(h,'add','sjo');mark(c,'add','missing');mark(c,'check');
+ assert.equal(h.state.mill.rev,1);assert.equal(c.state.mill.route.join(),'sjo');
+ mark(h,'add','naust');mark(c,'add','berg');mark(h,'add','lok');mark(c,'add','is');
+ assert.equal(c.state.mill.route.join(),'sjo,naust,berg,lok');
+ mark(c,'check');mark(h,'check');
+ assert.equal(h.state.pen,pen+60);assert.match(c.sheetBody('@lock'),/role="alert"/);
+ mark(h,'undo');mark(c,'add','ror');mark(h,'check');
+ assert.equal(c.state.mill.snow,true);assert.equal(c.solved.has(1),false);
+ mark(c,'add','skjul');mark(h,'check');mark(c,'check');
+ assert.equal(h.state.pen,pen+120);
+ mark(h,'undo');mark(c,'add','is');mark(c,'check');mark(h,'clear');
+ for(const x of [h,c]){assert.equal(x.state.part,2);assert.ok(x.solved.has(1));assert.equal(x.state.pen,pen+120)}
 }
 {
  const {h,c}=pair(memory);h.dispatch({t:'start',from:9});assert.equal(c.solved.size,0);

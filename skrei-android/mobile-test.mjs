@@ -49,7 +49,7 @@ try{
  await page.goto('http://localhost/index.html?test=1');
  assert.equal(await page.locator('[data-a=continue]').count(),0);
  assert.equal(await page.locator('#from option').count(),10);
- const titles=['Vik’s office lock','Fish works door','Loading hatch','Time of death','The helm','Through the rocks','Nautical chart','Hale’s suitcase','Sleeping car','The accusation'];
+ const titles=['Vik’s office lock','The crate’s route','Loading hatch','Time of death','The helm','Through the rocks','Nautical chart','Hale’s suitcase','Sleeping car','The accusation'];
  for(let part=0;part<10;part++){
   await page.selectOption('#from',String(part));
   await page.setViewportSize({width:320,height:480});
@@ -96,6 +96,16 @@ try{
       if(rect.width<43.9||rect.height<43.9||rect.right>innerWidth+1)throw Error('Signal key size '+JSON.stringify(rect));
      }
     }
+    if(a==='lock'&&document.querySelector('.millMap')){
+     const keys=document.querySelectorAll('.millMap button');
+     if(keys.length!==14)throw Error('Missing buildings');
+     const size=keys[0].getBoundingClientRect();
+     for(const key of keys){
+      const r=key.getBoundingClientRect();
+      if(r.width<44||r.height<44||r.left<0||r.right>innerWidth+1||
+         Math.abs(size.width-r.width)>1||Math.abs(size.height-r.height)>1)throw Error('Map target '+key.dataset.id+' '+JSON.stringify(r));
+     }
+    }
     if(id==='radio6'){
      if(document.querySelectorAll('.mxd .mxr').length<35||document.querySelector('[data-a="mp"]'))throw Error('Radio transcript missing');
     }
@@ -107,7 +117,7 @@ try{
      const panel=document.querySelector('.sb');
      if(panel.classList.contains('readable')!==large)throw Error('Reading mode '+id);
      if(large&&panel.querySelector('.log thead')&&!panel.querySelector('td[data-column]'))throw Error('Missing headings '+id);
-    for(const card of panel.querySelectorAll('.pp,.nb,.luggage,.flight,.bolt,.sleeper,.imprints,.vside')){
+    for(const card of panel.querySelectorAll('.pp,.nb,.luggage,.flight,.mill,.sleeper,.imprints,.vside')){
      if(card.clientWidth&&card.scrollWidth>card.clientWidth+2)throw Error('Overflow '+id+' '+card.className+' at '+innerWidth+'px '+card.scrollWidth+' vs '+card.clientWidth);
     }
     }
@@ -160,20 +170,37 @@ try{
   }
   if(part===1){
    await page.locator('.inv [data-a=lock]').tap();
-   assert.equal(await page.locator('.bolt button[data-a=turn2]').count(),4);
-   assert.equal(await page.locator('.slideBolt').isEnabled(),false);
-   for(const [j,count] of [1,3,3,6].entries()){
-    const key=page.locator('.bolt [data-j="'+j+'"]');
-    for(let k=0;k<count;k++)await key.tap();
-   }
-   const bolt=page.locator('.slideBolt');
-   assert.ok(await bolt.isEnabled());
-   await bolt.scrollIntoViewIfNeeded();
-   const box=await bolt.boundingBox(),x=box.x+box.width/2,y=box.y+box.height/2;
-   await page.mouse.move(x,y);
+   const house=id=>page.locator('.millMap [data-id="'+id+'"]');
+   const cmd=op=>page.locator('.mill [data-op="'+op+'"]');
+   assert.ok(await cmd('check').isDisabled());
+   await page.locator('.millTools [data-id=plan]').tap();
+   assert.ok(await page.locator('.millPass').isVisible());
+   await page.locator('.tt [data-id="@lock"]').tap();
+   const zoom=page.locator('.mill [data-a=magnify]');
+   await zoom.tap();
+   assert.equal(await page.locator('.mill .lens.big').count(),1);
+   await zoom.tap();
+   await page.setViewportSize({width:360,height:840});
+   await page.locator('.millMap').evaluate(el=>el.scrollIntoView({block:'center'}));
+   await page.waitForFunction(()=>[...document.querySelectorAll('.millMap img')].every(i=>i.naturalWidth>0));
+   const start=await house('sjo').boundingBox(),end=await house('naust').boundingBox();
+   await page.mouse.move(start.x+start.width/2,start.y+start.height/2);
    await page.mouse.down();
-   await page.mouse.move(x+box.width*.2,y,{steps:6});
+   await page.mouse.move(end.x+end.width/2,end.y+end.height/2,{steps:8});
    await page.mouse.up();
+   const selected=page.locator('.millStops .set');
+   assert.equal(await selected.count(),2);
+   await house('sjo').tap();
+   assert.equal(await selected.count(),2);
+   await cmd('undo').tap();assert.equal(await selected.count(),1);
+   await cmd('clear').tap();assert.equal(await selected.count(),0);
+   await page.setViewportSize({width:360,height:640});
+   for(const id of ['sjo','naust','berg','ror'])await house(id).tap();
+   await cmd('check').tap();
+   assert.ok(await page.locator('[data-view=millSnow]').isVisible());
+   assert.equal(await page.locator('.pt b').textContent(),expected);
+   await house('is').tap();
+   await cmd('check').tap();
    await page.waitForFunction(()=>document.querySelector('.pt b')?.textContent.includes('3 ·'));
    await page.goto('http://localhost/index.html?test=1');
    continue;
