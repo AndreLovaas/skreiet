@@ -113,8 +113,8 @@ function play(language){
  return memory;
 }
 const memory=play('nb');play('en');
-function pair(hostMemory){
- const a=load(hostMemory,'',true),b=load(),h=a.api,c=b.api;
+function pair(hostMemory,query=''){
+ const a=load(hostMemory,query,true),b=load(new Map(),query),h=a.api,c=b.api;
  c.switchLanguage('en');h.host('ABCD',false);c.join('ABCD');
  const x=new Events(),y=new Events();
  x.send=d=>y.emit('data',d);y.send=d=>x.emit('data',d);
@@ -122,7 +122,7 @@ function pair(hostMemory){
  y.emit('open');x.open=y.open=true;a.getPeer().emit('open');
  assert.equal(h.state.players.length,2);assert.equal(c.state.players.length,2);
  assert.equal(h.tr('Havna'),'Havna');assert.equal(c.tr('Havna'),'The harbour');
- assert.equal(h.joinUrl(),'https://andrelovaas.github.io/skreiet/index.html?rom=ABCD');
+ assert.equal(h.joinUrl(),'https://andrelovaas.github.io/skreiet/index.html'+(query?query+'&':'?')+'rom=ABCD');
  c.dispatch({t:'start',from:0});assert.equal(h.state.phase,'lobby');
  return {h,c,a,b,x,y};
 }
@@ -192,3 +192,20 @@ console.log('PASS · simulert vert og gjest på ulike språk, låst start, felle
  assert.doesNotMatch(g.sheetBody('@lock'),/Incorrect sum/);
 }
 console.log('PASS · omstart, tidevann, morseblink, vertsskifte, notater, retting og bursummer');
+
+{
+ const mem=new Map();
+ const normal=load(mem).api;normal.solo();normal.dispatch({t:'notes',v:'Original'});normal.leave();
+ const saved=mem.get('skrei-solo-v2');
+ const {api:t,el}=load(mem,'?test=1');
+ assert.match(t.fromHtml(),/Velg kapittel/);assert.equal(t.fromHtml().match(/<option/g).length,10);
+ assert.ok(!t.savedSolo()&&!t.canStart(-1)&&!t.canStart(10));
+ for(let p=0;p<10;p++){
+  el.from={value:String(p)};t.solo();assert.equal(t.state.part,p);t.leave();
+ }
+ assert.equal(load(mem,'?test=1').api.savedSolo().game.part,9);
+ assert.equal(mem.get('skrei-solo-v2'),saved);assert.ok(!load(mem).api.canStart(9));
+ const {h,c}=pair(mem,'?test=1');h.dispatch({t:'start',from:9});
+ assert.equal(h.state.part,9);assert.equal(c.state.part,9);assert.ok(!load(mem).api.savedRoom());
+ console.log('PASS · fritt kapittelvalg, separat lagring og testrom med QR-lenke');
+}

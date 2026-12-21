@@ -1019,9 +1019,12 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 const L={me:0,books:{},dial:0,sheet:null,intro:-1,seen:0,snd:0,scope:{},sound:store.get('skreiet-snd')!=='0',vol:.9,role:null,code:'',status:'',err:'',name:store.get('skreiet-name')||'',pid:store.get('skreiet-pid')||Math.random().toString(36).slice(2,10),skew:0,dragging:false,pending:false};
 store.set('skreiet-pid',L.pid);
 // Old skreiet-max recorded visits, even from the freely selectable menu.
-const progressKey='skrei-solved-v2',soloKey='skrei-solo-v2';
+const testMode=new URLSearchParams(location.search).get('test')==='1';
+const savePrefix=testMode?'skrei-test-':'skrei-';
+const progressKey=savePrefix+'solved-v2',soloKey=savePrefix+'solo-v2',hostKey=savePrefix+'host-v2';
+const roomQuery=()=> (testMode?'?test=1&rom=':'?rom=')+L.code;
 // The former station is now an interlude. Only the old finale counts as the new finale.
-if(store.get(progressKey)==null){
+if(!testMode&&store.get(progressKey)==null){
  const old=store.get('skrei-solved-v1')||[];
  if(Array.isArray(old))store.set(progressKey,old.filter(p=>p!==9).map(p=>p===10?9:p));
  const x=store.get('skrei-solo-v1'),g=x?.game;
@@ -1039,7 +1042,7 @@ function credit(p){
  for(const q of [store.get(progressKey)].flat().filter(validPart))solved.add(q);
  solved.add(p);store.set(progressKey,[...solved]);
 }
-const canStart=p=>validPart(p)&&(p===0||solved.has(p)||solved.has(p-1));
+const canStart=p=>validPart(p)&&(testMode||p===0||solved.has(p)||solved.has(p-1));
 function selected(){return canStart(L.selected)?L.selected:Math.max(0,PARTS.findIndex((_,i)=>!solved.has(i)))}
 function resetView(){
  clearTimeout(L.toastTimer);L.toastEvent=null;
@@ -1066,7 +1069,7 @@ function resumeSolo(){
  changed();
 }
 function savedRoom(){
- const x=store.get('skrei-host-v2'),g=x&&x.S;
+ const x=store.get(hostKey),g=x&&x.S;
  return x&&/^[A-Z]{4}$/.test(x.code)&&Date.now()-x.t<6*3600e3&&g&&g.phase!=='won'&&
   Array.isArray(g.players)&&g.players.some(p=>p.pid===L.pid)&&g.host===L.pid&&
   validPart(g.part)&&Array.isArray(g.hints)&&g.hints.length===PARTS.length&&
@@ -1210,14 +1213,14 @@ function apply(a,by){
 
 /* ---------- network: PeerJS, the host's phone holds the game ---------- */
 let peer=null,conn=null;const conns=new Set();
-const PREFIX='skreiet-v2-';const PO=window.PEER_OPTS||{debug:0};
+const PREFIX=testMode?'skreiet-test-v2-':'skreiet-v2-';const PO=window.PEER_OPTS||{debug:0};
 const newCode=()=>Array.from({length:4},()=>'ABCDEFGHJKLMNPRSTUVWXYZ'[Math.floor(Math.random()*23)]).join('');
 function dispatch(a){
  if(L.takeover)return;
  if(L.role==='client'){if(conn&&conn.open)conn.send({type:'act',a,part:S.part});else{L.err='Ikke koblet til verten ennå.';render()}return}
  apply(a,L.me);if(a.t==='mx'&&!L.dragging){saveSolo();broadcast();return}changed();broadcast();
 }
-function broadcast(){if(L.role!=='host'||L.takeover)return;const msg={type:'state',S,now:Date.now()};conns.forEach(c=>{if(c.open)try{c.send(msg)}catch(e){}});store.set('skrei-host-v2',{code:L.code,S,t:Date.now()})}
+function broadcast(){if(L.role!=='host'||L.takeover)return;const msg={type:'state',S,now:Date.now()};conns.forEach(c=>{if(c.open)try{c.send(msg)}catch(e){}});store.set(hostKey,{code:L.code,S,t:Date.now()})}
 function changed(){
  const base=S.feedBase||0,shift=base-(L.feedBase||0);
  if(shift>0){L.seen=Math.max(0,L.seen-shift);L.snd=Math.max(0,L.snd-shift)}
@@ -1266,7 +1269,7 @@ function lostHost(){
  L.status=`Verten er borte. ${esc(cand[0].name)} tar over…`;render();return false}
 function join(code,keep){
  clearTimeout(retryT);L.refused=false;L.role='client';L.code=code.toUpperCase();L.status='Kobler til rom '+L.code+'…';L.err='';L.lostT=0;if(!keep){resetView();S=fresh()}render();
- history.replaceState(null,'','?rom='+L.code);
+ history.replaceState(null,'',roomQuery());
  const go=()=>{
   if(L.role!=='client'||pk!==peer||L.refused)return;
   if(conn){const prior=conn;conn=null;try{prior.close()}catch(e){}}
@@ -1294,7 +1297,7 @@ function solo(){const fr=fromSel();if(!canStart(fr))return;
   'Spille en tidligere del? Det lagrede spillet beholdes. Omspillet lagres ikke.':
   'Starte på nytt? Dette erstatter lagret spill og notater. Avbryt for å beholde dem.')))return;
  resetView();L.replay=replay;L.skew=0;L.role='solo';L.me=0;S=fresh();S.players=[{pid:L.pid,name:L.name||tr('Deg'),on:true}];apply({t:'start',from:fr},0);L.intro=-1;L.out=0;L.fl=0;L.twk=null;changed()}
-function leave(){saveSolo();resetView();L.skew=0;L.selected=null;L.sentLook=undefined;L.ask=null;L.takeover=false;clearTimeout(retryT);if(L.role==='host')conns.forEach(c=>{try{c.send({type:'bye'})}catch(e){}});const pr=peer;peer=null;if(pr)setTimeout(()=>{try{pr.destroy()}catch(e){}},300);conn=null;conns.clear();if(L.role==='host')store.del('skrei-host-v2');L.role=null;L.code='';L.err='';L.status='';S=fresh();L.sheet=null;L.intro=-1;L.out=0;L.fl=0;L.twk=null;history.replaceState(null,'',location.pathname);render()}
+function leave(){saveSolo();resetView();L.skew=0;L.selected=null;L.sentLook=undefined;L.ask=null;L.takeover=false;clearTimeout(retryT);if(L.role==='host')conns.forEach(c=>{try{c.send({type:'bye'})}catch(e){}});const pr=peer;peer=null;if(pr)setTimeout(()=>{try{pr.destroy()}catch(e){}},300);conn=null;conns.clear();if(L.role==='host')store.del(hostKey);L.role=null;L.code='';L.err='';L.status='';S=fresh();L.sheet=null;L.intro=-1;L.out=0;L.fl=0;L.twk=null;history.replaceState(null,'',location.pathname+(testMode?'?test=1':''));render()}
 
 /* ---------- photo scenes + atmosphere ---------- */
 function sceneHtml(key,part,dark){
@@ -1392,13 +1395,14 @@ function render(){
  const q=$('qr');if(q&&window.QRCode){q.innerHTML='';try{new QRCode(q,{text:joinUrl(),width:148,height:148,colorDark:'#0b1124',colorLight:'#ffffff'})}catch(e){}}
 }
 const nativeApp=!!window.Capacitor?.isNativePlatform?.();
-const joinUrl=()=>(nativeApp?'https://andrelovaas.github.io/skreiet/index.html':location.origin+location.pathname)+'?rom='+L.code;
+const joinUrl=()=>(nativeApp?'https://andrelovaas.github.io/skreiet/index.html':location.origin+location.pathname)+roomQuery();
 function sndHtml(){return `<button class="ib lobsnd" data-a="snd" aria-label="Lyd av eller på">${L.sound?ico.on:ico.off}</button>`}
 function fromHtml(){
  const open=PARTS.map((_,i)=>i).filter(canStart);
  const track='<div class="progress" aria-hidden="true">'+PARTS.map((_,p)=>'<i class="'+(solved.has(p)?'past':p===selected()?'current':'')+'"></i>').join('')+'</div>';
  if(open.length===1)return track+'<p class="route">Del 1 av '+PARTS.length+' · Havna</p>';
- return track+`<label for="from">Start fra · ${solved.size} av ${PARTS.length} fullført</label><select id="from">${open.map(i=>`<option value="${i}" ${i===selected()?'selected':''}>Del ${i+1} · ${PARTS[i]}${solved.has(i)?' ✓':''}</option>`).join('')}</select>`;
+ const label=testMode?bi('Testmodus · Velg kapittel','Test mode · Choose chapter'):`Start fra · ${solved.size} av ${PARTS.length} fullført`;
+ return track+`<label for="from">${label}</label><select id="from">${open.map(i=>`<option value="${i}" ${i===selected()?'selected':''}>Del ${i+1} · ${PARTS[i]}${solved.has(i)?' ✓':''}</option>`).join('')}</select>`;
 }
 function lobbyHtml(){
  const bg=sndHtml()+languages();

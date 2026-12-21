@@ -40,9 +40,9 @@ try{
  await page.reload();
  assert.deepEqual(await page.locator('option').evaluateAll(os=>os.map(o=>o.value)),['0','1']);
  await tap('continue');assert.equal(await page.locator('.pt b').textContent(),expected);
- // Seed completed chapters only in this isolated Chrome test. The engine test solves them all.
- await page.evaluate(()=>localStorage.setItem('skrei-solved-v2',JSON.stringify(Array.from({length:10},(_,i)=>i))));
- await page.reload();
+ // Enter the test lobby with the normal solo save intact.
+ await page.goto('http://localhost/index.html?test=1');
+ assert.equal(await page.locator('[data-a=continue]').count(),0);
  assert.equal(await page.locator('#from option').count(),10);
  const titles=['Vik’s office lock','Fish works door','Loading hatch','Time of death','The helm','Through the rocks','Nautical chart','Hale’s suitcase','Sleeping car','The accusation'];
  for(let part=0;part<10;part++){
@@ -112,6 +112,9 @@ try{
   }
   await page.evaluate(()=>{document.querySelector('[data-a="askleave"]').click();document.querySelector('[data-a="leave"]').click()});
  }
+ await page.goto('http://localhost/index.html');
+ assert.equal(await page.locator('#from option').count(),2);
+ await tap('continue');assert.equal(await page.locator('.pt b').textContent(),expected);
  assert.deepEqual(errors,[]);
  console.log('PASS · '+lang+' · mobilvisning, første lås, delvalg og fortsett');
  await page.close();
