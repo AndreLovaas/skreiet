@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Skrei – Mysteriet i Henningsvær",
-  "short_name": "Skrei",
+  "name": "Mysteriet i Henningsvær",
+  "short_name": "Henningsvær",
   "description": "Et samarbeidsspill for 1–5 spillere, hver på sin telefon. Løs mordet i Henningsvær og få filmkapselen trygt til Oslo.",
   "lang": "nb",
   "start_url": "./index.html?app=1",

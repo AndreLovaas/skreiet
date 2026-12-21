@@ -1,6 +1,6 @@
-# Skrei – Mysteriet i Henningsvær for Android
+# Mysteriet i Henningsvær for Android
 
-Testutgaven bruker Capacitor 8. Bare Skrei pakkes inn i appen. Bilder, språk og spillmotor ligger lokalt. Samarbeid via PeerJS og henting av Google Fonts bruker nett. QR-koden åpner nettspillet på en annen telefon. Spillere som har appen, kan skrive romkoden i den.
+Testutgaven bruker Capacitor 8. Bare Mysteriet i Henningsvær pakkes inn i appen. Bilder, språk og spillmotor ligger lokalt. Samarbeid via PeerJS og henting av Google Fonts bruker nett. QR-koden åpner nettspillet på en annen telefon. Spillere som har appen, kan skrive romkoden i den.
 
 Bruk en ny pakke fra GitHub Actions. Eldre testfiler med navnene Skrei-test.apk og Skrei-10-test.apk fra før navnebyttet mangler disse rettelsene. Den gamle versjonen med elleve deler bruker andre romkoder.
 

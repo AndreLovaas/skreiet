@@ -46,7 +46,7 @@ function play(language){
  const memory=new Map([['skreiet-max','10']]);
  for(const query of ['','?play=1','?app=1','?play=0&from=10']){
   const {api:g,ui}=load(memory,query);
-  assert.match(ui.innerHTML,/<h1 class="gameTitle">Skrei – Mysteriet i Henningsvær<\/h1>/);assert.doesNotMatch(ui.innerHTML,/<option/);
+  assert.match(ui.innerHTML,/<h1 class="gameTitle">Mysteriet i Henningsvær<\/h1>/);assert.doesNotMatch(ui.innerHTML,/<option/);
   g.apply({t:'start',from:9},0);assert.equal(g.state.phase,'lobby');
  }
  let g=load(memory).api;

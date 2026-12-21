@@ -1,4 +1,4 @@
-# Skrei – Mysteriet i Henningsvær
+# Mysteriet i Henningsvær
 
 [Spill på norsk eller engelsk](https://andrelovaas.github.io/skreiet/index.html)
 
@@ -19,7 +19,7 @@ Feil koster ett minutt. Hvert trinn har tre felles hint til to minutter per hint
 
 ## Utvikling
 
-Rotmappen inneholder Skrei. De andre spillene har egne mapper. Nettspillet bruker HTML og JavaScript uten byggesteg. Telefonene kobles sammen med WebRTC via PeerJS. Mappen vendor inneholder PeerJS og qrcodejs.
+Rotmappen inneholder Mysteriet i Henningsvær. De andre spillene har egne mapper. Nettspillet bruker HTML og JavaScript uten byggesteg. Telefonene kobles sammen med WebRTC via PeerJS. Mappen vendor inneholder PeerJS og qrcodejs.
 
 Kjør `node tests/skrei.cjs` fra rotmappen for å teste de 10 delene på norsk og engelsk, lagring og simulert flerspiller. Testfilen inneholder løsningene.
 

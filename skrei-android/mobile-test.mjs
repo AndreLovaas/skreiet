@@ -22,10 +22,10 @@ try{
   catch{errors.push(file);await r.abort()}
  });
  await page.goto('http://localhost/index.html?play=0');
- assert.equal(await page.title(),'Skrei – Mysteriet i Henningsvær');
+ assert.equal(await page.title(),'Mysteriet i Henningsvær');
  assert.equal(await page.locator('#from').count(),0);
  await page.locator('[data-a="lang"][data-v="'+lang+'"]').tap();
- const gameTitle=lang==='en'?'Skrei – The Henningsvær Mystery':'Skrei – Mysteriet i Henningsvær';
+ const gameTitle=lang==='en'?'The Henningsvær Mystery':'Mysteriet i Henningsvær';
  assert.equal(await page.title(),gameTitle);
  assert.equal(await page.locator('.gameTitle').innerText(),gameTitle);
  const tap=async a=>page.locator('[data-a="'+a+'"]').first().tap();

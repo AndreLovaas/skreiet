@@ -1,4 +1,4 @@
-name: Skrei Android
+name: Mysteriet i Henningsvær – Android
 on:
   workflow_dispatch:
   push:
@@ -30,7 +30,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - name: Klargjør Skrei
+      - name: Klargjør Henningsvær
         working-directory: skrei-android
         env:
           SKREI_VERSION_CODE: ${{ github.run_number }}
@@ -60,12 +60,12 @@ jobs:
             unzip -p "$out/bundle/release/app-release.aab" "base/assets/public/$file" | cmp - "$file"
           done
           mkdir -p testpakke
-          cp "$out/apk/debug/app-debug.apk" testpakke/Skrei-test.apk
-          cp "$out/bundle/release/app-release.aab" testpakke/Skrei-usignert.aab
+          cp "$out/apk/debug/app-debug.apk" testpakke/Henningsvaer-test.apk
+          cp "$out/bundle/release/app-release.aab" testpakke/Henningsvaer-usignert.aab
           cp skrei-android/package-lock.json testpakke/
           cd testpakke && sha256sum *.apk *.aab > SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
-          name: Skrei-Android-test
+          name: Henningsvaer-Android-test
           if-no-files-found: error
           path: testpakke/

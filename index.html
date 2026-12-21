@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Skrei – Mysteriet i Henningsvær</title>
+<title>Mysteriet i Henningsvær</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600;700&family=Special+Elite&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -1764,7 +1764,7 @@ function lobbyHtml(){
  if(!L.role){
   const urlCode=(new URLSearchParams(location.search).get('rom')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
   const saved=savedRoom(),single=savedSolo();
-  return bg+`<div class="story lob"><span class="k">Northern Lights Mysteries · Lofoten 1962</span><h1 class="gameTitle">Skrei – Mysteriet i Henningsvær</h1><p>Spill alene eller sammen på 1–5 telefoner. Hver del tar omtrent 20 minutter.</p>
+  return bg+`<div class="story lob"><span class="k">Northern Lights Mysteries · Lofoten 1962</span><h1 class="gameTitle">Mysteriet i Henningsvær</h1><p>Spill alene eller sammen på 1–5 telefoner. Hver del tar omtrent 20 minutter.</p>
   <label for="nm">Navnet ditt</label><input id="nm" maxlength="18" autocomplete="nickname" value="${esc(L.name)}" placeholder="For eksempel Kari">
   ${urlCode?`<button class="go" data-a="join" data-c="${urlCode}" style="margin-top:14px">Bli med i rom ${urlCode}</button>`:''}
   ${single?`<button class="go alt2" data-a="continue">Fortsett alene · Del ${single.game.part+1}</button>`:''}
@@ -1776,7 +1776,7 @@ function lobbyHtml(){
  return bg+`<div class="story lob"><span class="k">Rom ${esc(L.code)}</span><h1>Du er med</h1>${S.players.length?plist():''}${msg}<p class="note">Venter på at verten starter spillet. Hold skjermen på.</p><button class="go alt2" data-a="leave">Gå ut</button></div>`;
 }
 function renderInner(){
- document.title=tr('Skrei – Mysteriet i Henningsvær');
+ document.title=tr('Mysteriet i Henningsvær');
  if(S.phase==='lobby'||!L.role){mountScene('lobby',0,false,'');$('ui').innerHTML=lobbyHtml();translateUi($('ui'));return}
  const i=L.me,l=left(),done=S.phase==='won';
  if(L.lastPart!==S.part){L.lastPart=S.part;L.sheet=null;game.classList.remove('peek')}

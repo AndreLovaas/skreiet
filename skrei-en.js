@@ -722,7 +722,7 @@ window.SKREI_EN = {
  "Mål (cm)": "Size (cm)",
  "Låsen gir ikke etter. Sjekk både kupé og billettnummer. Minus 1 minutt.": "Still locked. Check the compartment and ticket number. One minute lost.",
  "Kalle rister på hodet. Sjekk kallesignalet, kursen og avstanden. Minus 1 minutt.": "Kalle shakes his head. Check the call sign, course and distance. One minute lost.",
- "Skrei – Mysteriet i Henningsvær": "Skrei – The Henningsvær Mystery",
+ "Mysteriet i Henningsvær": "The Henningsvær Mystery",
  "Start nytt alenespill": "Start a new solo game",
  "Spille en tidligere del? Det lagrede spillet beholdes. Omspillet lagres ikke.": "Replay an earlier part? Your original save will be kept. This replay will not be saved.",
  "Starte på nytt? Dette erstatter lagret spill og notater. Avbryt for å beholde dem.": "Start over? This replaces your saved game and notes. Cancel to keep them.",
