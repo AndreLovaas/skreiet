@@ -57,6 +57,8 @@ try{
     story.querySelector('.cont').click();
    }
   });
+  for(const w of [320,360,412]){
+  await page.setViewportSize({width:w,height:690});
   const result=await page.evaluate(()=>{
    const items=[...document.querySelectorAll('.inv button')].map(b=>[b.dataset.a,b.dataset.id]);
    const headings=[];
@@ -66,6 +68,10 @@ try{
     if(id==='radio6'){
      if(document.querySelectorAll('.mxd .mxr').length<35||document.querySelector('[data-a="mp"]'))throw Error('Radio transcript missing');
     }
+    const sheet=document.querySelector('.sb');
+    for(const card of sheet.querySelectorAll('.pp,.nb,.luggage,.flight,.bolt,.sleeper,.imprints,.vside')){
+     if(card.clientWidth&&card.scrollWidth>card.clientWidth+2)throw Error('Overflow '+id+' '+card.className+' at '+innerWidth+'px '+card.scrollWidth+' vs '+card.clientWidth);
+    }
     headings.push(document.querySelector('.sheet h2').textContent);
     document.querySelector('[data-a="close"]').click();
    }
@@ -73,6 +79,32 @@ try{
   });
   if(lang==='en')assert.equal(result[0],titles[part]);
   assert.ok(result.length>=8);
+  }
+  await page.setViewportSize({width:360,height:640});
+  if(part===1){
+   await page.locator('.inv [data-a=lock]').tap();
+   assert.equal(await page.locator('.bolt button[data-a=turn2]').count(),4);
+   assert.equal(await page.locator('.slideBolt').isEnabled(),false);
+   for(const [j,count] of [1,3,3,6].entries()){
+    const key=page.locator('.bolt [data-j="'+j+'"]');
+    for(let k=0;k<count;k++)await key.tap();
+   }
+   assert.ok(await page.locator('.slideBolt').isEnabled());
+   await tap('close');
+  }
+  if(part===6||part===8||part===9){
+   await page.locator('.inv [data-a=case]').tap();
+   await page.locator('.cs-tt [data-v="2"]').tap();
+   await page.locator('.glassBtn').first().tap();
+   assert.equal(await page.locator('.lens.big').count(),1);
+   await tap('close');
+  }
+  if(part===9){
+   await page.locator('.inv [data-id=stovler]').tap();
+   await page.locator('[data-a=printSample][data-v="2"]').tap();
+   assert.match(await page.locator('.imprints').innerText(),/Hale/);
+   await tap('close');
+  }
   if(part===2||part===6){
    await page.locator('.inv [data-a="lock"]').tap();
    for(const width of [320,390]){

@@ -69,11 +69,24 @@ function play(language){
   for(const id of [...g.ITEMS[p].map(x=>x.id),'@lock','@case','@hint','@pad']){
    const body=g.sheetBody(id);assert.ok(body?.length>10,id);sheets++;
   }
+  g.L.ctab=2;
+  const map=g.sheetBody('@case');
+  assert.equal(map.includes('Grong'),p>=8);assert.equal(map.includes('Trondheim'),p>=9);
+  assert.equal(map.includes('Bodø'),p>=7);g.L.ctab=0;
+  if(p===2){act('vd',2,{j:0});act('vd',0,{j:0});assert.equal(g.state.l3[0],2)}
+  if(p===3)assert.match(g.sheetBody('liket'),/linearGradient/);
+  if(p===6)assert.match(g.sheetBody('kalle6'),/pp-lapp.*pp-ark/s);
+  if(p===8)assert.equal(g.sheetBody('bagasje').match(/class="luggage"/g).length,4);
+  if(p===9){assert.match(g.sheetBody('flylogg'),/class="flight"/);assert.match(g.sheetBody('stovler'),/printSample/)}
   if(p===3){g.L.ctab=1;assert.doesNotMatch(g.sheetBody('@case'),/16.52/);g.L.ctab=0}
   if(p===6){assert.doesNotMatch(g.sheetBody('radio6'),/data-a="(mp|spd)"/);assert.match(g.sheetBody('kalle6'),/LK4M/)}
   switch(p){
    case 0:first.forEach(v=>act('l1',v));break;
-   case 1:['square','para_r','para_r','tri_f'].forEach(v=>act('l2',v));break;
+   case 1:
+    assert.equal(g.sheetBody('@lock').match(/data-a="turn2"/g).length,4);
+    assert.doesNotMatch(g.sheetBody('@lock'),/nøkkelhull|emalje.jpg/);
+    act('turn2',null,{j:4});assert.equal(g.state.l2.length,0);
+    [1,3,3,6].forEach((n,j)=>{for(let k=0;k<n;k++)act('turn2',null,{j})});break;
    case 2:[4,5,6,2].forEach((v,j)=>act('vd',v,{j}));break;
    case 3:[1,6,5,2].forEach((v,j)=>{for(let i=0;i<v;i++)act('tu',null,{j,d:1})});break;
    case 4:
