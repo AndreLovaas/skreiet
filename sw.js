@@ -1,5 +1,5 @@
 // Cache only Skrei. Other games use their own directories on the same domain.
-const C='skreiet-v31',root=new URL('./',self.location.href);
+const C='skreiet-v32',root=new URL('./',self.location.href);
 const shell=['./','index.html','skrei-en.js','manifest.webmanifest','img/messing.webp','img/lyra-key.webp','img/avhor.webp','img/morgengry.webp','icon-192.png','icon-512.png','icon-maskable-512.png','vendor/peerjs.min.js','vendor/qrcode.min.js'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(C);

@@ -47,16 +47,34 @@ try{
  const titles=['Vik’s office lock','Fish works door','Loading hatch','Time of death','The helm','Through the rocks','Nautical chart','Hale’s suitcase','Sleeping car','The accusation'];
  for(let part=0;part<10;part++){
   await page.selectOption('#from',String(part));
+  await page.setViewportSize({width:320,height:480});
   await tap('solo');
-  // Skip the typewriter, including the escape story before the boathouse.
-  await page.evaluate(()=>{
+  await page.evaluate(({part,lang})=>{
+   let count=0;
+   function visible(button){
+    const box=button.getBoundingClientRect();
+    if(box.height<44||box.top<0||box.bottom>innerHeight+1)throw Error('Hidden story action '+part+' '+JSON.stringify(box));
+    return box.top;
+   }
    for(let i=0;i<3;i++){
     const story=document.querySelector('.story[data-tw]');
     if(!story)break;
-    story.querySelector('.skip').click();
-    story.querySelector('.cont').click();
+    if(story.dataset.tw==='s'+part){
+     const badge=story.querySelector('.difficulty');
+     if(!badge?.textContent.includes(lang==='en'?'Difficulty':'Vanskelighetsgrad')||!/[1-5]\/5/.test(badge.textContent)||badge.getBoundingClientRect().bottom>story.querySelector('.stx').getBoundingClientRect().bottom)throw Error('Missing difficulty '+part);
+     count++;
+    }
+    const content=story.querySelector('.stx'),skip=story.querySelector('.skip');
+    const y=visible(skip);
+    content.scrollTop=content.scrollHeight;
+    if(Math.abs(visible(skip)-y)>1)throw Error('Moving skip button '+part);
+    skip.click();
+    const cont=story.querySelector('.cont');
+    visible(cont);
+    cont.click();
    }
-  });
+   if(count!==1)throw Error('Missing prologue '+part);
+  },{part,lang});
   for(const w of [320,360,412]){
   await page.setViewportSize({width:w,height:690});
   const result=await page.evaluate(()=>{

@@ -482,6 +482,12 @@ svg.drawn{filter:brightness(.62) saturate(.65) contrast(1.05)}
  .sb .tkey button{font-size:13px}
 }
 
+.story[data-tw]{overflow:hidden;padding:max(24px,env(safe-area-inset-top)) clamp(16px,5vw,24px) max(14px,env(safe-area-inset-bottom))}
+.story[data-tw]>.stx{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.story[data-tw]>.stb{flex:none;padding-top:6px}
+.story[data-tw] .skip{background:#192440;border-color:#dfbc77;color:#fff3d8}
+.difficulty{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;width:fit-content;margin:0 0 16px;padding:6px 10px;border:1px solid #dcba754f;border-radius:8px;background:#deba7310;color:#f4e6ca;font:500 13px/1.45 Inter,sans-serif}
+.difficulty b{color:#efc77e;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1708,7 +1714,12 @@ function render(){
  const zoomed=[...game.querySelectorAll('.lens')].map(l=>l.classList.contains('big')?[l.scrollLeft,l.scrollTop]:null);
  const openFiles=[...game.querySelectorAll('.fBoard details')].map(d=>d.open);
  const sb0=game.querySelector('.sb'),keep=sb0?{id:sb0.dataset.view,y:sb0.scrollTop}:null,tt0=game.querySelector('.tt'),ttx=tt0?tt0.scrollLeft:0;
+ const story=game.querySelector('.story[data-tw]'),storyY=story?.querySelector('.stx')?.scrollTop;
  renderInner();
+ if(storyY){
+  const next=game.querySelector('.story[data-tw]');
+  if(next?.dataset.tw===story.dataset.tw)next.querySelector('.stx').scrollTop=storyY;
+ }
  if(mf){const el=$(mf.id);if(el){if(document.activeElement!==el){el.value=mf.v;el.focus({preventScroll:true});try{el.setSelectionRange(mf.s,mf.e)}catch(e){}}fillMx()}}
  const sb1=game.querySelector('.sb'),newStep=game.querySelector('.fBoard[data-stage]')?.dataset.stage;
  if(sb1&&L.reading){
@@ -1798,7 +1809,13 @@ function renderInner(){
  }
  bindDrag();
 }
-function twHtml(key,k,h,ps,btn,cls){return `<div class="story${cls?' '+cls:''}" data-tw="${key}"><div class="stx"><span class="k">${k}</span><h1>${h}</h1>${ps.map(x=>`<p class="tw"><span class="tv"></span><span class="th">${x}</span></p>`).join('')}</div><div class="stb"><button class="go alt2 skip" data-a="twskip">Vis hele teksten</button>${btn}</div></div>`}
+function difficulty(key){
+ if(!/^s[0-9]$/.test(key))return '';
+ const level=[2,3,3,2,4,3,4,5,2,4][Number(key.slice(1))];
+ const label=bi(['Svært lett','Lett','Middels','Krevende','Svært krevende'],['Very easy','Easy','Medium','Challenging','Very challenging'])[level-1];
+ return '<div class="difficulty" translate="no" data-level="'+level+'"><span>'+bi('Vanskelighetsgrad','Difficulty')+'</span> <b>'+label+' · '+level+'/5</b></div>'
+}
+function twHtml(key,k,h,ps,btn,cls){return `<div class="story${cls?' '+cls:''}" data-tw="${key}"><div class="stx"><span class="k">${k}</span><h1>${h}</h1>${difficulty(key)}${ps.map(x=>`<p class="tw"><span class="tv"></span><span class="th">${x}</span></p>`).join('')}</div><div class="stb"><button class="go alt2 skip" data-a="twskip">Vis hele teksten</button>${btn}</div></div>`}
 function storyHtml(p){
  if(p>0&&p<=PARTS.length&&p>(S.from||0)&&L.out!==p&&OUTRO[p-1]){const[k,h,ps]=OUTRO[p-1];return twHtml('o'+p,k,h,ps,`<button class="go cont" data-a="outro" data-p="${p}">Videre</button>`).replace('</div><div class="stb">',note10(p-1)+'</div><div class="stb">')}
  if(p===3&&L.fl!==2){sfxFlukt();return twHtml('f3','Ishuset · samme kveld','Løp!',FLUKT,`<button class="go cont" data-a="flukt2">Inn i naustet</button>`,'flukt')}
