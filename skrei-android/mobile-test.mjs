@@ -68,10 +68,19 @@ try{
     if(id==='radio6'){
      if(document.querySelectorAll('.mxd .mxr').length<35||document.querySelector('[data-a="mp"]'))throw Error('Radio transcript missing');
     }
-    const sheet=document.querySelector('.sb');
-    for(const card of sheet.querySelectorAll('.pp,.nb,.luggage,.flight,.bolt,.sleeper,.imprints,.vside')){
+
+    const current=document.querySelector('.tt [aria-current=true]').getBoundingClientRect();
+    if(current.left < -1 || current.right > innerWidth+1)throw Error('Hidden tab '+id);
+    for(const large of [false,true]){
+     if(large)document.querySelector('.typeSize').click();
+     const panel=document.querySelector('.sb');
+     if(panel.classList.contains('readable')!==large)throw Error('Reading mode '+id);
+     if(large&&panel.querySelector('.log thead')&&!panel.querySelector('td[data-column]'))throw Error('Missing headings '+id);
+    for(const card of panel.querySelectorAll('.pp,.nb,.luggage,.flight,.bolt,.sleeper,.imprints,.vside')){
      if(card.clientWidth&&card.scrollWidth>card.clientWidth+2)throw Error('Overflow '+id+' '+card.className+' at '+innerWidth+'px '+card.scrollWidth+' vs '+card.clientWidth);
     }
+    }
+    document.querySelector('.typeSize').click();
     headings.push(document.querySelector('.sheet h2').textContent);
     document.querySelector('[data-a="close"]').click();
    }

@@ -409,6 +409,79 @@ svg.drawn{filter:brightness(.62) saturate(.65) contrast(1.05)}
 .sb .halyard button svg{align-self:center}
 .sb .pcard:has(.bolt),.sb .pcard:has(.halyard),.sb .pcard:has(.radioSlip),.sb .pcard:has(.safe),.sb .pcard:has(.sleeper){padding:12px 9px}
 
+/* Reading and navigation on narrow screens */
+.sheet .sh{padding:9px 14px 8px;gap:8px;flex-wrap:wrap}
+.sheet .sh h2{min-width:0;line-height:1.18;overflow-wrap:anywhere;text-wrap:balance}
+.sheet .sh button{flex:none;width:44px;height:44px;touch-action:manipulation}
+.sheet .sh .vwho{order:4;flex-basis:100%;color:var(--ts);white-space:normal}
+.sheet .sh .typeSize{font:600 18px Georgia,serif}
+.sheet .sh .typeSize[aria-pressed=true]{background:var(--ta);color:var(--tb)}
+.sheet .tt{padding:6px 12px;scrollbar-width:thin;scrollbar-color:var(--tl) transparent}
+.sheet .tt button,.sheet .cs-tt button,.sb .chips button{min-height:44px;height:auto;font-size:14px;line-height:1.22}
+.sheet .tt button{max-width:85%;white-space:normal;padding:5px 12px}
+.sheet .cs-tt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.sheet .cs-tt button{min-width:0;padding:4px;font-size:13px;border-radius:12px}
+.sheet .cs-tt button.on{font-weight:700}
+.inv button{width:82px;font-size:12px;letter-spacing:.025em}
+.inv button[data-n]::before{color:#d9bc84}
+.pt{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pt b{white-space:normal;line-height:1.16}
+.sb{font-size:16px;line-height:1.5;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+.sb p{margin-bottom:12px;text-wrap:pretty}
+.sb .sub{font-size:14px;line-height:1.48}
+.sb .hw,.sb .hwc{line-height:1.28}
+.sb .pp-telegram .ty{padding:3px 0!important;letter-spacing:.025em!important;line-height:1.68}
+.sb .hint,.sb .fNote{padding:14px 16px}
+.sb .hint b{font-size:16px;margin-bottom:4px}
+.sb .cs-ty{font-size:15px;line-height:1.55}
+.sb .cs-ty.cur{color:#51422d}
+.sb .cs-card p{line-height:1.28}
+.sb .pp .log,.sb .fBoard .log{font-size:clamp(13px,3.8vw,15px);font-variant-numeric:tabular-nums}
+.sb .log th{font-size:13px}
+.sb .log tbody tr:nth-child(even){background:#6656340a}
+.sb .portLog td:first-child,.sb .portLog td:nth-child(2){white-space:nowrap}
+.sb .portLog td:nth-child(3){width:20%}
+.sb .portLog td svg{min-width:28px;height:auto}
+.sb .nbt{line-height:28px}
+.sb .tri button{width:44px;height:44px}
+.sb .routePaper{font-size:14px}
+.sb .routePaper small{font-size:12px}
+.sb .fBoard .compare button{min-width:44px}
+.sb .fBoard .fChoices button{font-size:15px}
+.sb .fError{line-height:1.45}
+.sb .teamNote{padding:12px 2px}
+.sb textarea{font:16px/27px Inter,sans-serif;color:#1e3559;background:repeating-linear-gradient(#fff9e9 0 26px,#c4d1d0 26px 27px) 0 10px/100% 27px;padding:10px 14px;border-radius:4px}
+.sb .tkey{grid-template-columns:repeat(6,minmax(0,1fr))}
+.sb .tkey button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.sb .pn div{flex-wrap:wrap}
+.sb .pn svg{max-width:100%}
+.sheet :focus-visible,.inv button:focus-visible{outline:3px solid #369bad;outline-offset:-3px}
+.story .stx p{line-height:1.55}
+.story select{font-size:16px}
+.story .row>*{min-width:0}
+.story .stx h1{font-size:clamp(32px,9.6vw,44px);text-wrap:balance;overflow-wrap:anywhere}
+.sb.readable,.sb.readable :is(.pp,.pcard,.hint,.fBoard,.cs-folder,.fNote,.flight,.teamNote,textarea){font-size:18px;line-height:1.55}
+.sb.readable :is(.ty,.hw,.nbt,.hwc,.cs-ty,.cs-card p,.flight section,.fNote p,.flight time,.luggage b){font:500 18px/1.55 Inter,system-ui,sans-serif!important;letter-spacing:normal!important;word-spacing:normal!important}
+.sb.readable .nb{background-image:var(--papergrain)}
+.sb.readable :is(.sub,.log td,.log th,.routePaper,.fBoard button,.fBoard legend,.cs-r){font-size:16px!important;line-height:1.45}
+.sb.readable .log:not(.noStack) tbody tr{display:block;border-top:1px solid #786442;padding:7px 0}
+.sb.readable .log:not(.noStack),.sb.readable .log:not(.noStack) tbody{display:block}
+.sb.readable .log:not(.noStack) thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.sb.readable .log:not(.noStack) td{display:grid;grid-template-columns:37% minmax(0,1fr);width:auto;white-space:normal;gap:3px 7px;font-family:Inter,system-ui,sans-serif;border:0;padding:3px 0}
+.sb.readable .log td:before{content:attr(data-column);font:600 14px/1.5 Inter,sans-serif;color:#675235;grid-row:1 / span 5}
+.sb.readable .log td br{display:none}
+.sb.readable .log td.hwc{font-size:16px!important}
+.sb.readable .pp .log td.c{white-space:normal}
+@media(max-width:365px){
+ .sheet .cs-tt{grid-template-columns:1fr 1fr}
+ .sheet .sh{padding-inline:10px}
+ .sb .pp-ark .log .sub{font-size:13px}
+ .sb .flight section{font-size:14px}
+ .sb.readable .flight time{width:4em}
+ .sb .pcard{padding:12px}
+ .sb .tkey button{font-size:13px}
+}
+
 </style>
 </head>
 <body>
@@ -1065,7 +1138,7 @@ function view(id){
  case 'frakt':return `<p class="sub">Det Bergenske Dampskibsselskab · Hurtigruten · nr. 1962-0731 · Henningsvær → Bergen</p><table class="log"><thead><tr><th>Kasse</th><th>Innhold</th><th>Mottaker</th></tr></thead><tbody>${[FISH[2],FISH[1],FISH[3],FISH[0]].map((f,i)=>`<tr><td class="c">${i+1}</td><td>${f}, ferskfisk på is</td><td>Bergen Fiskesentral, Bryggen</td></tr>`).join('')}</tbody></table><p class="hw" style="margin-top:14px">Videre med nattoget fra Bergen. – K.</p>`;
  case 'liket':return `<p>Under presenningen ligger havnefogd Johansen på siden. Frakken er våt helt opp til brystet, og det henger tang i den. Bak det høyre øret har han et slag som ikke kommer av et fall.</p><p>Rundt det venstre håndleddet sitter et armbåndsur. Glasset er dugget innvendig, og det står vann under det.</p><div style="display:flex;justify-content:center;margin:10px 0">${dial(16,52,{wet:1,loose:1,size:210})}</div><p class="sub">Uret har stoppet. Den lille timeviseren har løsnet i slaget og ligger løs nede i glasset. Bare minuttviseren sitter fast.</p>`;
  case 'lommeur':return `<p>Et lommeur med avrevet kjede ligger midt på golvet, langt fra vannkanten. Glasset er knust.</p><div style="display:flex;justify-content:center;margin:10px 0">${dial(19,40,{crack:1,size:210,pocket:1})}</div><p>Du åpner baklokket. Uret er knusktørt innvendig, og det har stoppet. Noen har stilt det inn før det ble knust.</p>`;
- case 'tide':return `<p class="sub">Tidevannstabell for Henningsvær · lørdag 3. mars 1962 · spikret opp på stolpen ved slippen</p><table class="log"><thead><tr><th>Kl.</th><th></th><th>Høyde</th></tr></thead><tbody>${TIDE.map(([t,k,h])=>`<tr><td class="c">${t}</td><td>${k}</td><td class="c">${h.toFixed(1).replace('.',',')} m</td></tr>`).join('')}</tbody></table>${tideSvg()}<p class="hw" style="font-size:19px">Over 2,6 m står det vann inne på naustgolvet! – H.J.</p>`;
+ case 'tide':return `<p class="sub">Tidevannstabell for Henningsvær · lørdag 3. mars 1962 · spikret opp på stolpen ved slippen</p><table class="log"><thead><tr><th>Kl.</th><th>${bi('Tidevann','Tide')}</th><th>Høyde</th></tr></thead><tbody>${TIDE.map(([t,k,h])=>`<tr><td class="c">${t}</td><td>${k}</td><td class="c">${h.toFixed(1).replace('.',',')} m</td></tr>`).join('')}</tbody></table>${tideSvg()}<p class="hw" style="font-size:19px">Over 2,6 m står det vann inne på naustgolvet! – H.J.</p>`;
  case 'spor':return `<p>Våte fotspor går fra døra og inn mot presenningen.</p><p><b>To sett går inn.</b> Det ene er fra sjøstøvler i størrelse 41, samme som Johansen bruker. Det andre er større, omtrent 45, med et sikksakkmønster du ikke har sett på kaia.</p><p><b>Bare ett sett går ut</b>, og det er de store. De går fort, med lange skritt, ut mot snøen.</p><p class="sub">Sporene er tråkket i sagflis som har ligget tørt. Sagflisen nærmest slippen er gjennomvåt og har en tydelig vannkant.</p>`;
  case 'kirke':return `<p class="sub">Gamle-Kalle kommer inn døra med lua i hånda. Han har sett noe.</p><p class="ty">«Jeg sto og bøtte garn borte ved slippen hele ettermiddagen. Ingen gikk inn eller ut av naustet etter at fogden gikk inn, bortsett fra én: en høy kar i store støvler. Han kom ut og gikk fort mot bruket.»</p><p class="ty">«Like etterpå slo kirkeklokka fem. Det husker jeg, for da gikk jeg hjem og spiste.»</p>`;
  case 'notat':return `<p class="sub">En liten svart notatbok, falt ut av lomma. Blyant, kjappe linjer.</p><div class="nb"><div class="nbt">3/3<br>16.20 To mann bærer lang kasse fra Viks bruk bort mot ishuset. Tung.<br>16.30 Den ene kjenner jeg ikke. Høy, går ikke som en fisker.<br>16.40 Går ned i naustet for å se hvor de tok veien.<br>…</div></div><p class="sub" style="margin-top:10px">Resten av siden er våt og uleselig.</p>`;
@@ -1194,7 +1267,7 @@ function hintView(){if(S.part===LAST)return hearingHints();const p=S.part,h=S.hi
 const fresh=()=>({players:[],n:1,phase:'lobby',part:0,t0:0,tEnd:0,pen:0,hints:PARTS.map(()=>0),wrong:0,feed:[],l1:[],l2:[],l3:[0,0,0,0],l4:[0,0,0,0],bk:bk0(),bkm:0,ch:null,kurs:null,dist:null,su:Array(36).fill(0),ku:null,kc:'',mo:'',from:0,wheel:0,pad:'',notes:'',hit:null,trial:{Skrei:1,Sei:1,Lange:1,Brosme:1}});
 let S=fresh();
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const L={me:0,books:{},dial:0,sheet:null,intro:-1,seen:0,snd:0,scope:{},sound:store.get('skreiet-snd')!=='0',vol:.9,role:null,code:'',status:'',err:'',name:store.get('skreiet-name')||'',pid:store.get('skreiet-pid')||Math.random().toString(36).slice(2,10),skew:0,dragging:false,pending:false};
+const L={reading:store.get("skrei-reading")===true,me:0,books:{},dial:0,sheet:null,intro:-1,seen:0,snd:0,scope:{},sound:store.get('skreiet-snd')!=='0',vol:.9,role:null,code:'',status:'',err:'',name:store.get('skreiet-name')||'',pid:store.get('skreiet-pid')||Math.random().toString(36).slice(2,10),skew:0,dragging:false,pending:false};
 store.set('skreiet-pid',L.pid);
 // Old skreiet-max recorded visits, even from the freely selectable menu.
 const testMode=new URLSearchParams(location.search).get('test')==='1';
@@ -1616,7 +1689,7 @@ function harborPlan(){
 }
 
 function caseView(){const P=S.phase==='won'?PARTS.length:S.part,tb=L.ctab||0;
- const tabs=`<div class="cs-tt">${['Saken så langt','Personer','Kart',bi('Bevis','Evidence')].map((t,k)=>`<button data-a="ctab" data-v="${k}" class="${k===tb?'on':''}">${t}</button>`).join('')}</div>`;
+ const tabs=`<div class="cs-tt">${['Saken så langt','Personer','Kart',bi('Bevis','Evidence')].map((t,k)=>`<button data-a="ctab" aria-pressed="${k===tb}" data-v="${k}" class="${k===tb?'on':''}">${t}</button>`).join('')}</div>`;
  let h='';
  if(tb===3)h=P?archive10(Math.min(P,9)):'<div class="pcard">'+bi('Første spor arkiveres når havna er løst.','Your first record is filed after the harbour.')+'</div>';
  else if(tb===0){h=`<div class="cs-folder"><h3>SAK 62/03 · SEKSJON NORD <span class="cs-stamp">FORTROLIG</span></h3>${CASEN.map((c,k)=>k>P||(k===LAST&&k<P&&!c[0])?'':`<div class="cs-del">DEL ${k+1} · ${PARTS[k].toUpperCase()}</div><p class="cs-ty${k===P?' cur':''}">${k<P?c[0]:'Pågår: '+c[1]}</p>`).join('')}</div>`}
@@ -1634,16 +1707,33 @@ function render(){
  const oldStep=game.querySelector('.fBoard[data-stage]')?.dataset.stage;
  const zoomed=[...game.querySelectorAll('.lens')].map(l=>l.classList.contains('big')?[l.scrollLeft,l.scrollTop]:null);
  const openFiles=[...game.querySelectorAll('.fBoard details')].map(d=>d.open);
- const sb0=game.querySelector('.sb'),keep=sb0?{id:L.sheet,y:sb0.scrollTop}:null,tt0=game.querySelector('.tt'),ttx=tt0?tt0.scrollLeft:0;
+ const sb0=game.querySelector('.sb'),keep=sb0?{id:sb0.dataset.view,y:sb0.scrollTop}:null,tt0=game.querySelector('.tt'),ttx=tt0?tt0.scrollLeft:0;
  renderInner();
  if(mf){const el=$(mf.id);if(el){if(document.activeElement!==el){el.value=mf.v;el.focus({preventScroll:true});try{el.setSelectionRange(mf.s,mf.e)}catch(e){}}fillMx()}}
  const sb1=game.querySelector('.sb'),newStep=game.querySelector('.fBoard[data-stage]')?.dataset.stage;
- if(sb1&&keep&&keep.id===L.sheet&&oldStep===newStep){
+ if(sb1&&L.reading){
+  for(const table of sb1.querySelectorAll('table.log')){
+   const headers=Array.from(table.querySelectorAll('thead th'),th=>th.textContent.trim());
+   if(!headers.length){table.classList.add('noStack');continue}
+   for(const row of table.querySelectorAll('tbody tr')){
+    Array.from(row.cells).forEach((cell,i)=>cell.dataset.column=headers[i]||'')
+   }
+  }
+ }
+ const samePage=sb1&&keep&&keep.id===sb1.dataset.view&&oldStep===newStep;
+ if(samePage){
   game.querySelectorAll('.lens').forEach((l,i)=>{if(zoomed[i]){
    const b=l.previousElementSibling;l.classList.add('big');b.textContent=bi('Vis hele','Fit');b.setAttribute('aria-pressed','true');[l.scrollLeft,l.scrollTop]=zoomed[i]
   }});
   game.querySelectorAll('.fBoard details').forEach((d,i)=>d.open=!!openFiles[i]);sb1.scrollTop=keep.y
- }hsRestore();const tt1=game.querySelector('.tt');if(tt1)tt1.scrollLeft=ttx;
+ }hsRestore();const tt1=game.querySelector('.tt');if(tt1){
+  tt1.scrollLeft=ttx;
+  const active=tt1.querySelector('[aria-current=true]');
+  if(!samePage&&active){
+   const area=tt1.getBoundingClientRect(),tab=active.getBoundingClientRect();
+   if(tab.left<area.left||tab.right>area.right)tt1.scrollLeft+=tab.left-area.left+(tab.width-area.width)/2
+  }
+ }
  const nb=$('notes');if(nb){if(nv){nb.value=nv.v;nb.focus();try{nb.setSelectionRange(nv.s,nv.e)}catch(e){}}nb.oninput=e=>{const v=e.target.value;if(L.role==='solo'){S.notes=v.slice(0,4000);saveSolo();return}if(L.role==='host'&&!L.takeover){apply({t:'notes',v},L.me);broadcast();return}dispatch({t:'notes',v})}}
  const q=$('qr');if(q&&window.QRCode){q.innerHTML='';try{new QRCode(q,{text:joinUrl(),width:148,height:148,colorDark:'#0b1124',colorLight:'#ffffff'})}catch(e){}}
 }
@@ -1687,7 +1777,7 @@ function renderInner(){
  let sheet='';const sh=L.sheet;const prevSheet=!!game.querySelector('.sheet');const prevToast=(game.querySelector('.toast')||{}).textContent||'';
  if(sh&&!done){const it=ITEMS[S.part].find(x=>x.id===sh);if(!it&&sh[0]!=='@')L.sheet=null;else{const t=sh==='@lock'?LOCKS[S.part].t:sh==='@hint'?'Hint · '+PARTS[S.part]:sh==='@pad'?'Notatblokk':sh==='@case'?'Saksmappa':it.t;
  const tabs=[{id:'@lock',t:S.part===LAST?'Anklagen':'Låsen'},...myItems(i).map(x=>({id:x.id,t:x.t})),{id:'@case',t:'Saksmappa'},{id:'@pad',t:'Notatblokk'},{id:'@hint',t:'Hint'}];
- sheet=`<div class="sheet th-${THEME[S.part]||'natt'}${prevSheet?' still':''}" role="dialog" aria-label="${t}"><div class="sh"><h2>${t}</h2>${viewers(sh).length?`<span class="vwho">${viewers(sh).map(j=>`<span class="vd" style="background:${PC[j]}">${j+1}</span>`).join('')} ser også</span>`:''}<button data-a="close" aria-label="Lukk">×</button></div><nav class="tt">${tabs.map(x=>`<button data-a="tab" data-id="${x.id}" aria-current="${x.id===sh}">${x.t}${vDots(x.id)}</button>`).join('')}</nav><div class="sb">${sheetBody(sh)}</div></div>`}}
+ sheet=`<div class="sheet th-${THEME[S.part]||'natt'}${prevSheet?' still':''}" role="dialog" aria-label="${t}"><div class="sh"><h2>${t}</h2>${viewers(sh).length?`<span class="vwho">${viewers(sh).map(j=>`<span class="vd" style="background:${PC[j]}">${j+1}</span>`).join('')} ser også</span>`:''}<button class="typeSize" data-a="readSize" aria-pressed="${!!L.reading}" aria-label="${bi('Større og tydeligere skrift','Larger, clearer text')}">Aa</button><button data-a="close" aria-label="Lukk">×</button></div><nav class="tt">${tabs.map(x=>`<button data-a="tab" data-id="${x.id}" aria-current="${x.id===sh}">${x.t}${vDots(x.id)}</button>`).join('')}</nav><div class="sb${L.reading?' readable':''}" data-view="${sh==='@case'?sh+L.ctab:sh}">${sheetBody(sh)}</div></div>`}}
  let story='';
  if(done&&L.intro<PARTS.length)story=afterCase();else if(!done&&L.intro<S.part)story=storyHtml(S.part);
  const oldSheet=game.querySelector('.sheet'),keepSheet=sheet&&oldSheet&&oldSheet._html===sheet?oldSheet:null;
@@ -1809,6 +1899,10 @@ game.addEventListener('click',e=>{
  if(a==='lock'){L.sheet='@lock';render();return}
  if(a==='pad'){L.sheet='@pad';render();return}
  if(a==='case'){L.sheet='@case';render();return}
+ if(a==='readSize'){
+  L.reading=!L.reading;store.set('skrei-reading',L.reading);render();
+  game.querySelector('.typeSize')?.focus({preventScroll:true});return
+ }
  if(a==='ctab'){L.ctab=+b.dataset.v;render();return}
  if(a==='hints'){L.sheet='@hint';render();return}
  if(a==='lei'){dispatch({t:'lei',v:+b.dataset.v});return}
