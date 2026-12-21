@@ -699,7 +699,7 @@ window.SKREI_EN = {
  "Lyskasteren til «Havørn» treffer dere i østløpet. Kalle snur. Minus 1 minutt.": "Havørn spots you in the east channel. Kalle turns back. One minute lost.",
  "Over Dovrefjell setter toget seg fast i snøen. Stasjonsmesteren får sendt en kort beskjed til Oslo før linja brytes. Ved daggry kommer snøplogen. Sjefen for Seksjon Nord stiger ned på perrongen.": "A snowdrift stops the train on Dovrefjell. The stationmaster gets a short message through to Oslo before the line goes dead. At dawn the snowplough arrives. The head of Section North steps onto the platform.",
  "Kalles avskrift av lys C": "Kalle’s transcript of light C",
- "Hver gruppe er én bokstav. Skråstreken skiller ordene.": "Each group is a letter. The slash separates words.",
+ "Hver rute er én bokstav. Hver rad er ett ord. Den gule ruten følger blinkene fra lys C.": "Each box is one letter. Each row is one word. The yellow box follows the flashes from light C.",
  "Kalle legger en skjelvende hånd på sjøkartet og peker på Bodø. Finn posisjonen deres, og bruk seilingsboka til å velge kurs og avstand.": "Kalle lays a trembling hand on the chart and points to Bodø. Find your position, then use the sailing directions to set your course and distance.",
  "Funnet under presenningen. De to urene viser ulike tider.": "Found under the tarp. The two watches disagree.",
  "Sendte oss navnene på fyrene vi skulle peile.": "Sent us the names of the lights to take bearings on.",

@@ -560,6 +560,12 @@ svg.drawn{filter:brightness(.62) saturate(.65) contrast(1.05)}
 @media(prefers-reduced-motion:reduce){.scene .watchLight,.scene .drift,.scene .flk{animation:none}}
 .lightTimer{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:6px;font-variant-numeric:tabular-nums}
 .lightTimer button{min-height:44px;padding:6px 12px;border-radius:7px;background:#233451;color:#fff;border:0;cursor:pointer}
+#sgd{display:grid;gap:8px;margin-top:6px}
+#sgd .signalWord{display:flex;justify-content:center;gap:6px}
+#sgd .signalLetter{flex:0 0 calc((100% - 18px)/4);min-height:36px;display:flex;align-items:center;justify-content:center;gap:3px;border:1px solid #ac9a76;border-radius:4px;background:#fff9e9}
+#sgd .signalNow{border-color:#805916;box-shadow:inset 0 0 0 1px #805916;background:#ffdc8b}
+.sb.readable #sgd .md{width:8px;height:8px}
+.sb.readable #sgd .mh{width:18px;height:6px}
 @media(prefers-reduced-motion:no-preference){.trace{stroke-dasharray:1;animation:drawRay .52s ease-out}@keyframes drawRay{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
 </style>
 </head>
@@ -852,17 +858,39 @@ const radioView=()=>{const me=L.me,wr=S.wr||{},alone=onCount()<=1;
 /* part 6, Skjærgården: four lights in the dark, one of them signals in morse */
 const SIG='VOKT SØR';
 
-// Morse timing in units of one dot. Use the same source as the transcript.
-const lightPattern=SIG.split(' ').map(word=>[...word].map(c=>[...MORSE[c]].map(m=>m==='·'?'1':'111').join('0')).join('000')).join('0000000')+'0000000';
-function lightOn(k,t){if(k===2)return lightPattern[Math.floor(t/.22)%lightPattern.length]==='1';if(k===0){const u=t%10;return u<.5||(u>1.2&&u<1.7)||(u>2.4&&u<2.9)}if(k===1)return t%8>1.4;return true}
+// One frame per dot. A letter stays highlighted during its internal pauses.
+const signalWords=SIG.split(' ').map(word=>[...word].map(c=>MORSE[c]));
+const lightCycle=[];
+for(const [w,word] of signalWords.entries()){
+ for(const [i,code] of word.entries()){
+  const pulse=[...code].map(m=>m==='·'?'1':'111').join('0');
+  for(const bit of pulse)lightCycle.push({on:bit==='1',letter:w+'-'+i});
+  lightCycle.push(...Array(i===word.length-1?7:3).fill(null));
+ }
+}
+const signalAt=t=>lightCycle[Math.floor(t/.22)%lightCycle.length];
+function lightOn(k,t){if(k===2)return signalAt(t)?.on??false;if(k===0){const u=t%10;return u<.5||(u>1.2&&u<1.7)||(u>2.4&&u<2.9)}if(k===1)return t%8>1.4;return true}
 const LP=[[50,60,'A'],[267,68,'B'],[160,85,'C'],[330,84,'D']];
 function lysSvg(){return `<svg id="lys" viewBox="0 0 360 240" style="width:100%;display:block;border-radius:12px;background:#050a16"><image href="img/utsikt6.jpg" width="360" height="240"/><defs><radialGradient id="glow"><stop offset="0" stop-color="#fff8e0"/><stop offset=".35" stop-color="#ffe7a8" stop-opacity=".7"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient></defs>${LP.map(([x,y,l],k)=>`<g class="lyp" data-k="${k}" transform="translate(${x} ${y})"><circle r="13" fill="url(#glow)"/><circle r="2.2" fill="#fffbe8"/></g><text x="${x}" y="${y-12}" text-anchor="middle" font-size="11" font-family="Oswald" fill="#c9d3ec" stroke="#050a16" stroke-width="2.5" paint-order="stroke">${l}</text>`).join('')}</svg>`}
-function sigHtml(){return SIG.split(' ').map(w=>[...w].map(c=>`<span class="mxr">${MORSE[c]}</span>`).join('')).join('<span class="mxsep">/</span>')}
+function sigHtml(){
+ return signalWords.map((word,w)=>
+  `<div class="signalWord" role="group" aria-label="${bi('Ord','Word')} ${w+1}">${word.map((code,i)=>{
+   const label=[...code].map(c=>c==='·'?bi('prikk','dot'):bi('strek','dash')).join(', ');
+   return `<span class="signalLetter" id="signal-${w}-${i}" role="img" aria-label="${label}">${mSig(code)}</span>`;
+  }).join('')}</div>`
+ ).join('');
+}
 let lysRaf=0;function lysTick(){const el=$('lys');if(!el){lysRaf=0;L.lysT=null;return}if(!L.lysT)L.lysT=performance.now();const t=(performance.now()-L.lysT)/1000;
  const timer=$('seconds'),stamp=t.toFixed(1);
  if(timer&&timer.textContent!==stamp)timer.textContent=stamp;
  el.querySelectorAll('.lyp').forEach(g=>{const k=+g.dataset.k,on=lightOn(k,t);g.style.opacity=on?1:.04;if(k===3)g.setAttribute('transform',`translate(${330+13*Math.sin(t/4)} 84)`)});
 
+ const letter=signalAt(t)?.letter;
+ if(el.currentLetter!==letter){
+  if(el.currentLetter)$('signal-'+el.currentLetter)?.classList.remove('signalNow');
+  if(letter)$('signal-'+letter)?.classList.add('signalNow');
+  el.currentLetter=letter;
+ }
  lysRaf=requestAnimationFrame(lysTick)}
 
 /* harbour board: Lyra (k=0) slides along its length and turns inside a free 2x2; BFS: Molo 28 moves, Vest 22, Øst 16 */
@@ -1225,7 +1253,7 @@ function view(id){
  case 'kart5':return `<p class="sub">Utsnitt av havnekartet · dybder ved laveste fjære</p>${magnify(harborPlan())}<p class="sub">Dybdene gjelder ved laveste fjære. Ved flo er det opptil 3 meter mer.</p><p class="ty">Målt dybde i vestløpet kl. 21.50 er 1,2 meter. Vannet synker fortsatt.</p>`;
  case 'kalle':return `<p>Gamle-Kalle står bøyd over motoren og banner lavt.</p><p class="ty">«Lyra stikker 1,6 meter, og hun er tung med oss og lasten om bord. Klokka er ti på ti. Om litt over en time er det fjære, og da står det nesten ikke vann noe sted.»</p><p class="ty">«Styr dere. Jeg holder motoren i gang. Og hør ikke for mye på radioen.»</p>`;
  case 'radio':return `<p class="sub">Den gamle radioen knitrer. Noen snakker på kanalen fiskerne bruker.</p><p class="ty">«Havørn til land, over. Vi ligger i mololøpet med lyskasteren på. De slipper ikke forbi her. Over.»</p><p class="ty">«Land til Havørn. Oppfattet. Vi har folk på kaia.»</p>`;
- case 'lys6':return `<p class="sub">Kalle har slukket alle lys om bord. Dere stirrer ut i mørket. Lysene er merket A til D, så dere kan snakke om dem. Se på dem en stund.</p>${lysSvg()}<div class="lightTimer"><span>${bi('Tid','Time')} <b id="seconds">0.0</b> s</span><button data-a="observe">${bi('Se fra start','Replay lights')}</button></div><p style="font:600 15px Oswald;margin:12px 0 4px">Kalles avskrift av lys C</p><div class="mxd" id="sgd">${sigHtml()}</div><p class="sub" style="margin-top:8px">Hver gruppe er én bokstav. Skråstreken skiller ordene.</p>${lang==='en'?'<p class="sub">Norwegian signal terms · NORD = north, SØR = south, MIDT = middle, VOKT = guard, FRI = clear.</p>':''}`;
+ case 'lys6':return `<p class="sub">Kalle har slukket alle lys om bord. Dere stirrer ut i mørket. Lysene er merket A til D, så dere kan snakke om dem. Se på dem en stund.</p>${lysSvg()}<div class="lightTimer"><span>${bi('Tid','Time')} <b id="seconds">0.0</b> s</span><button data-a="observe">${bi('Se fra start','Replay lights')}</button></div><p style="font:600 15px Oswald;margin:12px 0 4px">Kalles avskrift av lys C</p><div id="sgd">${sigHtml()}</div><p class="sub" style="margin-top:8px">Hver rute er én bokstav. Hver rad er ett ord. Den gule ruten følger blinkene fra lys C.</p>${lang==='en'?'<p class="sub">Norwegian signal terms · NORD = north, SØR = south, MIDT = middle, VOKT = guard, FRI = clear.</p>':''}`;
  case 'fyrliste':return `<p class="sub">Fyrliste for Lofoten, 1961. Alle lysene er hvite. Fyrene kjennes igjen på hvordan de blinker.</p><table class="log"><thead><tr><th>Fyr</th><th>Kjennetegn</th></tr></thead><tbody>${[['Gåsvær','Ett blink hvert 5. sekund'],['Flatøy','Tre raske blink, så mørkt. Gjentas hvert 10. sekund'],['Kvalvika','Lyser, men slukker kort én gang hvert 8. sekund'],['Hellandsund','Like lenge lys som mørke, 2 sekunder av hvert']].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>`;
  case 'leier':return `<p class="sub">Kalles eget kart over leiene gjennom skjærene, tegnet med blyant på baksiden av en sjøkartbit.</p>${magnify(`<svg viewBox="0 0 320 210" style="width:100%;display:block;border-radius:8px;background:#e9e2cc"><defs><pattern id="plot" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#38838c" opacity=".35"/></pattern></defs><rect width="320" height="210" fill="url(#plot)"/><g fill="#bdaa81"  stroke="#80694a" stroke-width=".9" opacity=".85"><path d="M0 12l23 -3 6 8 -8 5 -4 20 -9 -2L0 47Z M158 4l20 12 -7 7 4 6 -12 8 -4 -9 -13 -4Z M290 126l12 -5 7 7 11 -3v40l-18 -3 -4 -8 4 -12Z M6 105l12 3 2 6 7 2 -6 6 -9 -4 -8 3Z"/><path d="M20 30q30-12 50 4t20 26-30 8-40-14z"/><path d="M120 90q24-14 46 0t10 26-36 6-20-32z"/><path d="M220 40q30-8 46 8t0 30-40 0-6-38z"/><path d="M230 140q30-10 48 6t-6 26-40-2-2-30z"/><path d="M40 140q24-8 40 8t-8 26-34-6 2-28z"/></g><g fill="none" stroke="#24406b" stroke-width="2" stroke-dasharray="6 4"><path d="M160 205 C150 160 110 110 90 60"/><path d="M160 205 C175 150 190 110 205 70"/><path d="M160 205 C190 175 220 140 255 115"/></g><g font-family="Caveat,cursive" font-size="17" fill="#23306b"><text x="52" y="132">Nordleia</text><text x="176" y="117">Midtleia</text><text x="222" y="194">Sørleia</text></g><g font-family="Inter" font-size="12" fill="#3a2f22"><circle cx="90" cy="48" r="4" fill="#c9a86a"/><text x="98" y="46">Gåsvær</text><circle cx="205" cy="58" r="4" fill="#c9a86a"/><text x="212" y="54">Flatøy</text><circle cx="268" cy="104" r="4" fill="#c9a86a"/><text x="302" text-anchor="end" y="90">Kvalvika</text></g><text x="122" y="200" font-family="Inter" font-size="12" fill="#3a2f22">Lyra</text></svg>`)}<p class="hw" style="font-size:19px;margin-top:8px">Hver lei har sitt fyr ved innløpet. Styr etter det. – K.</p>`;
  case 'kalle6b':return `<p>Kalle står ved rorkulten med lua trukket ned. Han snakker lavt, som om «Havørn» kunne høre ham.</p><p class="ty">«Vi finner bare inn i en lei der vi ser fyret ved innløpet. Uten fyr går vi rett på et skjær.»</p><p class="ty">«Et fyr står stille. Et lys som flytter seg, er en båt. Og et lys som blinker uten system, er noen som snakker.»</p>`;

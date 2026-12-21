@@ -202,8 +202,19 @@ console.log('PASS · simulert vert og gjest på ulike språk, låst start, felle
  assert.equal(g.savedSolo().game.notes,'Behold meg');
  win.confirm=()=>true;g.solo();assert.equal(g.savedSolo().game.notes,'');
  for(const [hours,height] of [[4+21/60,2.8],[10.6,.7],[16+49/60,3],[23+2/60,.5]])assert.ok(Math.abs(g.tideHeight(hours)-height)<.001);
- assert.equal(g.lightOn(2,0),true);assert.equal(g.lightOn(2,.25),false);
  assert.equal(g.lightOn(3,.25),true);
+}
+{
+ const g=load(new Map(),'?test=1').api;g.L.selected=5;g.solo();
+ // VOKT SØR, read independently from the seven groups printed by Kalle.
+ const expected=[['...-','---','-.-','-'],['...','---.','.-.']];
+ const words=[...g.sheetBody('lys6').matchAll(/class="signalWord"[^>]*>(.*?)<\/div>/g)];
+ const printed=words.map(w=>[...w[1].matchAll(/class="signalLetter"[^>]*>(.*?)<\/span>/g)]
+  .map(l=>[...l[1].matchAll(/class="m([dh])"/g)].map(m=>m[1]==='d'?'.':'-').join('')));
+ assert.deepEqual(printed,expected);
+ const cycle=expected.map(w=>w.map(l=>[...l].map(c=>c==='.'?'1':'111').join('0')).join('000')).join('0000000')+'0000000';
+ for(let i=0;i<cycle.length*2;i++)assert.equal(g.lightOn(2,(i+.5)*.22),cycle[i%cycle.length]==='1','Lys C, tidsenhet '+i);
+ console.log('PASS · lys C, alle sju bokstaver, tegnpauser og ordskille i to runder');
 }
 {
  const {h,c,b,y}=pair(memory);h.dispatch({t:'start',from:9});

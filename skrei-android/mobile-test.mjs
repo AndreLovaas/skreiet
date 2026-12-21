@@ -117,6 +117,18 @@ try{
      const panel=document.querySelector('.sb');
      if(panel.classList.contains('readable')!==large)throw Error('Reading mode '+id);
      if(large&&panel.querySelector('.log thead')&&!panel.querySelector('td[data-column]'))throw Error('Missing headings '+id);
+     if(id==='lys6'){
+      const rows=[...panel.querySelectorAll('#sgd .signalWord')];
+      if(rows.map(row=>row.children.length).join()!=='4,3')throw Error('Missing Morse groups');
+      for(const row of rows){
+       let right=row.getBoundingClientRect().left-6;
+       for(const letter of row.children){
+        const r=letter.getBoundingClientRect();
+        if(r.left<right+5||r.right>innerWidth||letter.scrollWidth>letter.clientWidth+1)throw Error('Morse spacing at '+innerWidth);
+        right=r.right;
+       }
+      }
+     }
     for(const card of panel.querySelectorAll('.pp,.nb,.luggage,.flight,.mill,.sleeper,.imprints,.vside')){
      if(card.clientWidth&&card.scrollWidth>card.clientWidth+2)throw Error('Overflow '+id+' '+card.className+' at '+innerWidth+'px '+card.scrollWidth+' vs '+card.clientWidth);
     }
@@ -156,7 +168,11 @@ try{
   if(part===5){
    await page.locator('.inv [data-id=lys6]').tap();
    await tap('observe');
-   await page.waitForFunction(()=>Number(document.querySelector('#seconds')?.textContent)>=0.2);
+   await page.locator('#signal-0-0.signalNow').waitFor();
+   await page.locator('#signal-0-1.signalNow').waitFor();
+   await tap('observe');
+   await page.waitForFunction(()=>document.querySelector('#signal-0-0.signalNow')&&Number(document.querySelector('#seconds').textContent)<1);
+   assert.equal(await page.locator('#sgd .signalNow').count(),1);
    await tap('close');
   }
   if(part===6){
