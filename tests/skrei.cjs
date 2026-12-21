@@ -207,6 +207,38 @@ console.log('PASS · simulert vert og gjest på ulike språk, låst start, felle
 console.log('PASS · omstart, tidevann, morseblink, vertsskifte, notater, retting og bursummer');
 
 {
+ const mem=new Map(),g=load(mem,'?test=1').api;
+ g.L.selected=1;g.solo();
+ const space={t:'pd',v:' '},back={t:'pd',v:'bs'};
+ const spaces=(game,id)=>game.sheetBody(id).match(/class="padSpace"/g)?.length||0;
+ g.dispatch(space);assert.equal(g.state.pad,'');
+ for(const x of [28,26,24,23,27])g.dispatch({t:'wl',x});
+ g.dispatch(space);g.dispatch(space);
+ assert.equal(g.state.pad,'ÅÆYXØ ');
+ assert.equal(spaces(g,'hjul'),1,'Vis mellomrom straks det trykkes');
+ for(const x of [28,2,27,25,1])g.dispatch({t:'wl',x});
+ assert.equal(g.state.pad,'ÅÆYXØ ÅCØZB');
+ for(const id of ['hjul','kodebrev','@pad']){
+  assert.equal(spaces(g,id),1);
+  assert.match(g.sheetBody(id),/data-i="6" aria-label="6 · Å"/);
+ }
+ g.dispatch({t:'correct',i:6,old:'Å',v:'A'});
+ g.leave();
+ const resumed=load(mem,'?test=1').api;resumed.resumeSolo();
+ assert.equal(resumed.state.pad,'ÅÆYXØ ACØZB');
+ assert.equal(spaces(resumed,'hjul'),1);
+ resumed.dispatch({t:'pd',v:'clr'});assert.equal(spaces(resumed,'hjul'),0);
+ const {h,c}=pair(new Map(),'?test=1');h.dispatch({t:'start',from:1});
+ h.dispatch({t:'wl',x:0});c.dispatch(space);
+ for(const player of [h,c])assert.equal(spaces(player,'@pad'),1);
+ h.dispatch(back);
+ for(const player of [h,c]){
+  assert.equal(player.state.pad,'A');assert.equal(spaces(player,'@pad'),0);
+ }
+ console.log('PASS · synlig mellomrom på kodehjulet, i kodebrevet og i notatblokka, lagring og lagspill');
+}
+
+{
  const mem=new Map();
  const normal=load(mem).api;normal.solo();normal.dispatch({t:'notes',v:'Original'});normal.leave();
  const saved=mem.get('skrei-solo-v2');

@@ -179,6 +179,8 @@ table.log{border-collapse:collapse;width:100%;font-size:13px}
 .tt button[aria-current=true]{background:#1d2a52;color:#fff;border-color:#1d2a52}
 .pad{background:#fffdf4;border:1px solid #d8ccb4;border-radius:12px;padding:10px 12px;margin-top:6px}
 .pt2{font:19px/1.6 'Special Elite',monospace;letter-spacing:.08em;min-height:32px;overflow-wrap:anywhere;color:#1d2a52}
+.padSpace{display:flex;flex:0 0 24px;min-height:44px;align-items:center;justify-content:center;white-space:normal}
+.padSpace::after{content:"";width:18px;height:7px;border:2px solid #775728;border-top:0;border-radius:0 0 3px 3px}
 textarea{width:100%;font:16px/1.4 Inter;border:1px solid #c9bb9f;border-radius:10px;padding:10px;background:#fffdf4;color:#2a2219}
 .wheel{display:block;width:100%;max-width:330px;margin:0 auto;touch-action:none;cursor:grab}
 .tkey{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0 4px}.tkey button{grid-column:span 2;height:44px;border-radius:12px;border:1px solid #c9bb9f;background:#fffaf0;cursor:pointer;font:500 14px Inter;color:#2a2219;white-space:nowrap;padding:0 4px}.tkey button:nth-child(-n+2){grid-column:span 3;height:56px;font:700 30px Inter}
@@ -1267,7 +1269,9 @@ function owns(id){const k=ITEMS[S.part].findIndex(x=>x.id===id);return k>=0&&own
 const padMini=()=>`<p style="font:600 15px Oswald;margin:0 0 4px">Fra kodehjulet</p>${padBox(true)}<div style="height:12px"></div>`;
 function editLetters(t){
  let n=0;
- return '<span class="chips large" translate="no">'+[...t].map((c,i)=>c===' '?' ':`<button data-a="editLetter" data-i="${i}" aria-label="${++n} · ${esc(c)}">${esc(c)}</button>`).join('')+'</span>';
+ // Whitespace alone disappears between flex items. Keep a visible, non-editable separator.
+ const space='<span class="padSpace" role="img" aria-label="Mellomrom"> </span>';
+ return '<span class="chips large" translate="no">'+[...t].map((c,i)=>c===' '?space:`<button data-a="editLetter" data-i="${i}" aria-label="${++n} · ${esc(c)}">${esc(c)}</button>`).join('')+'</span>';
 }
 function padBox(ctl){const t=S.pad||'';return `<div class="pad">${decodedWords(t)}<div class="pt2">${t?`<span translate="no" style="white-space:pre-wrap">${ctl?editLetters(t):esc(t)}</span>`:'<span class="sub">Tom. Bokstaver du trykker på hjulet havner her, hos alle.</span>'}</div>${ctl?`<div class="wb"><button data-a="pd" data-v=" ">Mellomrom</button><button data-a="pd" data-v="bs" aria-label="Slett siste bokstav">⌫</button><button data-a="pd" data-v="clr">Tøm</button></div>`:''}</div>`}
 function wheelSvg(){const cx=150,cy=150;let s=`<circle cx="${cx}" cy="${cy}" r="146" fill="#f6efe0" stroke="#5a4a32" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="112" fill="none" stroke="#7a6a50"/>`;
