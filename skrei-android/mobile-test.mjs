@@ -104,6 +104,19 @@ try{
     headings.push(document.querySelector('.sheet h2').textContent);
     document.querySelector('[data-a="close"]').click();
    }
+   document.querySelector('.inv [data-a=case]').click();
+   document.querySelector('.cs-tt [data-v="1"]').click();
+   for(const large of [false,true]){
+    if(large)document.querySelector('.typeSize').click();
+    const faces=document.querySelectorAll('.cs-card .fFace');
+    if(!faces.length)throw Error('Missing case portraits');
+    for(const face of faces){
+     if(!face.offsetWidth||face.offsetWidth!==face.offsetHeight)throw Error('Stretched portrait '+face.nextElementSibling.querySelector('h4').textContent+' at '+innerWidth);
+    }
+   }
+   document.querySelector('.typeSize').click();
+   document.querySelector('.cs-tt [data-v="0"]').click();
+   document.querySelector('[data-a="close"]').click();
    return headings;
   });
   if(lang==='en')assert.equal(result[0],titles[part]);
