@@ -60,8 +60,10 @@ try{
     const story=document.querySelector('.story[data-tw]');
     if(!story)break;
     if(story.dataset.tw==='s'+part){
-     const badge=story.querySelector('.difficulty');
-     if(!badge?.textContent.includes(lang==='en'?'Difficulty':'Vanskelighetsgrad')||!/[1-5]\/5/.test(badge.textContent)||badge.getBoundingClientRect().bottom>story.querySelector('.stx').getBoundingClientRect().bottom)throw Error('Missing difficulty '+part);
+     const badge=story.querySelector('.stx > .k .difficulty');
+     const level=[2,3,3,2,4,3,4,5,2,4][part];
+     const expected=(lang==='en'?'Difficulty ':'Vanskelighet ')+'●'.repeat(level)+'○'.repeat(5-level);
+     if(badge?.textContent!==expected||badge.getBoundingClientRect().right>story.querySelector('.stx').getBoundingClientRect().right+1||badge.getBoundingClientRect().bottom>story.querySelector('h1').getBoundingClientRect().top+1)throw Error('Missing or misplaced difficulty '+part);
      count++;
     }
     const content=story.querySelector('.stx'),skip=story.querySelector('.skip');
