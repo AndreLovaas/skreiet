@@ -250,6 +250,22 @@ try{
     if(part===2)assert.deepEqual(await page.locator('.weights button').allTextContents(),['1 · 4','2 · 5','3 · 6','4 · 2']);
    }
    await page.setViewportSize({width:360,height:640});
+   if(part===6){
+    const submit=page.locator('button[data-helm]');
+    assert.ok(await submit.isDisabled());
+    await page.locator('[data-a=dist][data-v="21"]').tap();
+    await page.locator('[data-a=sender][data-v="1"]').tap();
+    assert.match(await submit.textContent(),/2 · 060° · 21 nm/);
+    await submit.tap();
+    assert.ok(await submit.isDisabled());
+    assert.ok(await page.locator('.helmFeedback[role=alert]').isVisible());
+    await page.locator('[data-a=sender][data-v="0"]').tap();
+    assert.match(await submit.textContent(),/1 · 060° · 21 nm/);
+    await submit.tap();
+    await page.waitForFunction(()=>document.querySelector('.pt b')?.textContent.includes('8 ·'));
+    await page.goto('http://localhost/index.html?test=1');
+    continue;
+   }
    await tap('close');
   }
   if(part===9){

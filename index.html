@@ -554,6 +554,12 @@ svg.drawn{filter:brightness(.62) saturate(.65) contrast(1.05)}
 .sb .suKeys .erase{max-width:none;flex-basis:100%;height:44px}
 .sb .trainCode{display:flex;justify-content:center;gap:6px;padding:10px;background:linear-gradient(#3c3022,#775534);border-radius:6px;box-shadow:inset 0 2px 6px #191310}
 .trainCode b{font:500 30px/1.45 Oswald,serif;display:block;background:linear-gradient(#7e7969,#fffbe7 40%,#e4ddc2 72%,#908469);min-width:18%;text-align:center;border-radius:3px;color:#231d14}
+.helmAnswer{border-top:1px solid #ac9970;padding-top:12px;margin-top:14px}
+.helmAnswer .chips button{flex:1}
+.helmAnswer .go{margin-top:12px;padding:10px;line-height:1.4}
+.helmAnswer .go span{display:block;font-size:15px;font-weight:500}
+.helmAnswer .go:disabled{opacity:1;background:#58534c;color:#fff8e8}
+.helmAnswer .helmFeedback{margin:10px 0 0;padding:8px 10px;background:#fff6dc;border-left:4px solid #943d24;color:#49271b}
 .plotRows{margin:12px 0 6px;display:grid;gap:8px}
 .plotRows label{display:flex;align-items:center;gap:6px;justify-content:space-between;font-weight:600}
 .plotRows select{background:#fff9e9;color:#2a2219;border:1px solid #ad9873;padding:6px;border-radius:6px;font:500 16px Inter,sans-serif;min-height:44px;max-width:52%}
@@ -802,6 +808,39 @@ function rememberBoat(k){
  const moves=S.bkUndo??=[];
  moves.push([k,S.bk[k].slice()]);
  if(moves.length>80)moves.shift()
+}
+// Only check the exact message, course and distance shown on the submitting phone.
+function helmKey(){
+ return [0,1].includes(S.sender)&&Number.isInteger(S.kurs)&&S.dist>0?[S.sender,S.kurs,S.dist].join('/'):'';
+}
+function helmAnswer(){
+ const key=helmKey();
+ const summary=[
+  S.sender==null?bi('Velg melding','Choose message'):bi('Melding ','Message ')+(S.sender+1),
+  S.kurs==null?bi('Velg kurs','Choose course'):String(S.kurs).padStart(3,'0')+'°',
+  S.dist?S.dist+' nm':bi('Velg avstand','Choose distance')
+ ].join(' · ');
+ const help=S.helmError?
+  `<p class="helmFeedback" role="alert">${S.players.length>1?'<b translate="no">'+esc(nm(S.helmError.by))+'</b> '+bi('sendte inn svaret. ','submitted the answer. '):''}${tr(S.helmError.message)}</p>`:
+  S.helmChanged?`<p class="helmFeedback" role="status">${bi('Laget endret svaret. Sjekk valgene og prøv igjen. Ingen tid er trukket.','The team changed the answer. Check the selections and try again. No time lost.')}</p>`:'';
+ return `<section class="helmAnswer">
+  <p style="font:600 16px Oswald">${lang==='en'?'Which message came from Ingrid?':'Hvilken melding er fra Ingrid?'}</p><div class="chips">${[0,1].map(v=>`<button data-a="sender" data-v="${v}" aria-pressed="${S.sender===v}">Melding ${v+1}</button>`).join('')}</div>
+  ${S.players.length>1?'<p class="sub" style="margin-top:6px">'+bi('Hele laget deler melding, kurs og avstand.','Message, course and distance are shared by the team.')+'</p>':''}
+  ${help}
+  <button class="go" data-a="try" data-helm="${key}" ${key&&!S.helmError?'':'disabled'}>${S.helmError?bi('Endre svaret for å prøve igjen','Change the answer to try again'):bi('Sett kurs mot Bodø','Set course for Bodø')}<span>${summary}</span></button>
+  </section>`;
+}
+function tryHelm(a,by,say){
+ const key=helmKey();
+ if(!key||S.helmError)return;
+ if(a.helm!=null&&a.helm!==key){S.helmChanged=true;return}
+ S.helmChanged=false;
+ if(S.sender===0&&S.kurs===60&&S.dist===21){
+  credit(S.part);say(`${nm(by)} åpnet ${LOCKS[S.part].t.toLowerCase()}.`,'open');S.part++;
+  return;
+ }
+ const message=S.sender!==0?'Kalle peker på kallesignalet. Sjekk hvem som sendte meldingen. Minus 1 minutt.':'Meldingen stemmer. Sjekk kurs og avstand i seilingsboka. Minus 1 minutt.';
+ S.helmError={by,message};S.pen+=60;S.wrong++;say(message,'wrong');
 }
 function roseSvg(){const k=S.kurs;let s=`<svg viewBox="0 0 220 220" style="width:70%;display:block;margin:0 auto"><circle cx="110" cy="110" r="104" fill="#1d2a52"/><circle cx="110" cy="110" r="80" fill="#f1ead8"/>`;
  for(let b=0;b<360;b+=10){const a=b*Math.PI/180,x=110+Math.sin(a)*92,y=110-Math.cos(a)*92,on=k===b;s+=`<g data-a="kurs" data-v="${b}" style="cursor:pointer"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="${on?'#e8c46a':'#000'}" opacity="${on?1:0}"/><text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="middle" font-size="${b%90?7:9}" font-family="Oswald" fill="${on?'#1d2a52':'#f1ead8'}">${b%90?String(b).padStart(3,'0'):['N','Ø','S','V'][b/90]}</text></g>`}
@@ -1554,7 +1593,11 @@ function lockView(){const p=S.part;
  if(p===0)return signalLock();
  if(p===1)return millView();
  if(p===5){const lei=S.lei,lf=S.lf;return `<p>Kalle holder rorkulten og venter. «Hvilken lei, og hvilket fyr skal jeg styre etter? Hver feil koster oss et minutt.»</p><p style="font:600 15px Oswald;margin:10px 0 4px">Leia</p><div class="chips">${['Nordleia','Midtleia','Sørleia'].map((x,k)=>`<button data-a="lei" data-v="${k}" aria-pressed="${lei===k}">${x}</button>`).join('')}</div><p style="font:600 15px Oswald;margin:12px 0 4px">Styr etter</p><div class="chips">${['Gåsvær','Flatøy','Kvalvika','Hellandsund'].map(x=>`<button data-a="lfy" data-v="${x}" aria-pressed="${lf===x}">${x}</button>`).join('')}</div>${lei!=null&&lf?`<button class="go" data-a="try" style="margin-top:14px">Styr inn ${['Nordleia','Midtleia','Sørleia'][lei]} etter ${lf}</button>`:''}`}
- if(p===6){const k=S.kurs,d=S.dist;return `<p>Kalle legger en skjelvende hånd på sjøkartet og peker på Bodø. Finn posisjonen deres, og bruk seilingsboka til å velge kurs og avstand.</p><p style="font:600 16px Oswald">${lang==='en'?'Which message came from Ingrid?':'Hvilken melding er fra Ingrid?'}</p><div class="chips">${[0,1].map(v=>`<button data-a="sender" data-v="${v}" aria-pressed="${S.sender===v}">Melding ${v+1}</button>`).join('')}</div><div class="chartTitle">${bi('Peileark · skisse','Bearing sheet · diagram')}</div>${magnify(chartSvg())}${plotTools()}<p class="sub" style="margin-top:6px">Strålene fra hvert fyr er tegnet med ti graders mellomrom. Gradtallet er retningen fra fyret og ut.</p><p>Nord er 000°. Tell med klokka. Ser du et fyr rett øst (090°), er båten rett vest for fyret (270°). Legg til eller trekk fra 180° for å snu retningen.</p><p style="font:600 15px Oswald;margin:12px 0 4px">Kurs ${k==null?'':String(k).padStart(3,'0')+'°'}</p>${roseSvg()}<div class="chips large">${[30,45,50,60,70,75,80].map(v=>`<button data-a="kurs" data-v="${v}" aria-pressed="${k===v}">${String(v).padStart(3,'0')}°</button>`).join('')}</div><p style="font:600 15px Oswald;margin:10px 0 4px">Avstand${d?': '+d+' nautiske mil':''}</p><div class="chips">${[12,14,15,16,18,21,22,24,26,30].map(x=>`<button data-a="dist" data-v="${x}" aria-pressed="${d===x}">${x} nm</button>`).join('')}</div>${S.sender!=null&&k!=null&&d?`<button class="go" data-a="try" style="margin-top:12px">Kurs ${String(k).padStart(3,'0')}°, ${d} nm mot Bodø</button>`:''}`}
+ if(p===6){const k=S.kurs,d=S.dist;return `<p>Kalle legger en skjelvende hånd på sjøkartet og peker på Bodø. Finn posisjonen deres, og bruk seilingsboka til å velge kurs og avstand.</p>
+  <div class="chartTitle">${bi('Peileark · skisse','Bearing sheet · diagram')}</div>${magnify(chartSvg())}${plotTools()}<p class="sub" style="margin-top:6px">Strålene fra hvert fyr er tegnet med ti graders mellomrom. Gradtallet er retningen fra fyret og ut.</p><p>Nord er 000°. Tell med klokka. Ser du et fyr rett øst (090°), er båten rett vest for fyret (270°). Legg til eller trekk fra 180° for å snu retningen.</p>
+  <p style="font:600 15px Oswald;margin:12px 0 4px">Kurs ${k==null?'':String(k).padStart(3,'0')+'°'}</p>${roseSvg()}<div class="chips large">${[30,45,50,60,70,75,80].map(v=>`<button data-a="kurs" data-v="${v}" aria-pressed="${k===v}">${String(v).padStart(3,'0')}°</button>`).join('')}</div>
+  <p style="font:600 15px Oswald;margin:10px 0 4px">Avstand${d?': '+d+' nautiske mil':''}</p><div class="chips">${[12,14,15,16,18,21,22,24,26,30].map(x=>`<button data-a="dist" data-v="${x}" aria-pressed="${d===x}">${x} nm</button>`).join('')}</div>
+  ${helmAnswer()}` }
  if(p===7){const sel=L.suSel;return `<p>Under håndtaket sitter en messingplate med 36 små tallskiver. Fyll inn tallene 1 til 6 slik at hver rad, kolonne og boks på 2 x 3 får alle seks. Summen av hvert bur står i Hales notatbok. Et tall kan bare brukes én gang i samme bur.</p><div class="safe"><header>№ 36 &nbsp; • &nbsp; PAT. 1958</header>${sudokuSvg()}</div><div class="pal suKeys" style="margin-top:8px">${[1,2,3,4,5,6].map(v=>`<button data-a="su" data-v="${v}" ${sel==null?'disabled':''} style="font:600 20px Oswald">${v}</button>`).join('')}<button class="erase" data-a="su" data-v="0" ${sel==null?'disabled':''} aria-label="Tøm ruta">⌫ ${bi('Tøm ruta','Clear cell')}</button></div><p class="sub">Trykk på en rute, og så på et tall. Rødt viser gjentatte tall eller feil sum i et fullt bur.</p>${S.su.every(v=>v)?`<button class="go" data-a="try">Åpne kofferten</button>`:''}`}
  if(p===8)return `<p>Kapselen er borte fra kupé 1. Toget har stoppet én gang. Velg kupeen dere tror den er i, og tast inn koden på kupélåsen.</p>${sleeper()}${S.ku?`<p style="font:600 15px Oswald;margin:12px 0 4px">Kodelåsen på kupé ${S.ku}</p><div class="trainCode">${[0,1,2,3].map(j=>`<b data-motion="ticket${j}" data-mark="${S.kc[j]||'-'}">${S.kc[j]||'–'}</b>`).join('')}</div><div class="pal" style="grid-template-columns:repeat(5,1fr);margin-top:8px">${[1,2,3,4,5,6,7,8,9,0].map(v=>`<button data-a="kc" data-v="${v}" style="font:600 20px Oswald">${v}</button>`).join('')}</div><button class="go alt" data-a="kc" data-v="bs" style="margin-top:6px">⌫ Slett</button>${S.kc.length===4?`<button class="go" data-a="try" style="margin-top:8px">Åpne kupé ${S.ku}</button>`:''}`:''}`;
 
@@ -1760,9 +1803,13 @@ function apply(a,by){
   const [k,prev]=S.bkUndo.pop();S.bk[k]=prev;S.bkm=Math.max(0,S.bkm-1);break
  }
  case 'bkr':if(S.part!==4)break;S.bkUndo=[];S.bk=bk0();S.bkm=0;say(`${nm(by)} la båtene tilbake.`);break;
- case 'sender':if(S.part===6&&[0,1].includes(a.v))S.sender=a.v;break
- case 'kurs':S.kurs=((a.v|0)%360+360)%360;break;
- case 'dist':S.dist=a.v|0;break;
+ case 'sender':case 'kurs':case 'dist':{
+  if(S.part!==6||!Number.isInteger(a.v)||S[a.t]===a.v)break;
+  if(a.t==='sender'&&![0,1].includes(a.v))break;
+  if(a.t==='kurs'&&(a.v<0||a.v>=360))break;
+  if(a.t==='dist'&&(a.v<=0||a.v>30))break;
+  S[a.t]=a.v;S.helmError=null;S.helmChanged=false;break
+ }
  case 'su':if(a.i>=0&&a.i<36)S.su[a.i]=Math.max(0,Math.min(6,a.v|0));break;
  case 'ku':if(S.part===8&&a.v!==S.ku&&Number.isInteger(a.v)&&a.v>=1&&a.v<=10){S.ku=a.v;S.kc=''}break;
  case 'kc':S.kc=a.v==='bs'?S.kc.slice(0,-1):(S.kc+String(a.v|0)).slice(0,4);break;
@@ -1777,7 +1824,10 @@ function apply(a,by){
   if(T[0]===2&&T[1]>3)T[1]=0;
   break
  }
- case 'try':{if(S.part===1)break;const got=[S.l1,null,S.l3,S.l4][S.part];const ok=S.part===4?(S.bk[0][0]===2&&S.bk[0][1]===0&&S.bk[0][2]===1):S.part===5?(S.lei===1&&S.lf==='Flatøy'):S.part===6?(S.sender===0&&S.kurs===60&&S.dist===21):S.part===7?S.su.every((v,i)=>v===KS.sol[i/6|0][i%6]):S.part===8?(S.ku===7&&S.kc==='6824'):ANS[S.part].every((v,j)=>got[j]===v);if(S.part===4&&!ok&&S.bk[0][1]!==0)break;if(ok){credit(S.part);say(`${nm(by)} åpnet ${LOCKS[S.part].t.toLowerCase()}.`,'open');S.part++}else{S.wrong++;S.pen+=60;say(S.part===5?(S.lei===2?'Lyskasteren til «Havørn» står rett inn i Sørleia. Kalle snur i siste liten. Minus 1 minutt.':S.lei===0?'Dere finner ikke fyret ved Nordleia. Lyra skraper mot et skjær, og Kalle bakker ut. Minus 1 minutt.':'Riktig lei, men feil fyr. Dere havner nesten på grunn. Minus 1 minutt.'):S.part===6?(S.sender!==0?'Kalle peker på kallesignalet. Sjekk hvem som sendte meldingen. Minus 1 minutt.':'Meldingen stemmer. Sjekk kurs og avstand i seilingsboka. Minus 1 minutt.'):S.part===7?'Låsen sitter. Noen tall er feil. Minus 1 minutt.':S.part===8?'Låsen gir ikke etter. Sjekk både kupé og billettnummer. Minus 1 minutt.':S.part===4?(S.bk[0][0]===0?`Lyra tar nedi grunnen i vestløpet. Kalle bakker ut. Minus 1 minutt.`:`Lyskasteren til «Havørn» treffer dere i østløpet. Kalle snur. Minus 1 minutt.`):`${nm(by)} prøvde låsen. Feil, minus 1 minutt.`,'wrong');if(S.part===4){S.bk[0]=[S.bk[0][0],1,1];if(!bkFree(0,S.bk[0][0],1)){S.bk=bk0();S.bkm=0;S.bkUndo=[]}else S.bkUndo=[]}if(S.part===0)S.l1.length=0}break}
+ case 'try':{
+  if(S.part===6){tryHelm(a,by,say);break}
+  if(S.part===1||a.helm!=null)break;
+  const got=[S.l1,null,S.l3,S.l4][S.part];const ok=S.part===4?(S.bk[0][0]===2&&S.bk[0][1]===0&&S.bk[0][2]===1):S.part===5?(S.lei===1&&S.lf==='Flatøy'):S.part===7?S.su.every((v,i)=>v===KS.sol[i/6|0][i%6]):S.part===8?(S.ku===7&&S.kc==='6824'):ANS[S.part].every((v,j)=>got[j]===v);if(S.part===4&&!ok&&S.bk[0][1]!==0)break;if(ok){credit(S.part);say(`${nm(by)} åpnet ${LOCKS[S.part].t.toLowerCase()}.`,'open');S.part++}else{S.wrong++;S.pen+=60;say(S.part===5?(S.lei===2?'Lyskasteren til «Havørn» står rett inn i Sørleia. Kalle snur i siste liten. Minus 1 minutt.':S.lei===0?'Dere finner ikke fyret ved Nordleia. Lyra skraper mot et skjær, og Kalle bakker ut. Minus 1 minutt.':'Riktig lei, men feil fyr. Dere havner nesten på grunn. Minus 1 minutt.'):S.part===7?'Låsen sitter. Noen tall er feil. Minus 1 minutt.':S.part===8?'Låsen gir ikke etter. Sjekk både kupé og billettnummer. Minus 1 minutt.':S.part===4?(S.bk[0][0]===0?`Lyra tar nedi grunnen i vestløpet. Kalle bakker ut. Minus 1 minutt.`:`Lyskasteren til «Havørn» treffer dere i østløpet. Kalle snur. Minus 1 minutt.`):`${nm(by)} prøvde låsen. Feil, minus 1 minutt.`,'wrong');if(S.part===4){S.bk[0]=[S.bk[0][0],1,1];if(!bkFree(0,S.bk[0][0],1)){S.bk=bk0();S.bkm=0;S.bkUndo=[]}else S.bkUndo=[]}if(S.part===0)S.l1.length=0}break}
  case 'again':{const replay=L.replay,p=S.players,f=canStart(S.from)?S.from:0,h=S.host;resetView();L.replay=replay;S=fresh();S.host=h;S.players=p;S.n=Math.max(1,p.length);S.phase='play';S.t0=Date.now();S.part=S.from=f||0;break}
  }
  if(S.feed.length>40){S.feedBase=(S.feedBase||0)+S.feed.length-40;S.feed=S.feed.slice(-40)}
@@ -2278,7 +2328,7 @@ game.addEventListener('click',e=>{
  if(a==='weight'){const j=L.dial;L.dial=(j+1)%4;dispatch({t:'vd',j,v:+b.dataset.v});return}
  if(a==='vd'){L.dial=+b.dataset.j;dispatch({t:'vd',j:+b.dataset.j,v:+b.dataset.v});return}
  if(a==='tu'){dispatch({t:'tu',j:+b.dataset.j,d:+b.dataset.d});return}
- if(a==='try'){dispatch({t:'try'});return}
+ if(a==='try'){dispatch(b.hasAttribute('data-helm')?{t:'try',helm:b.dataset.helm}:{t:'try'});return}
  if(a==='boatHint'){
   const key=boatKey(S.bk),search=nextBoatMove(S.bk);
   L.searchKey=key;render();

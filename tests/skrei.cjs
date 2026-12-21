@@ -174,6 +174,30 @@ function pair(hostMemory,query=''){
  mark(h,'undo');mark(c,'add','is');mark(c,'check');mark(h,'clear');
  for(const x of [h,c]){assert.equal(x.state.part,2);assert.ok(x.solved.has(1));assert.equal(x.state.pen,pen+120)}
 }
+for(const submitter of ['host','guest']){
+ const {h,c}=pair(new Map(),'?test=1');
+ h.dispatch({t:'start',from:6});
+ const visible=g=>g.sheetBody('@lock').match(/data-helm="([^"]*)"/)[1];
+ const send=(g,helm=visible(g))=>g.dispatch({t:'try',helm});
+ h.dispatch({t:'kurs',v:60});c.dispatch({t:'dist',v:21});
+ send(h);assert.equal(h.state.pen,0);
+ h.dispatch({t:'sender',v:0});
+ const prior=visible(c);assert.equal(prior,'0/60/21');
+ assert.match(h.sheetBody('@lock'),/Melding 1 · 060° · 21 nm/);
+ h.dispatch({t:'sender',v:1});send(c,prior);
+ assert.equal(c.state.pen,0);assert.equal(c.state.part,6);
+ assert.match(c.sheetBody('@lock'),/No time lost/);
+ assert.match(h.sheetBody('@lock'),/Melding 2 · 060° · 21 nm/);
+ send(c);send(h);h.dispatch({t:'dist',v:21});send(h);
+ assert.equal(h.state.pen,60);assert.equal(c.state.wrong,1);
+ assert.match(h.sheetBody('@lock'),/Kalle peker på kallesignalet/);
+ c.dispatch({t:'sender',v:0});h.dispatch({t:'kurs',v:50});send(h);
+ assert.equal(c.state.pen,120);assert.match(c.sheetBody('@lock'),/Right message/);
+ h.dispatch({t:'kurs',v:60});send(submitter==='host'?h:c);
+ send(h,prior);
+ for(const g of [h,c]){assert.equal(g.state.part,7);assert.equal(g.state.pen,120);assert.ok(g.solved.has(6))}
+}
+console.log('PASS · felles peiling, endrede svar, doble trykk og del 8 for både vert og gjest');
 {
  const {h,c}=pair(memory);h.dispatch({t:'start',from:9});assert.equal(c.solved.size,0);
  for(let k=0;k<4;k++)hearingStep(h,k,c);
