@@ -96,7 +96,7 @@ function showScene(){
  if(renderedScene!==n){
   $('landscape').innerHTML=(n===4||n===5)?'<img alt="'+c.place+'" src="'+src+'.jpg">':'<video src="'+src+'.mp4" poster="'+src+'.jpg" autoplay muted playsinline loop disablepictureinpicture aria-label="'+c.place+'"></video>';
   renderedScene=n;
-  if(beach())media[5].currentTime=0
+  if(beach()){tracks[5].offset=0;media[5].currentTime=0}
  }
  const vid=$('landscape').querySelector('video');
  if(vid){vid.muted=true;if(reduced){vid.autoplay=false;vid.pause()}else vid.play().catch(()=>{})}
@@ -164,7 +164,8 @@ function soloChoices(){
  return '<div class="chapterList">'+chapters.map((c,i)=>'<button data-act="enter" data-v="'+i+'" class="'+(active===i?'current':'')+'"><img alt="" src="media/'+(i+1)+'.jpg"><b>'+pad(i+1)+' · '+c.place+(saved.chapters[i]?.done?' ✓':'')+'</b><span>'+c.name+'</span></button>').join('')+'</div>'+(active>=0?openBtn('reset','Nullstill denne delen','link'):'')
 }
 function soundPanel(){
- return action('mute',saved.sound?'Slå av all lyd':'Slå på lyd','primary power')+
+ return '<div class="soundStatus"><span id="soundState" role="status"></span><meter id="level" min="0" max="1" value="0" aria-label="Lydnivå" hidden></meter></div>'+
+ '<div class="soundOptions">'+action('mute',saved.sound?'Slå av all lyd':'Slå på lyd','primary power')+action('restoreAudio','Gjenopprett lyd','sub')+'</div>'+
  [['music','Musikk'],['wind','Vind'],['sea','Sjø'],['birds','Fugler']].map(([k,l])=>'<label class="vol">'+l+'<input type="range" data-volume="'+k+'" min="0" max="100" value="'+saved[k]+'"></label>').join('')+p('Du kan også lese lydsignalene som pulser i oppgavene.')
 }
 function currentNote(){return Lag.active()?teamNotes[active]||'':storageFor(active+1).note||''}
@@ -227,6 +228,7 @@ function openPanel(id,keep=false){
  const note=paper.querySelector('.noteText');
  if(note){const text=currentNote();note.textContent='Mine notater\n'+text;note.hidden=!text}
  if(!box.open)box.showModal();
+ if(id==='audio')monitorSound();
  ((match&&paper.querySelector(match))||$('heading')).focus({preventScroll:true});box.scrollTop=scroll
 }
 function feedback(s){info=s;if($('reply')){$('reply').textContent=s;$('reply').scrollIntoView({block:'nearest'})}}
@@ -271,7 +273,12 @@ function adjustFocus(i,v){
  if(i<2&&distance<=4&&!seenToken(i)){move('observe',i);if($('obs'))$('obs').textContent=observationLabel()}
  keepSolo()
 }
-function syncSound(){document.querySelectorAll('[data-open="audio"]').forEach(b=>b.innerHTML=icon(saved.sound?'sound':'muted'))}
+function syncSound(){
+ const state=beds.some(isPlaying)||signal?'sound':'muted';
+ document.querySelectorAll('[data-open="audio"]').forEach(b=>{
+  if(b.dataset.state!==state){b.innerHTML=icon(state);b.dataset.state=state}
+ })
+}
 function showPoints(hide){
  $('points').hidden=hide;
  const b=pickButton('view');b.title=hide?'Vis markører':'Skjul markører';
@@ -289,6 +296,7 @@ function handle(act,v=''){
   case 'next':nextLock();break;
   case 'view':showPoints(!$('points').hidden);break;
   case 'theme':toggleTheme();break;
+  case 'restoreAudio':restartSound();openPanel('audio',true);break;
   case 'mute':saved.sound=!saved.sound;save();startSound();syncSound();openPanel('audio',true);break;
   case 'full':(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>notify('Fullskjerm er ikke tilgjengelig.'));break;
   case 'prop':openPanel('prop'+n);break;
@@ -307,9 +315,9 @@ function handle(act,v=''){
 document.addEventListener('click',e=>{
  if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeBox();return}
  const el=e.target.closest('[data-act],[data-open]');
- if(!el){unlockTitle(e);return}
+ unlockSound(e);
+ if(!el)return;
  const {open,act,v}=el.dataset;
- if(saved.sound&&act!=='theme'&&act!=='mute'&&(!playing||audioCtx?.state==='suspended'||saved.music&&media[0].paused))startSound();
  if(open)openPanel(open);else if(act)handle(act,v)
 });
 document.addEventListener('input',e=>{
@@ -320,7 +328,7 @@ document.addEventListener('input',e=>{
  }else if(el.dataset.focus!=null)adjustFocus(+el.dataset.focus,+el.value);
  else if(['music','sea','wind','birds'].includes(k)){saved[k]=+el.value;save();startSound()}
 });
-for(const event of ['pointerdown','touchend','keydown'])document.addEventListener(event,unlockTitle,{capture:true,passive:true});
+for(const event of ['pointerdown','touchend','keydown'])document.addEventListener(event,unlockSound,{capture:true,passive:true});
 for(const [ev,on] of [['pointerover',true],['pointerout',false],['focusin',true],['focusout',false]]){
  scene.addEventListener(ev,e=>{
   const item=e.target.closest('[data-open]');
@@ -334,5 +342,4 @@ box.addEventListener('cancel',e=>{e.preventDefault();closeBox()});
 for(const k of ['view','home'])pickButton(k).innerHTML=icon(k);
 document.querySelector('.frontNav [data-open="kit"]').innerHTML=icon('bag');
 document.querySelectorAll('[data-act="full"]').forEach(b=>{b.innerHTML=icon('full');b.hidden=!document.fullscreenEnabled});
-for(const event of ['playing','pause','error'])media[0].addEventListener(event,musicControl);
-cover();startTitle();Lag.init();
+cover();startSound();Lag.init();

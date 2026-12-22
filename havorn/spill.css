@@ -355,3 +355,11 @@ footer button .icon{width:16px;height:16px;color:var(--gold)}
  #startvalg .intro{min-height:24px}
  #startvalg button{padding:9px 13px;min-height:44px;font-size:.93rem}
 }
+
+footer button.listen{background:var(--gold);border-color:var(--gold);color:var(--night);white-space:nowrap}
+footer button.listen .icon{color:inherit}
+.soundStatus,.soundOptions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.soundStatus{justify-content:space-between;min-height:28px;margin-bottom:14px;font-size:.96rem;font-weight:700}
+.soundStatus meter{width:min(32%,155px);height:14px;accent-color:#156e68}
+.soundStatus meter::-webkit-meter-optimum-value{background:#156e68}
+.soundOptions button{flex:auto}

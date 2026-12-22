@@ -1,5 +1,5 @@
 'use strict';
-// Run with node havorn/tests/lag.cjs. No server, packages or secrets.
+// Run with node havorn/tests/spill.cjs. No server, packages or secrets.
 // A separate JS context for each tab and a queued, serialized PeerJS test double.
 const vm=require('node:vm'),assert=require('node:assert/strict'),{EventEmitter}=require('node:events');
 const html=require('node:fs').readFileSync(__dirname+'/../index.html','utf8');
@@ -53,7 +53,7 @@ class Peer extends EventEmitter{
  destroy(){this.destroyed=true;if(peers.get(this.id)===this)peers.delete(this.id);this.channels.forEach(c=>c.close())}
 }
 function storage(){const map=new Map();return {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)}}
-function tab(code='',old){
+function tab(code='',old,options={}){
  const elements=new Map(),localStorage=old?.localStorage||storage(),sessionStorage=old?.sessionStorage||storage();
 
  class Element extends EventEmitter{
@@ -73,6 +73,7 @@ function tab(code='',old){
  const document=Object.assign(new Element(),{body:new Element(),documentElement:{},getElementById:el,createElement:()=>new Element(),querySelector:()=>new Element()});
  document.body.innerHTML=html.split('<body>')[1].split('<script data-file=')[0];
  const location={origin:'https://andrelovaas.github.io',pathname:'/skreiet/havorn/',search:code?'?rom='+code:''};
+ if(options.search)location.search=options.search;
  let clipboard='';
  class Audio extends Element{
   constructor(src){super();this.src=src;this.paused=true;this.plays=0;assert(fs.existsSync(src),src)}
@@ -80,7 +81,8 @@ function tab(code='',old){
  }
  const sandbox=vm.createContext({Peer,structuredClone,Audio,BroadcastChannel,clearInterval(){},crypto,location,document,localStorage,sessionStorage,history:{replaceState(){}},URLSearchParams,
   navigator:{clipboard:{writeText(s){clipboard=s}}},Date:{now:()=>clock},performance:{getEntriesByType:()=>[{type:old?'reload':'navigate'}]},
-  console,matchMedia:()=>({matches:true}),setInterval(){},setTimeout:delay,clearTimeout:id=>timers.delete(id),scrollTo(){},addEventListener(){}});
+  console,requestAnimationFrame(){},matchMedia:()=>({matches:true}),setInterval(){},setTimeout:delay,clearTimeout:id=>timers.delete(id),scrollTo(){},addEventListener(){}});
+ Object.assign(sandbox,options.globals);
  sandbox.window=sandbox;
  for(const [,filename,source] of scripts)vm.runInContext(source,sandbox,{filename});
  const run=s=>vm.runInContext(s,sandbox);
@@ -182,3 +184,51 @@ const D=tab(),dc=D.host(),E=tab(dc);E.join('Lokal');tick(5000);
 assert.match(E.el('team').innerHTML,/annen fane/);
 D.click('lagStart');flush();E.open('c2');flush();assert(D.run('game.seen.includes(2)'));
 console.log('Custom chapter, late arrival, reconnection, host reload and local fallback passed');
+
+// Simulate a browser that requires a tap and suspends playback on interruptions.
+async function testSound(){
+ let gesture=false;
+ class Mixer{
+  state='suspended';currentTime=0;
+  resume(){if(gesture)this.state='running';return Promise.resolve()}
+  createGain(){return {gain:{cancelScheduledValues(){},setTargetAtTime(v){this.value=v}},connect(){}}}
+  createAnalyser(){return {connect(){},getFloatTimeDomainData(values){values.fill(.04)}}}
+  createBufferSource(){return {connect(){},start(){this.started=true},stop(){this.started=false},disconnect(){}}}
+  decodeAudioData(bytes){assert(bytes.length>10000);return Promise.resolve({duration:40})}
+  close(){this.state='closed';return Promise.resolve()}
+ }
+ const globals={AudioContext:Mixer,fetch:async url=>({ok:true,arrayBuffer:async()=>fs.readFileSync(url)})};
+ const silent=tab();silent.click('enter',5);silent.click('theme');silent.click('mute');
+ assert(!silent.run('saved.sound'));
+ const T=tab('',silent,{globals,search:'?lyd=1'});
+ assert(T.run('saved.sound&&saved.music>0&&saved.last===5'));
+ await T.run('Promise.all(tracks.map(t=>t.loading))');
+ assert(!T.run('isPlaying(0)'));
+ gesture=true;
+ T.run("unlockSound({type:'click',target:{}})");
+ assert(T.run('[0,1,2,6].every(isPlaying)&&!isPlaying(5)'));
+ T.click('theme');assert(T.run('!isPlaying(0)&&isPlaying(1)'));
+ T.click('theme');T.click('resume');
+ await T.run('Promise.all(tracks.map(t=>t.loading))');
+ assert(T.run('isPlaying(0)&&isPlaying(5)&&!isPlaying(2)'));
+ T.open('audio');assert(T.el('level').value>0);
+ T.click('mute');assert(!T.run('tracks.some(t=>t.source)'));
+ T.click('restoreAudio');assert(T.run('isPlaying(0)'));
+ T.run("document.hidden=true;document.emit('visibilitychange')");
+ assert(!T.run('tracks.some(t=>t.source)'));
+ T.run("document.hidden=false;document.emit('visibilitychange')");
+ assert(T.run('isPlaying(0)'));
+ T.run("audioCtx.state='interrupted'");
+ assert(!T.run('isPlaying(0)'));
+ T.run("unlockSound({type:'touchend',target:{}})");
+ assert(T.run('isPlaying(0)'));
+ T.open('c0');T.click('replay',4);
+ const before=T.run('tracks[4].source');assert(before.started);
+ T.click('replay',4);assert(!before.started&&T.run('isPlaying(4)'));
+ T.click('close');assert(!T.run('isPlaying(4)'));
+ const delayed=tab('',null,{globals});
+ delayed.click('mute');await delayed.run('Promise.all(tracks.map(t=>t.loading))');
+ assert(!delayed.run('tracks.some(t=>t.source)'));
+ console.log('Sound passed tap to start, saved silence, chapter mix, level meter, hide/show, interruption, replay, mute while loading');
+}
+testSound().catch(e=>{console.error(e);process.exitCode=1});
