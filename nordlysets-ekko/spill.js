@@ -22,7 +22,7 @@ let S=get(lastKey,'main')==='chapter'&&chapterRun?chapterRun:mainRun,music=get(s
 let page='cover',paused=false,activeClue=0,reading=false,zoomed=false,kind='',locked=false,marks=true;
 let move=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 function save(){
- if(!S)return;
+ if(!S||Lag.active())return;
  if(S.fromChapter){chapterRun=S;keep(chapterKey,S)}
  else{mainRun=S;keep(key,S)}
 }
@@ -40,6 +40,7 @@ const owner=c=>Math.floor(c/10),idx=c=>c%10;
 const clueFile=(type,i,j)=>'media/'+type+i+'-'+j+'.webp?v=8';
 const label=c=>scenes[owner(c)-1].items[idx(c)];
 const paths={
+ team:'M14 20v-2a6 6 0 0 0-12 0v2h12ZM11.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 4a3.5 3.5 0 0 1 0 7M17 13q5 .7 5 7h-5',
  chapters:'M3 4h7v6H3zM14 4h7v6h-7zM3 14h7v6H3zM14 14h7v6h-7z',
  book:'M12 6Q6 2 2 5v15q4-3 10 0 6-3 10 0V5q-4-3-10 1v14',
  bulb:'M9 17C9 14 5 13 5 9a7 7 0 1 1 14 0c0 4-4 5-4 8zm1 4h4',
@@ -67,8 +68,8 @@ function sceneVideo(i){
 }
 function artwork(i){return '<div class="art">'+sceneVideo(i)+'</div><div class="veil"></div>'}
 function gameHeader(playing=false){
- const brand='<span class="brand">'+icon('logo')+'<span>'+(playing?'Nordlysets ekko':'Skrova feltstasjon')+'</span></span>';
- return '<header>'+brand+'<div class="tools">'+(playing?'<span class="clock">'+icon('clock')+'<span id="time">'+time(S.seconds)+'</span></span>':'')+tool('sound',music&&ctx?'sound':'mute',music&&ctx?'Slå av lyd':'Slå på lyd')+tool('film',move?'pause':'play',move?'Stopp bevegelse':'Start bevegelse')+(document.documentElement.requestFullscreen?tool('full','expand','Fullskjerm'):'')+(playing?tool('menu','menu','Pause og meny'):'')+'</div></header>';
+ const brand=Lag.active()?Lag.badgeButton():'<span class="brand">'+icon('logo')+'<span>'+(playing?'Nordlysets ekko':'Skrova feltstasjon')+'</span></span>';
+ return '<header>'+brand+'<div class="tools">'+(playing?'<span class="clock">'+icon('clock')+'<span id="time">'+time(S.seconds)+'</span></span>':'')+tool('sound',music&&ctx?'sound':'mute',music&&ctx?'Slå av lyd':'Slå på lyd')+tool('film',move?'pause':'play',move?'Stopp bevegelse':'Start bevegelse')+(document.documentElement.requestFullscreen?tool('full','expand','Fullskjerm'):'')+(playing?tool('menu','menu',Lag.active()?'Spillerom og innstillinger':'Pause og meny'):'')+'</div></header>';
 }
 function backdrop(){
  let svg='';
@@ -213,8 +214,8 @@ function cover(){
  const resume=S&&!S.won;
  document.title='Nordlysets ekko · Skrova 1993';
  renderPage('cover',artwork(10)+backdrop()+gameHeader()+'<section class="intro"><div class="kicker">Lofoten &nbsp;·&nbsp; 17. januar 1993</div><h1>Nordlysets<br><em>ekko</em></h1>'+p('«De følger noe.» Det var det siste Liv sa over radioen. Nå er hun savnet, og spekkhoggerne svømmer mot grunna.')+
- '<div class="row heroAct">'+pill(resume?'resume':S?.fromChapter?'mainRun':'start','play',resume?'Fortsett · del '+n():S?.fromChapter?mainLabel():S?.won?'Spill på nytt':'Start spillet','prime')+chapterButton()+'</div>'+
- '<div class="row savedLinks">'+btn('help','Slik spiller du','under')+archiveButton('under')+(resume?btn('restart',S.fromChapter?'Start delen på nytt':'Start på nytt','under'):S?.won?btn('ending','Se avslutningen','under'):'')+'</div></section><footer>'+icon('wave')+'<span>10 deler</span><b>·</b><span>Nivå 2–4</span><b>·</b><span>Escape room</span></footer>');
+ '<div class="row heroAct">'+pill(resume?'resume':S?.fromChapter?'mainRun':'start','play',resume?'Fortsett · del '+n():S?.fromChapter?mainLabel():S?.won?'Spill på nytt':'Start spillet','prime')+pill('lagEntry','team','Flerspiller','minor chooseChapter')+chapterButton()+'</div>'+
+ '<div class="row savedLinks">'+btn('help','Slik spiller du','under')+archiveButton('under')+(resume?btn('restart',S.fromChapter?'Start delen på nytt':'Start på nytt','under'):S?.won?btn('ending','Se avslutningen','under'):'')+'</div></section><footer>'+icon('wave')+'<span>10 deler</span><b>·</b><span>Nivå 2–4</span><b>·</b><span>1–8 spillere</span></footer>');
 }
 function start(){setRun(fresh())}
 function chapterButton(){return pill('chapters','chapters','Velg kapittel','minor chooseChapter')}
@@ -262,7 +263,7 @@ function updateFound(){
  });
 }
 function finish(){
- S.won=true;activeClue=100;save();silence();renderPage('end',artwork(10)+backdrop()+gameHeader()+'<section class="intro"><div class="kicker">Vestfjorden &nbsp;·&nbsp; Saken er løst</div><h1>To finner<br><em>i mørket</em></h1>'+p('Først er det stille. Så svarer en lys, ustø tone. Kalven kommer opp ved siden av Skard. Liv trekker av seg hodetelefonene. «Den lyden har vi aldri hatt på bånd.»')+p('Ved daggry sender dere Holms ordre og de to opptakene til stiftelsen. Under nordlyset fortsetter flokken ut på åpent hav.')+'<div class="stats">'+time(S.seconds)+' &nbsp;·&nbsp; '+hintCount()+' hint &nbsp;·&nbsp; '+S.wrong+' feilforsøk</div><div class="row">'+listen('svar','Hør svaret')+btn('home','Til start','minor')+btn('book','Feltbok','minor')+archiveButton()+'</div></section>');
+ S.won=true;activeClue=100;save();silence();renderPage('end',artwork(10)+backdrop()+gameHeader()+'<section class="intro"><div class="kicker">Vestfjorden &nbsp;·&nbsp; Saken er løst</div><h1>To finner<br><em>i mørket</em></h1>'+p('Først er det stille. Så svarer en lys, ustø tone. Kalven kommer opp ved siden av Skard. Liv trekker av seg hodetelefonene. «Den lyden har vi aldri hatt på bånd.»')+p('Ved daggry sender dere Holms ordre og de to opptakene til stiftelsen. Under nordlyset fortsetter flokken ut på åpent hav.')+'<div class="stats">'+time(S.seconds)+' &nbsp;·&nbsp; '+hintCount()+' hint &nbsp;·&nbsp; '+S.wrong+' feilforsøk</div><div class="row">'+listen('svar','Hør svaret')+(Lag.active()?btn('lagExit',Lag.host()?'Avslutt rommet':'Forlat rommet','minor'):btn('home','Til start','minor'))+btn('book','Feltbok','minor')+archiveButton()+'</div></section>');
 }
 function openDlg(d){
  if(d.open)return;
@@ -276,30 +277,38 @@ function popUp(type,title,text,buttons,tag=''){
  kind=type;pop.innerHTML=(type==='success'?'':closeBtn('dismiss'))+small(tag||'Nordlysets ekko')+'<h2 id="ptitle">'+title+'</h2>'+text+'<div class="row popBtns">'+buttons+'</div>';openDlg(pop);pop.scrollTop=0;
 }
 function dismiss(){
- if(kind==='success'){nextPart();return}
+ if(kind==='success'){if(Lag.active()){Lag.room();return}nextPart();return}
  if(kind==='chapters'&&page==='play'&&paused){pauseGame();return}
  if(kind==='briefing'){S.briefed=true;save()}
  pop.close();kind='';unpause();
 }
 function unpause(){paused=false;if(move&&$('film'))startFilm($('film'));if(music)initAudio()}
 function help(){
- popUp('help','Slik spiller du',p('Du er feltassistent på Skrova. Følg sporene etter Liv gjennom ti steder i Lofoten. Start ved fiskemottaket.')+p('Trykk på lyspunktene i bildet eller på sporene i lista. I feltboka kan du forstørre bilder, lese teksten og hente fram tidligere funn. Velg «Lydopptak» for å høre opptakene igjen. Du finner dem også på startsiden.')+p('Den store knappen åpner oppgaven. Du har så mange forsøk du vil. Hvert sted har to hint og en løsning. Tiden teller opp, og du kan ta pause.')+p(storageOK?'Spillet lagres i denne nettleseren. Spill alene eller løs gåtene sammen på én skjerm.':'Lagring er slått av i nettleseren. Hold fanen åpen mens du spiller.'),btn('dismiss','Forstått','prime')+btn('gallery','Se scenene','minor'));
+ popUp('help','Slik spiller du',p('Du er feltassistent på Skrova. Følg sporene etter Liv gjennom ti steder i Lofoten. Start ved fiskemottaket.')+p('Trykk på lyspunktene i bildet eller på sporene i lista. I feltboka kan du forstørre bilder, lese teksten og hente fram tidligere funn. Velg «Lydopptak» for å høre opptakene igjen. Du finner dem også på startsiden.')+p('Den store knappen åpner oppgaven. Du har så mange forsøk du vil. Hvert sted har to hint og en løsning. Tiden teller opp, og du kan ta pause.')+p(storageOK?'Spillet lagres i denne nettleseren. Under «Flerspiller» kan opptil åtte spille på hver sin skjerm. Lag et rom, velg startkapittel og inviter med lenke, QR-kode eller romkode. Alle kan prøve svar og dele meldinger. Verten går videre når laget er klart.':'Lagring er slått av i nettleseren. Hold fanen åpen mens du spiller.'),btn('dismiss','Forstått','prime')+btn('gallery','Se scenene','minor'));
 }
 function pauseGame(){
+ if(Lag.active()){Lag.room();return}
  paused=true;silence();$('film').pause();if(ctx)ctx.suspend().catch(()=>{});save();
  popUp('menu','Pause',p('Del '+n()+' av 10 · '+part().title)+p(storageOK?'Fremdriften er lagret i denne nettleseren.':'Lagring er slått av. Hold denne fanen åpen.')+soundOptions(),btn('dismiss','Fortsett','prime')+chapterButton()+btn('help','Slik spiller du','minor')+btn('home','Til start','minor'));
 }
 function showHint(more=false){
  let i=n()-1;
- if(more||!S.hints[i]){S.hints[i]=Math.min(3,S.hints[i]+1);save()}
+ if(more||!S.hints[i]){
+  const wanted=Math.min(3,S.hints[i]+1);
+  if(Lag.active()&&!Lag.act('hint',wanted))return;
+  S.hints[i]=wanted;save();
+ }
  const h=S.hints[i];popUp('hint',task()[0],hints[i].slice(0,h).map((v,j)=>p('<strong>'+(j===2?'Løsning':'Hint '+(j+1))+'</strong><br>'+v)).join(''),btn('dismiss','Tilbake','prime')+(h<3?btn('more',h===2?'Vis løsning':'Neste hint','minor'):''),'Del '+pad(n())+' · '+part().title);
 }
 function success(){
  const k=n(),panel=k===2?tapeRow(tapes[0])+playerOptions()+'<div class="sub">Du finner opptaket igjen under «Lydopptak».</div>':'';
- popUp('success',k===7?'Du fant Liv!':k===9?'Manuell drift':'Spor bekreftet',p(task()[2])+panel,btn('next','Fortsett til '+(k===9?'Vestfjorden':scenes[k].title.toLocaleLowerCase('nb-NO')),'prime')+(k>2?archiveButton():''),'Del '+pad(k)+' fullført');
+ const waiting=Lag.active()&&!Lag.host();
+ const team=Lag.active()?p('<strong>'+Lag.solver()+' løste oppgaven.</strong>'+(waiting?' Venter på at verten går videre.':'')):'';
+ const next=waiting?'':btn('next','Fortsett til '+(k===9?'Vestfjorden':scenes[k].title.toLocaleLowerCase('nb-NO')),'prime');
+ popUp('success',k===7?'Du fant Liv!':k===9?'Manuell drift':'Spor bekreftet',team+p(task()[2])+panel,next+(Lag.active()?Lag.badgeButton():'')+(k>2?archiveButton():''),'Del '+pad(k)+' fullført');
  updateAudio();
 }
-function nextPart(){silence();pop.close();S.n++;S.d=startDraft(S.n);S.solved=false;save();play()}
+function nextPart(){if(Lag.active()){Lag.advance();return}silence();pop.close();S.n++;S.d=startDraft(S.n);S.solved=false;save();play()}
 function solved(){
  if(S.solved)return;
  S.solved=true;work.close();score?.focus(false);silence();save();
@@ -315,7 +324,9 @@ function options(){
 function setClue(c){
  if(owner(c)<1||owner(c)>n()||idx(c)>2)return;
  activeClue=c;reading=false;zoomed=false;
- if(!S.found.includes(c))S.found.push(c);
+ if(!S.found.includes(c)){
+  if(Lag.active())Lag.act('found',c);else S.found.push(c);
+ }
  updateFound();save();
 }
 function evidence(full){
@@ -429,6 +440,7 @@ function openWork(){
  openDlg(work);score?.focus(true);setClue(activeClue);drawEvidence();rebuild();$('scroll').scrollTop=0;
 }
 function instruction(){
+ if(Lag.active()&&n()===10&&S.d.safe)return '<div class="guide">Senderen er felles for hele laget.</div>';
  if([1,4,5,7,8,9,10].includes(n())&&!S.d.safe)return '<div class="guide">Velg i rekkefølge. Trykk på et valg igjen for å fjerne det.</div>';
  return '';
 }
@@ -441,7 +453,7 @@ function rebuild(){
  const old=document.activeElement?.dataset?.a,scroll=$('scroll').scrollTop;
  $('puzzle').innerHTML=p(n()===10&&S.d.safe?'Leia er klar. Bruk vaktinstruksen fra kontrollrommet til å velge senderen ved neste post. Vent på beskjed fra Liv før hvert bytte.':task()[1])+mobileBook()+instruction()+mechanism();
  const confirm=['','Sjekk ruta','Spill av','Sjekk analysen','Sjekk bildene','Bekreft kurs','Send dykkemelding','Åpne døra','Lever bevis','Ta over','Bekreft leia'][n()];
- $('actions').innerHTML='<div id="response" role="alert"></div><div class="row">'+(n()===10&&S.d.safe?'':btn('test',confirm,'prime'))+btn('clear','Nullstill','minor',locked?'disabled':'')+'</div>';
+ $('actions').innerHTML='<div id="response" role="alert"></div><div class="row">'+(n()===10&&S.d.safe?'':btn('test',confirm,'prime'))+(Lag.active()&&S.d.safe?'':btn('clear','Nullstill','minor',locked?'disabled':''))+(Lag.active()?Lag.badgeButton():'')+'</div>';
  updateAudio();
  if(old)Array.from(work.querySelectorAll('button')).find(b=>b.dataset.a===old)?.focus({preventScroll:true});
  $('scroll').scrollTop=scroll;
@@ -451,6 +463,7 @@ function notice(s,wrong=false){
  $('response').textContent=s;$('response').scrollIntoView({block:'nearest'});
 }
 function radio(v){
+ if(Lag.active()){Lag.call(v);return}
  if(locked)return;const d=S.d,res=transmit(d,v);
  if(res){notice(res,true);return}
  if(v==='Av'){if(!check(n(),d))solved();return}
@@ -473,6 +486,7 @@ function edit(op,x,y,z){
  case 'plug':{const err=plug(d,Number(x));if(err){notice(err);return}break}
  case 'clear':S.d=startDraft(n());break;
  case 'test':{
+   if(Lag.active()){Lag.submit();return}
    const err=check(n(),d);
    if(n()===10&&!d.safe&&match(d.picks,['6 m','9 m','14 m'])){d.safe=true;$('scroll').scrollTop=0;chord();break}
    if(err){notice(err,true);return}
@@ -486,6 +500,7 @@ function handle(action){
  const [a,x,y,z]=action.split(':');
  if(a!=='sound')initAudio(!['start','resume','new','ending'].includes(a));
  if(!['listen','replay','switchPlayer','sound','radio','test'].includes(a))tone(375,.054,.019);
+ if(a.startsWith('lag')){Lag.handleAction(a);return}
  switch(a){
  case 'start':start();break;
  case 'chapters':chapters();break;
@@ -562,7 +577,7 @@ document.addEventListener('input',e=>{
  }
 });
 document.addEventListener('keydown',e=>{
- if(recordings.open)return;
+ if(recordings.open||Lag.isOpen())return;
  if(e.altKey||e.metaKey||e.ctrlKey||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
  if(book.open&&!pop.open&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();switchClue(e.key==='ArrowLeft'?-1:1)}
  else if(!pop.open&&!work.open&&!book.open&&e.key==='Escape'&&page==='play'){e.preventDefault();pauseGame()}
@@ -577,5 +592,11 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('pagehide',()=>{save();silence();if(ctx)ctx.suspend().catch(()=>{})});
 window.addEventListener('pageshow',e=>{if(e.persisted&&ctx&&!paused&&music&&!document.hidden)initAudio()});
-setInterval(()=>{if(page==='play'&&kind!=='briefing'&&!paused&&!document.hidden&&!S.solved){S.seconds++;if($('time'))$('time').textContent=time(S.seconds);if(!(S.seconds%5))save()}},1000);
+setInterval(()=>{
+ if(Lag.active()){
+  if(page==='play'&&!S.solved){S.seconds=Lag.secondsNow();if($('time'))$('time').textContent=time(S.seconds)}
+  return;
+ }
+ if(page==='play'&&kind!=='briefing'&&!paused&&!document.hidden&&!S.solved){S.seconds++;if($('time'))$('time').textContent=time(S.seconds);if(!(S.seconds%5))save()}},1000);
 cover();
+Lag.init();
