@@ -165,7 +165,12 @@ function round(team){
  assert.equal(h.run('active'),9);assert.match(h.el('paper').innerHTML,/Saken er løst/)
 }
 const Q=tab();
-Q.click('prop',3);Q.click('anatomy');assert(Q.el('bookView'));Q.click('close');
+Q.open('kit');assert.match(Q.el('paper').innerHTML,/anatomi.webp/);
+Q.click('prop',3);assert(Q.el('bookView'));Q.click('close');
+for(const n of [4,5]){
+ const linked=tab('',null,{search:'?del='+n+'&lyd=1'});
+ assert(linked.run('active==='+String(n-1)+'&&sub===0&&saved.sound'));
+}
 Q.click('enter',4);
 const all=Q.run('specimens.map(slides=>slides.flat())');
 assert.deepEqual([...new Set(all[0].filter(v=>v<8&&all[1].includes(v)))],[6]);

@@ -205,7 +205,7 @@ function openPanel(id,keep=false){
      '<p class="soft">Historien, viruset og funnene er oppdiktet.</p><div class="row">'+action('begin','Dra til Henningsvær','primary')+'</div>';
     break;
    case 'chooser':title='Velg kapittel';body=soloChoices();break;
-   case 'kit':title='Rekvisitter';body='<div class="kit">'+props.map(([name,desc],i)=>'<button data-act="prop" data-v="'+i+'">'+propImg(i)+'<b>'+name+'</b></button>').join('')+'</div>';break;
+   case 'kit':title='Rekvisitter';body='<div class="kit">'+props.map(([name,desc],i)=>'<button data-act="prop" data-v="'+i+'">'+(i===3?'<img class="kitBook" alt="" src="media/anatomi.webp">':propImg(i))+'<b>'+name+'</b></button>').join('')+'</div>';break;
    case 'audio':title='Lyd og musikk';body=soundPanel();break;
    case 'book':
     title='Feltbok';
@@ -299,7 +299,7 @@ function handle(act,v=''){
  const n=Number(v);
  switch(act){
   case 'anatomy':
-   bookReturn=panel;
+   bookReturn=panel||'kit';
    if(active===3&&!seenToken(12))move('observe',12);
    openPanel('anatomy');break;
   case 'plate':showPlate(n);break;
@@ -319,7 +319,7 @@ function handle(act,v=''){
   case 'restoreAudio':restartSound();openPanel('audio',true);break;
   case 'mute':saved.sound=!saved.sound;save();startSound();syncSound();openPanel('audio',true);break;
   case 'full':(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>notify('Fullskjerm er ikke tilgjengelig.'));break;
-  case 'prop':openPanel('prop'+n);break;
+  case 'prop':if(n===3)handle('anatomy');else openPanel('prop'+n);break;
   case 'close':closeBox();break;
   case 'more':{
    if(move('hint',game.hints+1)&&!Lag.active())openPanel('hint',true);
@@ -362,3 +362,9 @@ for(const k of ['view','home'])pickButton(k).innerHTML=icon(k);
 document.querySelector('.frontNav [data-open="kit"]').innerHTML=icon('bag');
 document.querySelectorAll('[data-act="full"]').forEach(b=>{b.innerHTML=icon('full');b.hidden=!document.fullscreenEnabled});
 cover();startSound();Lag.init();
+// Direct chapter links use the same saved position as the chapter selector.
+const chapterLink=new URLSearchParams(location.search);
+if(/^(?:[1-9]|10)$/.test(chapterLink.get('del'))&&!Lag.isOpen()&&!Lag.active()){
+ enter(Number(chapterLink.get('del'))-1);
+ history.replaceState(history.state,'',location.pathname);
+}
