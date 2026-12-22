@@ -4,17 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#081922">
-<title>Havørn • Den stille himmelen</title>
-<link rel="stylesheet" href="spill.css?v=3">
+<title>Havørn · Den stille himmelen</title>
 <link rel="icon" href="fugl.svg" type="image/svg+xml">
+<link rel="stylesheet" href="spill.css?v=5">
+<link rel="stylesheet" href="utstyr.css?v=5">
+<link rel="stylesheet" href="lag.css?v=5">
 </head>
 <body>
-<div id="view"></div>
-<div id="screen"></div>
-<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<main id="forside">
+ <video id="frontVideo" autoplay muted loop playsinline disablepictureinpicture poster="media/3.jpg" src="media/3.mp4" aria-hidden="true"></video>
+ <div class="frontNav">
+  <span class="brand"><img src="fugl.svg" alt="">LOFOTEN</span>
+  <div class="actions"><button data-open="kit" aria-label="Rekvisitter" title="Rekvisitter"></button><button data-open="audio" aria-label="Lydinnstillinger" title="Lydinnstillinger"></button><button data-act="full" hidden aria-label="Fullskjerm"></button></div>
+ </div>
+ <div class="hero">
+  <h1>HAVØRN</h1><p>Den stille himmelen</p>
+  <div id="startvalg"></div>
+ </div>
+ <footer><span>10 kapitler · Nivå 3–4</span><button data-act="theme">Spill musikk</button><span>Reinebringen</span></footer>
+</main>
+<main id="spill" hidden>
+  <section class="scene" aria-label="Feltoppdrag i Henningsvær">
+    <header class="top">
+      <div class="brand"><img src="fugl.svg" alt="">HAVØRN</div>
+      <button class="part" id="part" data-open="chooser" aria-label="Velg kapittel"></button><div id="players"></div>
+      <div class="actions">
+        <button data-act="view" aria-label="Skjul markører" title="Skjul markører" aria-pressed="false"></button>
+        <button data-open="audio" aria-label="Lydinnstillinger" title="Lydinnstillinger"></button>
+        <button data-act="full" aria-label="Fullskjerm" title="Fullskjerm" hidden></button>
+        <button data-act="home" aria-label="Hjem" title="Hjem"></button>
+      </div>
+    </header>
+    <div class="frame">
+      <div class="world">
+        <div id="landscape"></div>
+        <div id="points" role="group" aria-label="Ledetråder i bildet"></div>
+      </div>
+    </div>
+    <div class="caption">
+      <div class="brief">
+        <div class="place" id="place"></div>
+        <h1 id="title"></h1>
+        <p id="mission"></p>
+      </div>
+      <div class="count"><span id="progress" aria-live="polite">0 av 4 spor undersøkt</span><div id="ticks" aria-hidden="true"></div></div>
+    </div>
+  </section>
+  <nav class="dock" aria-label="Ledetråder og verktøy">
+    <div class="inner">
+      <div id="clues" class="clues"></div>
+      <div id="tools" class="tools"></div>
+    </div>
+  </nav>
+</main>
+<dialog id="box" aria-labelledby="heading"><div id="paper"></div></dialog>
 <div id="toast" role="status"></div>
-<script src="historie.js?v=2"></script>
-<script src="oppgaver.js"></script>
-<script src="spill.js?v=4"></script>
-</body>
-</html>
+<script src="../vendor/peerjs.min.js"></script>
+<script src="../vendor/qrcode.min.js"></script>
+<script src="historie.js?v=5"></script>
+<script src="felles.js?v=5"></script>
+<script src="oppgaver.js?v=5"></script>
+<script src="lyd.js?v=5"></script>
+<script src="lag.js?v=5"></script>
+<script src="spill.js?v=5"></script>
+</body></html>

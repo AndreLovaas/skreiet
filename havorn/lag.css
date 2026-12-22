@@ -1,0 +1,80 @@
+/* Havørn · spillerom */
+#team{width:510px;max-width:calc(100vw - 20px);padding:clamp(18px,4vw,30px);overflow:auto}
+#team .docTitle{margin-bottom:8px}
+#team h2{font-size:clamp(28px,4vw,36px);margin:0 0 14px}
+#team h3{margin:0;font-size:16px}
+#team p{font-size:15px;line-height:1.55;margin:8px 0 15px}
+#team p:last-of-type{color:var(--muted);font-size:14px}
+#team label:not(.mixer label){display:block;font-size:14px;font-weight:bold;margin:18px 0 7px}
+#team input:not([type=range]){width:100%;min-width:0;min-height:46px;padding:10px 12px;background:#041820;color:var(--paper);border:1px solid #608d8d;border-radius:7px}
+#team input::placeholder{color:#9cb4b8}
+#team .row input{flex:1}
+#team .row{gap:9px}
+#team .prime{min-height:46px;padding:12px 18px}
+#teamName+button{margin-top:14px}
+#teamCode{text-transform:uppercase;letter-spacing:.13em;font-family:var(--mono)}
+#teamCode::placeholder{text-transform:none;letter-spacing:0}
+.teamOr{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:14px;margin:17px 0 -4px}
+.teamOr:before,.teamOr:after{content:"";height:1px;background:var(--line);flex:1}
+.teamStatus,#chapterInfo,#linkResult{font:14px/1.5 var(--mono);color:var(--ink);margin:12px 0}
+#chapterInfo:empty,#linkResult:empty,#teamLog:empty{display:none}
+.invite{border-block:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 16px}
+.invite strong{display:block;font:clamp(24px,6.8vw,34px)/1.4 var(--mono);color:var(--mint);letter-spacing:.1em;user-select:all;margin:0 0 8px}
+#teamQR:not(:empty){border:8px solid white;background:#fff;flex:none;border-radius:6px}
+#teamQR img,#teamQR canvas{width:clamp(90px,26vw,128px);height:auto;display:block;image-rendering:pixelated}
+#members{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 14px}
+#members span{background:#96e3d112;overflow-wrap:anywhere;color:#e5f8f4;border-radius:5px;padding:5px 10px;font-size:14px}
+#members span:first-child{color:var(--mint);background:#96e3d11f}
+#teamLog{background:#051a20;border-radius:7px;padding:8px 12px;margin-bottom:8px;overflow:auto;max-height:160px;font-size:15px;overflow-wrap:anywhere}
+#teamLog div{padding:4px 0}
+#teamLog strong{color:var(--mint);margin-right:6px}
+#team .mixer{margin-top:16px}
+.teamBadge{display:inline-flex;align-items:center;min-height:42px;padding:8px 13px;gap:10px;font:15px/1.35 var(--mono);color:var(--mint);background:#0c2a30;border:1px solid #7ecaba73;border-radius:7px}
+.teamBadge:hover{border-color:var(--mint)}
+.teamBadge .unread:after{display:inline-block;content:"";width:9px;height:9px;background:var(--ink);border-radius:50%;margin-left:7px;vertical-align:middle}
+@media(max-width:700px){
+ [data-page=cover] .heroAct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ [data-page=cover] .heroAct .prime{grid-column:1/-1}
+ [data-page=cover] .heroAct .chooseChapter{font-size:14px;padding:9px 4px;gap:6px;min-width:0;min-height:48px}
+ .teamBadge{font-size:13px;padding:5px 8px;gap:6px}
+ .teamBadge .ico{height:18px;width:18px}
+ .teamBadge span{white-space:nowrap}
+ #team .invite button{padding:8px}
+}
+@media(max-width:365px){
+ .teamBadge .ico,[data-page=cover] .chooseChapter .ico{display:none}
+ .teamBadge{padding:5px}
+ [data-page=play] header:has(.teamBadge) .tools button[data-a=full]{display:none}
+}
+
+#team{--mono:DM,system-ui,sans-serif;--paper:#fff;--mint:#a1ecf0;--line:#c8c4b5}
+#team .docTitle{display:flex;justify-content:space-between;align-items:center}
+#team .row{margin-top:8px}
+#team label{display:block}
+#team select{display:block;width:100%;font:inherit;padding:10px 8px;border-radius:7px;color:inherit;background:#fffefa;border:1px solid #92968a}
+#team .selectwrap svg{display:none}
+#team .prime,#team .minor,#team .under{font-weight:bold;padding:10px 14px;border-radius:8px;min-height:44px}
+#team .prime{background:#113b4c;color:white}
+#team .minor{border:1px solid #9b9c93;color:#153841}
+#team .under{width:100%}
+#team button:hover{background:#356578;color:#fff}
+#team .wide{width:100%}
+#team #teamLog{color:#eefaff}
+#team .invite strong{color:#134854}
+#team #members span{background:#e2e7e3;color:#123849}
+#team #members span:first-child{background:#ccecec}
+#team #teamQR img{max-width:100%}
+#team #teamCount{font-size:14px}
+#team .invite .row{flex-wrap:wrap}
+#team .teamStatus{font-weight:bold;color:#843d27}
+#team #chapterInfo{font-weight:bold}
+#players:not(:empty){margin-left:12px}
+.teamBadge{color:#aff1f7;font-weight:700;padding:6px 10px;gap:6px;min-height:39px}
+.teamBadge .unread:after{background:var(--gold)}
+@media(max-width:440px){
+ #team .row button{padding-inline:9px}
+ #team .invite .row{gap:5px}
+ .teamBadge{padding:4px 7px;font-size:.85rem;min-height:35px;gap:4px}
+ .teamBadge .icon{width:18px}
+ #players:not(:empty){margin-left:7px}
+}

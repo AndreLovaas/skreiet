@@ -1,0 +1,27 @@
+.prop{display:block;width:100%;aspect-ratio:1;flex:none;background:var(--url) var(--x) var(--y) / 300% 200% no-repeat;border-radius:8px}.p4{background-size:300% 191%;background-position:50% 98%}.p1{background-position:50% -6%;background-size:300% 208%}
+.binoc{height:clamp(145px,24vh,224px);background:url(media/2.jpg) center/240% auto no-repeat;position:relative;border-radius:8px;overflow:hidden}.binoc:before{content:'';position:absolute;inset:0;background:radial-gradient(circle closest-side,transparent 0 92%,#0009 95%,#040f18 100%)}.binoc b{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);padding:3px 8px;border-radius:3px;background:#00101ccc}.focusmark{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);color:white;font:54px/1 sans-serif;filter:drop-shadow(0 2px 3px #000)}.focusmark i{position:absolute;width:9px;height:9px;border-radius:50%;background:#07111b;top:52%;left:calc(50% - 4.5px)}.focusmark.black{color:#07111b}.black i{background:white}
+.split{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:1.2rem}.split>*{min-width:0}.route{display:block;width:100%;background:linear-gradient(#05121a54,#05121a88),url(media/3.jpg) 19% center/cover;border-radius:12px}.route text{font:bold 16px DM,sans-serif;fill:white;text-anchor:middle}.route .cost{paint-order:stroke;stroke:#09171d;stroke-width:5px}.peak circle{stroke:#9aabb0;fill:#163441;stroke-width:1.6px}.peak.next circle{stroke:var(--gold);stroke-width:3px;fill:#794c1a}.peak.past circle,.peak.next:hover circle{fill:#ffd08a}.peak.past text,.peak.next:hover text{fill:var(--ink)}.read{display:block;margin:.24rem 0 0;font-size:1.15rem}
+.scope,.radar{width:min(100%,250px);margin:auto;aspect-ratio:1;border:6px solid #52606a;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#707882,#121d25 78%);box-shadow:0 0 0 4px #020f16;position:relative}.scope #glass{position:absolute;inset:4%;transition:filter .05s}.scope:after{position:absolute;inset:0;content:'';pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0d202734 2px 3px)}#clarity{text-align:center;color:#92dfc7;font-size:.91rem;margin-top:0}.focus input{width:100%}.atlas{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}.atlas button{padding:8px;flex-direction:column}.atlas svg{width:80px;max-width:100%}
+.signal{gap:16px;flex-wrap:wrap}#lamp{width:28px;height:28px;border:2px solid #67818a;background:#06131c;border-radius:50%}#lamp.lit{background:var(--gold);box-shadow:0 0 18px #ffb75e}.pulses{font-size:1.36rem;letter-spacing:1px}
+.wheels{display:flex;gap:8px;justify-content:center}.wheels>div{display:grid;width:clamp(48px,14vw,68px);background:#04161b;border:1px solid #ffffff40;border-radius:9px;overflow:hidden}.wheels button{background:#ffffff0e;font-size:1.4rem;border-radius:0}.wheels b{font:700 2.35rem/1.45 Barlow;text-align:center;color:var(--gold)}
+.radar{border-color:#214842;background:repeating-radial-gradient(#051618 0 23%,#539d7877 24%,#051618 25%);max-width:208px}.sweep{position:absolute;inset:0;background:conic-gradient(#9affbbaa,transparent 1%,transparent 70%,#67ffa144);animation:spin 5s linear infinite}.radar b{position:absolute;color:#befac3;text-shadow:0 0 9px #37ff76}.radar b:before{display:inline-block;margin-right:5px;content:'';width:7px;height:7px;border-radius:50%;background:#a2ff92;box-shadow:0 0 7px #82ff93}@keyframes spin{to{transform:rotate(1turn)}}
+.split{grid-template-columns:1fr;gap:4px;margin-top:10px}
+.route{max-height:310px}
+.peak.next{cursor:pointer}
+.peak.next:focus circle{stroke:#a3eafa;stroke-width:6px}
+.split .opts{margin-top:10px}
+.binoc{color:white;margin:14px 0 12px}
+.organReport{display:grid;gap:8px}
+.examine{display:flex;justify-content:space-between;padding:6px 14px;border:1px solid #bac5bd;background:#fffaf2;font-weight:400}
+.examine svg{width:42px;height:42px}
+.scope>div{position:absolute;inset:4%;transition:filter .08s}
+.scope svg{width:100%}
+.radar,.scope{margin-block:14px}
+.atlas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.atlas div{background:#17303d;color:white;border-radius:9px;display:grid;justify-items:center;padding:10px}
+.atlas small{font-size:.86rem;color:#c3e2ed;text-align:center}
+.wheels{margin-top:24px}
+.wheels button{color:white;min-height:42px}
+.wheels button:hover{background:#2c5667}
+.signal{display:flex;align-items:center}
+.signal details{flex:1 1 100%}
