@@ -28,6 +28,9 @@ const Lag=(()=>{
     if(r.host)for(const c of r.peers.values())send(c,{t:'bye'});
     else send(r.conn,{t:'leave'});
    }
+   r.listener?.close();r.probe?.close();
+   if(r.conn?.local)r.conn.close();
+   for(const c of r.peers.values())if(c.local)c.close();
    setTimeout(()=>r.peer?.destroy(),250);
    try{sessionStorage.removeItem(session)}catch{}
    closeViews();S=oldRun;cover();
@@ -91,7 +94,7 @@ const Lag=(()=>{
    '<div class="row apart"><h3>Spillere</h3><span id="teamCount" class="cap"></span></div><div id="members"></div>'+
    choose+'<div id="chapterInfo"></div>'+
    (lobby&&R.host?p('Hold denne fanen åpen. Du kan også invitere flere etter start.')+btn('lagStart','Start for alle','prime wide'):
-    lobby?p('Verten starter spillet for alle.'):btn('lagClose','Tilbake til spillet','prime wide'))+
+    lobby?p('Verten starter spillet for alle.'+(R.conn?.local?' Du er tilkoblet via en annen fane i denne nettleseren.':'')):btn('lagClose','Tilbake til spillet','prime wide'))+
    '<label for="teamText">Meldinger til laget</label><div id="teamLog" role="log"></div><form id="teamSend" class="row"><input id="teamText" maxlength="180" autocomplete="off" placeholder="Del en observasjon …"><button class="minor">Send</button></form>'+
    (lobby?'':soundOptions())+btn('lagExit',R.host?'Avslutt rommet':'Forlat rommet','under'));
   if(window.QRCode)try{
@@ -171,40 +174,112 @@ const Lag=(()=>{
    connect();
   },2000);
  }
+ // A browser may not allow its own tabs to establish a WebRTC path. In that
+ // case, only tabs on this origin in the same browser can use a local channel.
+ // The same admission checks and capacity limit apply to both transports.
+ function tabLink(id){
+  const bus=new BroadcastChannel(prefix+'tab-'+id),events={};
+  let seen=Date.now();
+  const c={
+   local:true,open:true,
+   on:(type,fn)=>events[type]=fn,
+   send:data=>bus.postMessage({data}),
+   close(){
+    if(!c.open)return;
+    c.open=false;clearInterval(pulse);
+    bus.postMessage({close:true});bus.close();events.close?.();
+   }
+  };
+  bus.onmessage=({data:m})=>{
+   seen=Date.now();
+   if(m?.close)c.close();
+   else if(m?.data)events.data?.(m.data);
+   else if(m?.ping)bus.postMessage({pong:true});
+  };
+  const pulse=setInterval(()=>{
+   if(Date.now()-seen>90000)c.close();
+   else bus.postMessage({ping:true});
+  },15000);
+  return c;
+ }
+ function localListener(r){
+  if(r.listener||!window.BroadcastChannel)return;
+  try{
+   r.listener=new BroadcastChannel(prefix+r.code);
+   r.listener.onmessage=({data:id})=>{
+    if(R===r&&typeof id==='string'&&/^[A-HJ-NP-Z2-9]{24}$/.test(id)){
+     const c=tabLink(id);accept(c,r);c.send({t:'present'});
+    }
+   };
+  }catch{}
+ }
+ function localFallback(r,peer){
+  if(r!==R||peer!==r.peer||r.conn?.open||!window.BroadcastChannel)return;
+  try{
+   const id=random(24),query=new BroadcastChannel(prefix+r.code),c=tabLink(id);
+   r.probe=c;
+   c.on('data',msg=>{
+    if(msg.t!=='present'||r!==R||peer!==r.peer||r.conn?.open){c.close();return}
+    r.peer=null;r.probe=null;r.conn=null;peer.destroy();
+    listenToHost(r,c);
+    send(c,{t:'hello',name:r.name,token:r.token});
+   });
+   query.postMessage(id);query.close();
+   setTimeout(()=>{if(r.probe===c){c.close();r.probe=null}},2500);
+  }catch{}
+ }
+ function listenToHost(r,c){
+  r.conn=c;
+  const current=()=>R===r&&c===r.conn;
+  c.on('data',d=>{
+   if(!current()||!d)return;
+   if(d.t==='full'){fail('Rommet er fullt. Det er plass til åtte spillere med verten.');return}
+   if(d.t==='moved'){leave('Spilleren din er tilkoblet i en annen fane.',false);return}
+   if(d.t==='bye'){leave('Verten avsluttet rommet.',false);return}
+   if(d.t!=='state'||!validState(d))return;
+   const first=!r.ready,changed=r.chat.at(-1)?.[2]!==d.chat.at(-1)?.[2];
+   r.members=d.members;r.chapter=d.chapter;r.skew=d.now-Date.now();r.chat=d.chat;
+   if(changed&&!first)r.unread=true;
+   r.game=d.game;connected();applyState();remember();
+  });
+  c.on('close',()=>{if(current())retry()});
+  c.on('error',()=>{if(current())retry()});
+ }
+ function peerOptions(){
+  // Keep the bundled PeerJS servers. Offer TCP as well as the default UDP
+  // transport for TURN when participants use different networks.
+  const config=window.peerjs?.util?.defaultConfig;
+  if(!config)return {debug:0};
+  const iceServers=config.iceServers.map(server=>{
+   const urls=[].concat(server.urls);
+   return {...server,urls:urls.concat(urls.filter(v=>v.startsWith('turn:')&&!v.includes('?')).map(v=>v+'?transport=tcp'))};
+  });
+  return {debug:0,config:{...config,iceServers}};
+ }
  function connect(){
   const r=R;
   clearTimeout(r.deadline);
-  const old=r.peer;r.peer=null;old?.destroy();
-  if(r.host)r.peers.clear();
+  const old=r.peer;r.peer=null;r.conn=null;old?.destroy();
+  r.probe?.close();r.probe=null;
+  if(r.host)for(const [id,c] of r.peers)if(!c.local)r.peers.delete(id);
   status(r.host?'Oppretter rommet …':'Kobler til '+r.code+' …');
   let peer;
-  try{peer=r.peer=new Peer(prefix+(r.host?r.code:'spiller-'+random(20)),{debug:0})}
+  try{peer=r.peer=new Peer(prefix+(r.host?r.code:'spiller-'+random(20)).toLowerCase(),peerOptions())}
   catch{fail('Nettleseren støtter ikke tilkoblingen. Prøv en oppdatert nettleser.');return}
   const current=()=>R===r&&r.peer===peer;
   r.deadline=setTimeout(()=>{if(current())retry()},14000);
   peer.on('open',()=>{
    if(!current())return;
    if(r.host){
-    connected();
+    localListener(r);connected();
     if(r.game?.pending)waitForCall();
     publish();
    }else{
-    const c=r.conn=peer.connect(prefix+r.code,{reliable:true,serialization:'json'});
+    const c=peer.connect(prefix+r.code.toLowerCase(),{reliable:true,serialization:'json'});
     if(!c){retry();return}
+    listenToHost(r,c);
     c.on('open',()=>{if(current())send(c,{t:'hello',name:r.name,token:r.token})});
-    c.on('data',d=>{
-     if(!current()||!d)return;
-     if(d.t==='full'){fail('Rommet er fullt. Det er plass til åtte spillere med verten.');return}
-     if(d.t==='moved'){leave('Spilleren din er tilkoblet i en annen fane.',false);return}
-     if(d.t==='bye'){leave('Verten avsluttet rommet.',false);return}
-     if(d.t!=='state'||!validState(d))return;
-     const first=!r.ready,changed=r.chat.at(-1)?.[2]!==d.chat.at(-1)?.[2];
-     r.members=d.members;r.chapter=d.chapter;r.skew=d.now-Date.now();r.chat=d.chat;
-     if(changed&&!first)r.unread=true;
-     r.game=d.game;connected();applyState();remember();
-    });
-    c.on('close',()=>{if(current())retry()});
-    c.on('error',()=>{if(current())retry()});
+    setTimeout(()=>localFallback(r,peer),4500);
    }
   });
   peer.on('connection',c=>{if(current()&&r.host)accept(c,r);else c.close()});
@@ -391,6 +466,11 @@ const Lag=(()=>{
   });
   panel.addEventListener('keydown',e=>{
    if(e.key==='Enter'&&e.target.id==='teamName'){e.preventDefault();setup(!$('teamCode').value)}
+  });
+  window.addEventListener('pagehide',()=>{
+   if(!R)return;
+   if(R.conn?.local)R.conn.close();
+   for(const c of [...R.peers.values()])if(c.local)c.close();
   });
   const code=normalize(new URLSearchParams(location.search).get('rom')||'');
   let saved;

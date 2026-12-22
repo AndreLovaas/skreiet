@@ -26,6 +26,13 @@ class Channel extends EventEmitter{
  }
  close(){if(!this.open)return;this.open=this.other.open=false;this.emit('close');this.other.emit('close')}
 }
+let stalled=false;
+const buses=new Map();
+class BroadcastChannel{
+ constructor(name){if(!buses.has(name))buses.set(name,new Set());this.room=buses.get(name);this.room.add(this)}
+ postMessage(data){for(const c of this.room)if(c!==this){const event={data:structuredClone(data)};jobs.push(()=>{if(c.room.has(c))c.onmessage?.(event)})}}
+ close(){this.room.delete(this)}
+}
 class Peer extends EventEmitter{
  channels=[];
  constructor(id){
@@ -35,7 +42,7 @@ class Peer extends EventEmitter{
  }
  connect(id){
   const c=new Channel(),other=peers.get(id);
-  this.channels.push(c);
+  this.channels.push(c);if(stalled)return c;
   if(!other){jobs.push(()=>this.emit('error',{type:'peer-unavailable'}));return c}
   const d=new Channel();other.channels.push(d);c.other=d;d.other=c;
   jobs.push(()=>{other.emit('connection',d);c.open=d.open=true;d.emit('open');c.emit('open')});
@@ -65,7 +72,7 @@ function tab(code='',old){
  document.body.innerHTML=html.split('<body>')[1].split('<script data-file=')[0];
  const location={origin:'https://andrelovaas.github.io',pathname:'/skreiet/nordlysets-ekko/',search:code?'?rom='+code:''};
  let clipboard='';
- const sandbox=vm.createContext({Peer,crypto,location,document,localStorage,sessionStorage,history:{replaceState(){}},URLSearchParams,
+ const sandbox=vm.createContext({Peer,BroadcastChannel,clearInterval(){},crypto,location,document,localStorage,sessionStorage,history:{replaceState(){}},URLSearchParams,
   navigator:{clipboard:{writeText(s){clipboard=s}}},Date:{now:()=>clock},performance:{getEntriesByType:()=>[{type:old?'reload':'navigate'}]},
   console,matchMedia:()=>({matches:true}),setInterval(){},setTimeout:delay,clearTimeout:id=>timers.delete(id),scrollTo(){},addEventListener(){}});
  sandbox.window=sandbox;
@@ -170,9 +177,22 @@ captain.el('teamChapter').emit('change',{target:{value:'9'}});flush();
 assert.match(extra.el('chapterInfo').textContent,/Kontrollrommet/);
 captain.click('lagStart');flush();assert.equal(extra.run('n()'),9);assert.equal(extra.run('S.fromChapter'),9);
 captain.click('clue:92');flush();
-peers.get('skrova-ekko-v1-'+startCode).destroy();
+peers.get('skrova-ekko-v1-'+startCode.toLowerCase()).destroy();
 const recovered=tab('',captain);flush();tick(2400);
 assert.equal(recovered.run('n()'),9);assert.equal(recovered.run('S.found.includes(92)'),true);
 recovered.click('lagOpen');assert.equal(recovered.el('teamCount').textContent,'2 av 8');
 extra.click('clue:91');flush();assert.equal(recovered.run('S.found.includes(91)'),true);
 console.log('OK · selected start chapter, host reload and guest reconnect');
+
+stalled=true;
+const local=tab(),localCode=local.host(),tabs=Array.from({length:8},()=>tab(localCode));
+tabs.forEach((t,i)=>t.join('Fane '+i));tick(5000);
+assert.equal(local.el('teamCount').textContent,'8 av 8');
+assert.match(tabs[7].el('teamStatus').textContent,/fullt/);
+assert.match(tabs[3].el('team').innerHTML,/annen fane/);
+local.click('lagStart');flush();
+tabs[0].click('dismiss');tabs[0].click('clue:11');flush();
+assert(local.run('S.found.includes(11)'));assert(tabs[5].run('S.found.includes(11)'));
+local.click('lagExit');local.click('lagLeave');flush();
+assert(tabs.slice(0,7).every(t=>t.run('page')==='cover'));
+console.log('OK · alternate transport across tabs, limit, clues and exit');
