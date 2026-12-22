@@ -11,7 +11,7 @@ function closeBox(){
 function keepSolo(){
  if(Lag.active()||!game)return;
  const item=storageFor(game.n);
- Object.assign(item,{game,draft,done:game.solved&&game.sub===steps[game.n-1].length-1});
+ Object.assign(item,{game,draft,edition:2,done:game.solved&&game.sub===steps[game.n-1].length-1});
  saved.last=game.n-1;save()
 }
 function applyMove(g,mode,value,name=''){
@@ -54,7 +54,8 @@ function receiveGame(next){
  }
  const cluesChanged=prev.seen.length!==next.seen.length||prev.observed.length!==next.observed.length;
  if(panel==='hint'&&next.hints!==prev.hints)openPanel(panel,true);
- else if(cluesChanged&&(panel==='book'||(panel==='lock'&&compare)||active===3&&sub===0&&panel.startsWith('c')))openPanel(panel,true);
+ else if(cluesChanged&&labActive()&&['c0','c1'].includes(panel))refreshShots();
+ else if(cluesChanged&&(panel==='book'||(panel==='lock'&&(compare||labActive()))||active===3&&['c0','c1'].includes(panel)||labActive()&&panel==='c3'))openPanel(panel,true);
  else if($('compareBtn'))$('compareBtn').textContent=compare?'Skjul spor':'Sammenlign spor ('+game.seen.length+'/4)';
 }
 function enter(i){
@@ -89,13 +90,18 @@ function cover(){
  syncSound();mixAudio();musicControl();
  document.title='Havørn · Den stille himmelen'
 }
+function sceneMeta(){
+ const c=chapters[active],s=step();
+ return {...c,name:s.sceneTitle||c.name,place:s.place||c.place,when:s.when||c.when,story:s.sceneTitle?c.archive:c.story}
+}
+function chapterImage(n){return n===5?'media/laboratoriet.webp':'media/'+n+'.jpg'}
 function showScene(){
  closeBox();active=game.n-1;sub=game.sub;covering=false;
  front.hidden=true;scene.hidden=false;$('frontVideo').pause();
- const c=chapters[active],n=active+1,src='media/'+n;
- if(renderedScene!==n){
-  $('landscape').innerHTML=(n===4||n===5)?'<img alt="'+c.place+'" src="'+src+'.jpg">':'<video src="'+src+'.mp4" poster="'+src+'.jpg" autoplay muted playsinline loop disablepictureinpicture aria-label="'+c.place+'"></video>';
-  renderedScene=n;
+ const c=sceneMeta(),n=active+1,src='media/'+n,frame=labActive()?'lab':n;
+ if(renderedScene!==frame){
+  $('landscape').innerHTML=(n===4||n===5)?'<img alt="'+c.place+'" src="'+(labActive()?chapterImage(5):src+'.jpg')+'">':'<video src="'+src+'.mp4" poster="'+src+'.jpg" autoplay muted playsinline loop disablepictureinpicture aria-label="'+c.place+'"></video>';
+  renderedScene=frame;
   if(beach()){tracks[5].offset=0;media[5].currentTime=0}
  }
  const vid=$('landscape').querySelector('video');
@@ -145,10 +151,10 @@ function entries(){
 }
 function recap(){
  const c=chapters[active],last=sub===steps[active].length-1,final=last&&active===9;
- const photo=last?Math.min(10,active+2):active+1;
+ const photo=labActive()?'media/5.jpg':chapterImage(last?Math.min(10,active+2):active+1);
  const lead=game.by?p('<b>'+esc(game.by)+'</b> åpnet låsen.'):'';
- const next=final?action('home','Til forsiden','primary'):Lag.active()&&!Lag.host()?p('Venter på at verten går videre.'):action('next',last?'Til '+chapters[active+1].place:'Neste oppgave','primary');
- return '<div class="success"><img alt="" src="media/'+photo+'.jpg">'+lead+p(step().result||c.result)+'</div><div class="row">'+action('close','Se scenen')+next+'</div>'+(Lag.active()?'':openBtn('reset','Spill delen på nytt','link'));
+ const next=final?action('home','Til forsiden','primary'):Lag.active()&&!Lag.host()?p('Venter på at verten går videre.'):action('next',active===3?'Til elektronmikroskopet':labActive()?'Til Skrova':last?'Til '+chapters[active+1].place:'Neste oppgave','primary');
+ return '<div class="success"><img alt="" src="'+photo+'">'+lead+p(step().result||c.result)+'</div><div class="row">'+action('close','Se scenen')+next+'</div>'+(Lag.active()?'':openBtn('reset','Spill delen på nytt','link'));
 }
 function lockBody(){
  const s=step(),k=game.seen.length;
@@ -158,10 +164,12 @@ function lockBody(){
  (compare?'<div id="compare"><p class="noteText" hidden></p>'+entries()+'</div>':'')
 }
 function observationLabel(){
- return game.observed.length+' av '+step().observations+' '+(active===1?'sektorer undersøkt':sub?'bilder i fokus':'organfelt undersøkt')
+ if(labActive())return rings.map((r,k)=>r+' · '+finds(k).length+' funn').join('　');
+ if(active===3)return game.observed.filter(i=>i<12).length+' av 12 felt undersøkt · Bok '+(seenToken(12)?'åpnet':'ikke åpnet');
+ return game.observed.length+' av '+step().observations+' sektorer undersøkt'
 }
 function soloChoices(){
- return '<div class="chapterList">'+chapters.map((c,i)=>'<button data-act="enter" data-v="'+i+'" class="'+(active===i?'current':'')+'"><img alt="" src="media/'+(i+1)+'.jpg"><b>'+pad(i+1)+' · '+c.place+(saved.chapters[i]?.done?' ✓':'')+'</b><span>'+c.name+'</span></button>').join('')+'</div>'+(active>=0?openBtn('reset','Nullstill denne delen','link'):'')
+ return '<div class="chapterList">'+chapters.map((c,i)=>'<button data-act="enter" data-v="'+i+'" class="'+(active===i?'current':'')+'"><img alt="" src="'+chapterImage(i+1)+'"><b>'+pad(i+1)+' · '+(i===4?'Mikroskopet':c.place)+(saved.chapters[i]?.done?' ✓':'')+'</b><span>'+c.name+'</span></button>').join('')+'</div>'+(active>=0?openBtn('reset','Nullstill denne delen','link'):'')
 }
 function soundPanel(){
  return '<div class="soundStatus"><span id="soundState" role="status"></span><meter id="level" min="0" max="1" value="0" aria-label="Lydnivå" hidden></meter></div>'+
@@ -169,13 +177,14 @@ function soundPanel(){
  [['music','Musikk'],['wind','Vind'],['sea','Sjø'],['birds','Fugler']].map(([k,l])=>'<label class="vol">'+l+'<input type="range" data-volume="'+k+'" min="0" max="100" value="'+saved[k]+'"></label>').join('')+p('Du kan også lese lydsignalene som pulser i oppgavene.')
 }
 function currentNote(){return Lag.active()?teamNotes[active]||'':storageFor(active+1).note||''}
+let bookReturn='kit';
 function openPanel(id,keep=false){
  if(id==='chooser'&&Lag.active()){Lag.room();return}
  if(!keep){stopSignal();info=''}
  if(id!==panel)compare=false;
  const scroll=keep?box.scrollTop:0,focus=keep?document.activeElement?.dataset:null;
  const match=focus?.act?'[data-act="'+focus.act+'"]'+(focus.v!=null?'[data-v="'+focus.v+'"]':''):'';
- const c=chapters[active],s=active>=0?step():null;
+ const c=active>=0?sceneMeta():null,s=active>=0?step():null;
  let title,body,kicker=active<0?'Havørn · Lofoten':'Del '+pad(active+1)+' · '+c.place;
  if(/^c[0-3]$/.test(id)){
   const i=Number(id[1]),cl=s.clues[i];
@@ -186,6 +195,8 @@ function openPanel(id,keep=false){
  }else{
   panel=id;
   switch(id){
+   case 'anatomy':
+    title='Anatomiboka';body=bookPage()+openBtn(bookReturn,'Tilbake','link');break;
    case 'intro':
     title='Den stille himmelen';
     body=p('Det er juni i Lofoten. Saga flyr ved siden av båten på vei inn mot Henningsvær. Så vibrerer mobilen. Flere havørnsendere har varslet om stillstand.')+
@@ -198,7 +209,7 @@ function openPanel(id,keep=false){
    case 'audio':title='Lyd og musikk';body=soundPanel();break;
    case 'book':
     title='Feltbok';
-    body=p(sub?steps[active][sub-1].result:c.story)+'<div class="row">'+openBtn('notes',icon('notes')+' Notater')+openBtn('lock','Til låsen','primary')+'</div>'+
+    body=p(sub?steps[active][sub-1].result+(step().sceneTitle?' '+c.story:''):c.story)+'<div class="row">'+openBtn('notes',icon('notes')+' Notater')+openBtn('lock','Til låsen','primary')+'</div>'+
      '<p class="noteText" hidden></p>'+entries()+
      (active?'<details class="entry"><summary>Tidligere funn</summary>'+chapters.slice(0,active).map((q,i)=>p('<b>'+pad(i+1)+' · '+q.place+'</b> '+q.note)).join('')+'</details>':'')+openBtn('kit','Se rekvisittene','link');break;
    case 'notes':
@@ -222,20 +233,26 @@ function openPanel(id,keep=false){
    }
   }
  }
- box.classList.toggle('wide',id==='kit'||id==='chooser');
+ box.classList.toggle('wide',id==='kit'||id==='chooser'||id==='anatomy'||active===3&&['c0','c1'].includes(id)||labActive()&&['c2','c3','lock','book'].includes(id));
+ box.classList.toggle('labRoom',labActive()&&['c0','c1'].includes(id));
  paper.innerHTML='<div class="sheetTop"><div><div class="kicker">'+kicker+'</div><h2 tabindex="-1" id="heading">'+title+'</h2></div><button class="close" data-act="close" aria-label="Lukk">'+icon('close')+'</button></div>'+body;
  if($('memo'))$('memo').value=currentNote();
  const note=paper.querySelector('.noteText');
  if(note){const text=currentNote();note.textContent='Mine notater\n'+text;note.hidden=!text}
  if(!box.open)box.showModal();
  if(id==='audio')monitorSound();
+ if(labActive()&&(id==='c0'||id==='c1'))bindLens(+id[1]);
  ((match&&paper.querySelector(match))||$('heading')).focus({preventScroll:true});box.scrollTop=scroll
 }
 function feedback(s){info=s;if($('reply')){$('reply').textContent=s;$('reply').scrollIntoView({block:'nearest'})}}
 function submit(){
  const s=step();
- if(s.observations&&game.observed.length<s.observations){
-  feedback(active===1?'Bruk kikkerten i spor 1. Sjekk alle seks sektorene.':sub?'Still skarpt på begge havørnbildene i spor 1 og 2.':'Åpne alle fire organer i hver av de to rapportene.');return
+ if(labActive()){
+  if(!finds(0).length||!finds(1).length){feedback('Zoom inn til minst 3× og lagre et funn fra hver biopsi.');return}
+  if(!game.seen.includes(2)){feedback('Slå opp i virusatlaset i spor 3 før du svarer.');return}
+  if(!draft.photo27?.length||!draft.photo14?.length||!draft.pick.length){feedback('Velg ett bilde fra hver fugl og én virusprofil.');return}
+ }else if(s.observations&&game.observed.length<s.observations){
+  feedback(active===1?'Sjekk alle seks sektorene i kikkerten.':!seenToken(12)?'Åpne bildet av anatomiboka i spor 3.':'Undersøk alle seks feltene i hver rapport.');return
  }
  if(!correct(game,draft)){
   if(active===2&&!sub){
@@ -250,7 +267,7 @@ function submit(){
 function change(act,v,n){
  info='';
  switch(act){
-  case 'clear':draft=newDraft();break;
+  case 'clear':draft={...newDraft(),lenses:draft.lenses};break;
   case 'undo':draft.pick.pop();break;
   case 'path':if(trailStats([...draft.pick,v]))draft.pick.push(v);break;
   case 'up':case 'down':draft.digits[n]=(draft.digits[n]+(act==='up'?1:9))%10;break;
@@ -265,13 +282,6 @@ function change(act,v,n){
   }
  }
  keepSolo();openPanel(panel,true)
-}
-function adjustFocus(i,v){
- draft.focus[i]=v;
- const distance=Math.abs(v-[68,34,82][i]);
- $('glass'+i).style.filter='blur('+(distance*.125)+'px)';$('clarity'+i).textContent=clarity(i,v);
- if(i<2&&distance<=4&&!seenToken(i)){move('observe',i);if($('obs'))$('obs').textContent=observationLabel()}
- keepSolo()
 }
 function syncSound(){
  const state=beds.some(isPlaying)||signal?'sound':'muted';
@@ -288,6 +298,16 @@ function handle(act,v=''){
  if(act.startsWith('lag')&&act!=='lag'){Lag.handleAction(act);return}
  const n=Number(v);
  switch(act){
+  case 'anatomy':
+   bookReturn=panel;
+   if(active===3&&!seenToken(12))move('observe',12);
+   openPanel('anatomy');break;
+  case 'plate':showPlate(n);break;
+  case 'bookZoom':{
+   const el=$('bookView'),zoom=el.classList.toggle('zoomed'),b=pickButton('bookZoom');
+   el.querySelectorAll('button').forEach((btn,i)=>btn.style.left=(zoom?2*plates[i][3]-100:plates[i][3])+'%');
+   b.textContent=zoom?'Vis hele boka':'Forstørr organsiden';b.setAttribute('aria-pressed',String(zoom));box.scrollTop=0;break
+  }
   case 'home':keepSolo();cover();break;
   case 'resume':if(Lag.active())resumeTeam();else enter(saved.last);break;
   case 'intro':openPanel('intro');break;
@@ -309,7 +329,7 @@ function handle(act,v=''){
   case 'reset':if(!Lag.active()){saved.chapters[active]=null;enter(active)}break;
   case 'check':submit();break;
   case 'replay':if(!saved.sound){saved.sound=true;save();syncSound()}startSound();replay(n);break;
-  case 'pick':case 'wall':case 'slot':case 'west':case 'east':case 'lag':case 'post':case 'call':case 'cause':case 'act':case 'path':case 'undo':case 'clear':case 'sector':case 'examine':case 'up':case 'down':change(act,v,n);break
+  case 'stars':case 'sum27':case 'sum14':case 'photo27':case 'photo14':case 'pick':case 'wall':case 'slot':case 'west':case 'east':case 'lag':case 'post':case 'call':case 'cause':case 'act':case 'path':case 'undo':case 'clear':case 'sector':case 'examine':case 'up':case 'down':change(act,v,n);break
  }
 }
 document.addEventListener('click',e=>{
@@ -325,8 +345,7 @@ document.addEventListener('input',e=>{
  if(el.id==='memo'){
   if(Lag.active())teamNotes[active]=el.value;
   else{storageFor(active+1).note=el.value;save()}
- }else if(el.dataset.focus!=null)adjustFocus(+el.dataset.focus,+el.value);
- else if(['music','sea','wind','birds'].includes(k)){saved[k]=+el.value;save();startSound()}
+ }else if(['music','sea','wind','birds'].includes(k)){saved[k]=+el.value;save();startSound()}
 });
 for(const event of ['pointerdown','touchend','keydown'])document.addEventListener(event,unlockSound,{capture:true,passive:true});
 for(const [ev,on] of [['pointerover',true],['pointerout',false],['focusin',true],['focusout',false]]){

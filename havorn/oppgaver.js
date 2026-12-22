@@ -36,22 +36,6 @@ function route(){
  }
  return '<div class="split"><div>'+svg+'</svg></div><div>'+tip('Velg punkter oppover fra S til T. Tallene på strekene viser kostnaden.')+mark(path.join(' · '),'Valgt rute')+'<p>Brukt '+cost+' poeng<br>Lengste etappe '+longest+' poeng</p><div class="opts">'+trails.filter(t=>t[0]===at).map(t=>choice(t[1],t[1]+' · '+t[2],false,'path')).join('')+'</div><button class="link" data-act="undo">Angre siste steg</button><small>Oppdiktet rutekart for spillet.</small></div></div>';
 }
-const organs=['Hjerte','Lunger','Lever','Milt'];
-const records=[['Uten forandringer','Mørkt felt','Lyse ringer','Små stjerner'],['Mørkt felt','Uten forandringer','Lyse ringer','Små stjerner']];
-function organMark(n,finding){
- const shapes=['M15 18Q10 9 19 7L21 1 26 3 26 9Q35 3 38 16T22 39Q3 30 10 16Z','M18 10Q7 13 5 31T20 30ZM26 10Q37 13 39 31T24 30Z','M2 20Q6 7 26 10L41 14Q39 24 21 27L11 38Q2 40 2 20','M10 24Q11 4 27 4T32 24Q10 51 10 24'];
- let glyph=finding==='Lyse ringer'?'<g stroke="#ffefbb" stroke-width="2" fill="none"><circle cx="13" cy="22" r="3.3"/><circle cx="24" cy="18" r="3"/></g>':finding==='Små stjerner'?'<path fill="#ffefbb" d="m23 9 2 6 6 1-6 2-2 6-2-6-6-2 6-1ZM17 21l1 3 4 1-4 1-1 4-1-4-4-1 4-1Z"/>':finding==='Mørkt felt'?'<ellipse cx="15" cy="24" rx="4" ry="7" fill="#341e32"/>':'';
- return '<svg class="organ" aria-hidden="true" viewBox="0 0 44 44"><path d="'+shapes[n]+'" fill="#a96158" stroke="#f7b493" stroke-width="1.6"/>'+glyph+'</svg>';
-}
-const types=[['Norddis',6,1],['Fjordslør',6,2],['Skavl',8,2],['Havrim',8,1]];
-function micro(ix,angle=0){
- let [name,n,r]=types[ix];
- let p=Array.from({length:n},(_,i)=>'<g transform="rotate('+(i*360/n+angle)+' 60 60)"><path d="M60 25V16" stroke="#ddd" stroke-width="3"/><circle cx="60" cy="13" r="5" fill="#e7eeef"/></g>').join('');
- return '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="36" stroke="#d5dce1" fill="#4c555d" stroke-width="3.5"/>'+(r===2?'<circle cx="60" cy="60" r="27" stroke="#ddd" fill="none" stroke-width="3"/>':'')+p+Array.from({length:27},(_,i)=>'<circle cx="'+(60+Math.sin(i*18.4)*i*.8)+'" cy="'+(60+Math.cos(i*18.4)*i*.8)+'" r="'+(i%3+1)*.52+'" fill="#aeb5ba"/>').join('')+'</svg>'
-}
-function clarity(index,v){
- let delta=Math.abs(v-[68,34,82][index]);return delta<=4?(index===2?'Skarpt · 2 ringer og 8 knopper':'Skarpt · 2 ringer og 6 knopper'):delta<14?'Nesten skarpt':'Uskarpt bilde'
-}
 function wheels(){
  const digits=draft.digits||[0,0,0,0];
  return '<div class="wheels">'+digits.map((n,j)=>'<div><button aria-label="Øk siffer '+(j+1)+'" data-act="up" data-v="'+j+'">+</button><b>'+n+'</b><button aria-label="Senk siffer '+(j+1)+'" data-act="down" data-v="'+j+'">−</button></div>').join('')+'</div>'
@@ -76,17 +60,6 @@ function binocular(){
  sectors.map((v,j)=>choice(j,(seenToken(j)?'✓ ':'')+(j+1),i===j,'sector')).join('')+'</div>'+
  '<details><summary>Les av merket</summary>'+p(t[3])+'</details>';
 }
-function organReport(k){
- return '<div class="organReport">'+organs.map((item,i)=>{
-  const id=i+4*k,value=records[k][i];
-  return '<button class="examine" data-act="examine" data-v="'+id+'"><b>'+item+'</b>'+(seenToken(id)?organMark(i,value)+value:'Undersøk')+'</button>'
- }).join('')+'</div>'
-}
-function microscope(i){
- const v=draft.focus[i],blur=Math.abs(v-[68,34,82][i])*.125;
- return '<div class="scope" role="img" aria-label="Simulert elektronmikroskop"><div id="glass'+i+'" style="filter:blur('+blur+'px)">'+micro([1,1,2][i],[19,42,5][i])+'</div></div><label class="focus">Fokus <input type="range" data-focus="'+i+'" min="0" max="100" value="'+v+'"></label><div class="clarity" role="status" id="clarity'+i+'">'+clarity(i,v)+'</div>'
-}
-function atlas(){return '<div class="atlas">'+types.map((t,i)=>'<div>'+micro(i)+'<b>'+t[0]+'</b><small>'+t[2]+' '+(t[2]===1?'ring':'ringer')+' · '+t[1]+' knopper</small></div>').join('')+'</div>'}
 const steps=[
 [{
  title:'Hvilken stanset først?',q:'Finn de to havørnene i Lofoten som fortsatt ligger stille. Hvilken stanset først?',
@@ -130,30 +103,9 @@ const steps=[
  bad:'Kontroller himmelretningene og koden fra lageret.',
  hints:['Høyre i bildet er vest.','Vest har R27. Øst har R14.','Les de to sifrene på hver ring baklengs.']
 }],
-[{
- title:'Felles funn',q:'Undersøk de to havørnene. Hvilke to organer har samme avvik hos begge?',
- prompt:'Åpne alle åtte organfeltene i de to rapportene. Merk de to organene som oppfyller Livs kriterier.',
- xy:[65,46],observations:8,clues:[
-  clue('lab','R27','Digital obduksjon · R27',34,41,()=>organReport(0)),
-  clue('lab','R14','Digital obduksjon · R14',82,72,()=>organReport(1)),
-  clue('book','Atlas','Oppslagsbok',34,69,gear(3,'Ringer og stjernemønstre er avvik i denne spillmodellen. Et enkelt mørkt felt kan skyldes en støtskade.')),
-  clue('notes','Livs notat','Samme sted hos begge',53,72,p('«To like tegn teller bare når de sitter i samme organ hos begge ørnene. Et enkeltfunn er ikke nok.»')+p('Alle funn er oppdiktet for spillet.'))],
- limit:2,body:()=>row('Velg to organer',organs),
- ok:d=>d.pick.length===2&&['Lever','Milt'].every(o=>d.pick.includes(o)),bad:'Sammenlign organ for organ. Er tegnet det samme hos begge?',
- hints:['Åpne både R27 og R14.','Det mørke feltet sitter ikke i samme organ.','Finn organene med lyse ringer og små stjerner.'],
- result:'Liv finner samme mønster i lever og milt. Hun henter fram arkivbilder fra elektronmikroskopet.'
-},{
- title:'Under elektronmikroskopet',q:'Still skarpt på arkivbildene og finn virusprofilen som går igjen.',
- prompt:'Velg virusprofilen fra begge havørnene. Still skarpt på de to fuglebildene før du svarer.',
- xy:[54,51],observations:2,clues:[
-  clue('lens','R27','Mikroskopbilde · R27',34,42,()=>microscope(0)),
-  clue('lens','R14','Mikroskopbilde · R14',74,38,()=>microscope(1)),
-  clue('photo','Referanse','Eksempel fra en annen sak',91,28,()=>p('Dette er Skavl. Bruk bildet som sammenligning. Tell de lyse ringene og knoppene ytterst.')+microscope(2)),
-  clue('book','Virusatlas','Fire oppdiktede virus',36,69,()=>p('Sammenlign formen med begge havørnbildene. Retningen spiller ingen rolle.')+atlas())],
- body:()=>row('Virusprofil',types.map(t=>t[0])),ok:single('Fjordslør'),bad:'Kontroller både ringene og antallet knopper mot atlaset.',
- hints:['Juster fokus på R27 og R14 til begge er skarpe.','Prøv nær 68 og 34. Referansen tilhører en annen sak.','Begge bildene har seks knopper og to ringer.']
-}],
-[{
+[pathology()],
+[microscopy(),{
+ place:'Skrova',when:'15. juni  ·  13.40',sceneTitle:'Båndet fra 1968',
  title:'Koden på sjø­kisten',q:'Koble lydene på spolebåndet til havnene og åpne sjø­kisten.',
  prompt:'Still inn de fire hjulene i rekkefølgen på kistelokket.',xy:[81,63],clues:[
   clue('wave','Båndet','Opptaket fra 1968',14,31,()=>signalText(3,[3,1,2,4])),
@@ -230,7 +182,7 @@ const steps=[
 },{
  title:'Lukk feltboka',q:'Sett sammen bevisene for hva som skjedde, og hvorfor Lofoten ble rammet.',
  prompt:'Fullfør rapporten til Liv med funnet, forklaringen og tiltaket.',xy:[35,67],clues:[
-  clue('lab','Funn','Rapport fra Kabelvåg',15,71,p('R27 og R14 hadde samme avvik i lever og milt. Arkivbildene viser seks knopper og to lyse ringer.')),
+  clue('lab','Funn','Rapport fra Kabelvåg',15,71,p('R27 og R14 hadde samme avvik i lever og milt. I begge biopsiene fant vi en rund kropp med seks lange spisser og dype groper.')),
   clue('book','Atlas','Livs virusatlas',51,27,atlas),
   clue('map','Frakt','Det lokale partiet',71,41,p('Bare T7 ble påvist ved alle tre funnstedene uten å ha blitt fraktet ut av Lofoten. Liv fant samme fiktive virus i disse kassene.')),
   clue('radio','Svar','Siste radiomelding',22,37,p('Alle båtene sluttet å bruke T7 og leverte inn kassene. Tre uker har gått uten nye tilfeller. Saga og ungene flyr igjen.'))],
@@ -242,7 +194,8 @@ const steps=[
 function correct(g,d){
  const s=steps[g.n-1]?.[g.sub];
  if(!s||!d||!Array.isArray(d.pick)||d.pick.length>5||!d.pick.every(v=>typeof v==='string'))return false;
+ if(g.n===5&&g.sub===0)return g.seen.includes(2)&&s.ok(d,g)===true;
  if(s.observations&&g.observed.length<s.observations)return false;
- if(g.n===5&&(!Array.isArray(d.digits)||d.digits.length!==4||!d.digits.every(n=>Number.isInteger(n)&&n>=0&&n<=9)))return false;
+ if(g.n===5&&g.sub===1&&(!Array.isArray(d.digits)||d.digits.length!==4||!d.digits.every(n=>Number.isInteger(n)&&n>=0&&n<=9)))return false;
  return s.ok(d)===true;
 }

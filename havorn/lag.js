@@ -2,7 +2,7 @@
 // One host, up to seven direct PeerJS connections. Only the host mutates the
 // common game. Other players keep their own workbench, book, audio and dialogs.
 const Lag=(()=>{
- const limit=8, prefix='havorn-felt-v1-', session='havorn.lag.v1';
+ const limit=8, prefix='havorn-felt-v2-', session='havorn.lag.v2';
  const random=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[v%32]).join('');
  const clean=(value,len)=>typeof value==='string'?value.replace(/[\x00-\x1f\x7f]/g,' ').trim().slice(0,len).trimEnd():'';
  const normalize=value=>value.trim().toUpperCase().replace(/[\s-]/g,'');

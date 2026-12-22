@@ -50,13 +50,18 @@ const get=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k))??fallbac
 function keep(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 const slot='havorn-spor-v2',oldSave=get('havorn-test-10-v1',{});
 const saved=get(slot,{sound:true,music:51,nature:64,last:null,chapters:[],...oldSave});
+// Only the two redesigned chapters need new answers. Keep notes and all other saves.
+for(const i of [3,4]){
+ const prior=saved.chapters[i];
+ if(prior&&prior.edition!==2)saved.chapters[i]={edition:2,note:prior.note};
+}
 let active=-1,sub=0,game=null,draft={},panel='',compare=false,covering=true;
 const step=()=>steps[active][sub];
 const save=()=>keep(slot,saved);
 function newGame(n,sub=0){
  return {n,sub,seen:[],hints:0,observed:[],solved:false,by:''};
 }
-function newDraft(){return {pick:[],digits:[0,0,0,0],sector:0,focus:[12,12,12]}}
+function newDraft(){return {pick:[],digits:[0,0,0,0],sector:0}}
 function choice(v,label,yes,action='pick'){
  return '<button class="option" data-act="'+action+'" data-v="'+esc(v)+'" aria-pressed="'+yes+'">'+label+'</button>'
 }

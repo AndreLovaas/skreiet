@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000">
+ <filter id="vev" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency=".014 .028" numOctaves="6" seed="72" result="fiber"/>
+  <feTurbulence baseFrequency=".4" numOctaves="2" seed="8" result="grain"/>
+  <feBlend in="fiber" in2="grain" mode="multiply"/>
+  <feColorMatrix values="2 0 0 0 -.1 2 0 0 0 -.1 2 0 0 0 -.1 0 0 0 0 1"/>
+ </filter>
+ <path fill="#777" filter="url(#vev)" d="M0 0h1500v1000H0z"/>
+</svg>

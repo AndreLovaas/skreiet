@@ -6,7 +6,7 @@ const html=require('node:fs').readFileSync(__dirname+'/../index.html','utf8');
 const fs=require('node:fs');
 process.chdir(__dirname+'/..');
 const scripts=[...html.matchAll(/<script src="([^"?]+)[^"]*"/g)].filter(([,s])=>!s.startsWith('../')).map(([,s])=>[null,s,fs.readFileSync(s,'utf8')]);
-assert.equal(scripts.length,6);
+assert.equal(scripts.length,7);
 for(const [,path] of html.matchAll(/(?:href|src|poster)="([^"?]+)/g))assert(fs.existsSync(path),path);
 const peers=new Map(),jobs=[];let clock=1234567890,serial=0;const timers=new Map();
 function delay(f,ms){timers.set(++serial,{f,at:clock+ms});return serial}
@@ -59,6 +59,7 @@ function tab(code='',old,options={}){
  class Element extends EventEmitter{
   dataset={};style={};classList={add(){},remove(){},toggle(){},contains(){return false}};value='';textContent='';open=false;children=[];html='';
   addEventListener(...args){this.on(...args)}
+  closest(sel){if(sel==='.station')return this}
   showModal(){this.open=true}close(){this.open=false}
   pause(){this.paused=true}play(){this.paused=false;return Promise.resolve()}querySelector(k){return k===".scene"?this:null}getAttribute(k){return this[k]}focus(){}select(){}scrollIntoView(){}setAttribute(){}querySelectorAll(){return []}
   appendChild(el){elements.set(el.id,el);this.children.push(el)}
@@ -101,7 +102,7 @@ function tab(code='',old,options={}){
 }
 const answers=[
  ['R27','R14'],['R','D'],{path:['B','D','F','T']},{west:'72',east:'41'},
- ['Lever','Milt'],['Fjordslør'],{digits:[2,3,4,1]},{pick:'060°',post:'C'},
+ {pick:'Lever',stars:'Milt',sum27:'4',sum14:'5'},{pick:'Fjordslør',photo27:'28',photo14:'111'},{digits:[2,3,4,1]},{pick:'060°',post:'C'},
  {pick:'Havbris',lag:'4'},{pick:'T7',wall:'Søndre',slot:'4'},['C','A','B'],
  {pick:'Stans fôring med T7',call:'3 · 4 · 6'},['K','L','N'],
  {pick:'Fjordslør',cause:'T7 ble bare brukt lokalt',act:'Stans T7 på alle båtene'}
@@ -120,8 +121,23 @@ function inspect(t,i,j){
  const sheet=u.el('paper').innerHTML;
  assert(!sheet.includes('undefined'),sheet.slice(0,82));
  if(i===1&&j===0)for(let s=0;s<6;s++){u.click('sector',s);flush()}
- if(i===4&&j<2)for(let n=0;n<4;n++){u.click('examine',n+j*4);flush()}
- if(i===5&&j<2){u.run('adjustFocus('+j+','+[68,34][j]+')');flush()}
+ if(i===4&&j<2)for(let n=0;n<6;n++){u.click('examine',n+j*6);flush()}
+ if(i===4&&j===2){
+  u.click('anatomy');flush();assert(u.el('bookView'));
+  u.click('plate',2);assert.match(u.el('plateRead').innerHTML,/Lever/);
+  u.click('bookZoom');u.click('bookZoom');
+ }
+ if(i===5&&j<2){
+  const frame=u.el('viewport');
+  function press(dataset){frame.emit('click',{target:{closest:()=>({dataset})},detail:1});flush()}
+  press({scope:'layer',layer:j+1});
+  press({scope:'sector',cell:j?11:8});
+  press({scope:'in'});press({scope:'pan',dir:1});press({scope:'pan',dir:2});
+  const id=j?111:28;
+  assert(u.el('slide').innerHTML.includes('data-point="'+id+'"'));
+  assert(u.run('draft.lenses['+j+'].z>=3'));press({point:id});
+  assert(u.run('game.observed.includes('+id+')'));
+ }
  if((i===6||i===7)&&j===0){
   const ch=i===6?3:4,plays=u.run('media['+ch+'].plays');
   u.click('replay',ch);u.click('close');u.open('c0');u.click('replay',ch);
@@ -148,6 +164,23 @@ function round(team){
  }
  assert.equal(h.run('active'),9);assert.match(h.el('paper').innerHTML,/Saken er løst/)
 }
+const Q=tab();
+Q.click('prop',3);Q.click('anatomy');assert(Q.el('bookView'));Q.click('close');
+Q.click('enter',4);
+const all=Q.run('specimens.map(slides=>slides.flat())');
+assert.deepEqual([...new Set(all[0].filter(v=>v<8&&all[1].includes(v)))],[6]);
+assert.equal(Q.run('new Set(specimens.flat(2)).size'),16);
+assert.equal(Q.run('profiles.length'),8);
+assert(!Q.run("correct(game,{pick:['Fjordslør'],photo27:['28'],photo14:['111']})"));
+Q.open('c2');Q.run("move('observe',28);move('observe',111);move('observe',0)");
+assert(!Q.run("correct(game,{pick:['Fjordslør'],photo27:['0'],photo14:['111']})"));
+assert(!Q.run("correct(game,{pick:['Fjordslør'],photo27:['28'],photo14:['28']})"));
+Q.click('home');Q.click('resume');assert(Q.run('game.observed.length===3'));
+assert(Q.run("correct(game,{pick:['Fjordslør'],photo27:['28'],photo14:['111']})"));
+Q.click('enter',3);
+const qualifying=Q.run("plates.filter(([id,name,n],i)=>{const a=reports[0][i],b=reports[1][i];return a[0]===b[0]&&a[2]===b[2]&&Math.min(a[1],b[1])-n>=2}).map(x=>x[1]).join(',')");
+assert.equal(qualifying,'Lever,Milt');
+console.log('Lab passed book, unique profile intersection, all three layers, wrong selection, evidence validation and persistence');
 const S=tab();
 assert(S.el('startvalg').innerHTML.includes('Flerspiller'));S.open('kit');
 for(let n=0;n<12;n++){S.click('prop',n);S.open('kit')}
@@ -177,7 +210,7 @@ A.el('teamChapter').emit('change',{target:{value:'5'}});flush();A.click('lagStar
 B.open('c0');flush();const C=tab(cid);C.join('Sen');assert(C.run('game.seen.includes(0)'));
 C.click('lagOpen');C.click('lagLeave');flush();
 const late=tab(cid,B);flush();assert.equal(late.run('active'),4);assert(!B.run('Lag.active()'));
-peers.get('havorn-felt-v1-'+cid.toLowerCase()).destroy();const restored=tab('',A);flush();tick(2500);
+peers.get('havorn-felt-v2-'+cid.toLowerCase()).destroy();const restored=tab('',A);flush();tick(2500);
 assert.equal(restored.run('active'),4);assert(restored.run('game.seen.includes(0)'));assert(late.run('Lag.active()'));
 stalled=true;
 const D=tab(),dc=D.host(),E=tab(dc);E.join('Lokal');tick(5000);
